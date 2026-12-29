@@ -416,4 +416,4 @@ botao_direito={
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
-anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/msaa_3d=0

@@ -91,25 +91,25 @@ Podem mudar à vontade, se ele pedir:
 
 ## Pendências
 
-### 1. Jogo muito lento com o mapa novo (prioridade)
+### 1. Desempenho da arena — confirmar no PC do Hemil
 
-O Hemil relatou em 29/12/2026 que ficou bem lento depois da entrada da arena. **A causa não foi medida.** Meça antes de mudar qualquer coisa.
+MSAA 4× desligado em `project.godot` para reduzir o tempo de renderização. Pode haver mais serrilhado. Medição local na Godot 4.8 estável, Compatibility, llvmpipe (software), 640 × 360, cena parada, duas amostras de 15 quadros por configuração. Tempos médios em ms por quadro, na ordem 4× / 2× / desligado:
+
+- Treino — 93,5 / 94,9 / 57,4
+- 1x1 com bot — 103,6 / 98,9 / 44,3
+- 6x6 com bots — 153,8 / 164,7 / 66,4
+
+Em 1280 × 720, 6x6 local com bots ativos, 12 quadros de aquecimento e 36 de medição com passo de simulação fixo de 1/60 s, o tempo por quadro caiu de 299,9 para 150,5 ms. Isso não prevê o FPS na GPU do Hemil.
 
 O que se sabe pelos arquivos:
 
 - A arena é leve em geometria: cerca de 28 mil triângulos em 17 malhas, 11 texturas de até 1024 px. No PC do Hemil, a textura conferida (`arena_atlas_pedra`) já está comprimida para a placa de vídeo.
 - Tem 7 luzes `OmniLight3D` e 1 `DirectionalLight3D`, todas **sem sombra**. As malhas são grandes, então cada uma recebe várias luzes ao mesmo tempo.
-- O projeto usa MSAA 4x (`msaa_3d=2`).
 - Os heróis pesam mais que o mapa. Os feitos na Godot têm de 79 a 156 `MeshInstance3D` cada um, e os `.glb` têm muitos triângulos: Taehl 107 mil, Lázaro 82 mil e Sebastião 48 mil. O 6x6 tem 12 deles.
 - O tom vermelho (`material_overlay`, em `modelo_heroi.gd`) desenha cada peça dos inimigos mais uma vez.
 - Cada bot recalcula o caminho a cada 0,35 s (`_seguir_caminho`, em `bot.gd`), numa malha de navegação fina (célula de 0,2 m), feita no início da partida.
 
-Ordem sugerida:
-
-1. Comparar o FPS no **treino**, no **1x1** e no **6x6**. Lento só no 6x6 aponta para heróis ou bots; lento até no treino aponta para mapa, luzes ou MSAA.
-2. No editor, com o jogo rodando, abrir **Depurador > Monitores** e o **Profiler**: ver FPS, tempo de processo, tempo de física e chamadas de desenho (*draw calls*).
-3. Testar uma coisa por vez: MSAA desligado, luzes `Tochas` e `Vitral` escondidas, bots parados, tom vermelho desligado.
-4. Corrigir só o que a medição apontar. Se forem os heróis, os caminhos são juntar as peças que não se movem em uma malha só e usar versões mais simples de longe.
+Se ainda houver lentidão no PC, comparar treino e 6x6 no Profiler. Medir física, chamadas de desenho e luzes antes de mudar personagens, bots ou iluminação.
 
 Cuidados: não simplifique as colisões da arena sem testar as escadas; o emblema do centro **precisa** de colisão, porque a areia tem um buraco embaixo dele; e as `NavigationLink3D` em `Ligacoes` são o que faz os bots usarem as escadas estreitas.
 
@@ -128,6 +128,8 @@ Num teste em rede da arena, o programa do segundo jogador (cliente) fechou com e
 - Ele quer mudar mais coisas nos suportes no futuro. Espere o pedido.
 
 ## Como testar
+
+Use apenas a Godot 4.8. Por pedido do Hemil, pule os testes de multiplayer até ele pedir para retomá-los.
 
 - Abra o projeto na Godot e aperte **F5**. Para os objetivos sem passar pelo menu, abra `cenas/objetivos/testar_ponto.tscn` ou `testar_carga.tscn` e aperte **F6**.
 - Para ver erros de script sem abrir a janela, com o executável da Godot 4.8: `godot --headless --path . --import` e depois `godot --headless --path . --quit-after 300`.
