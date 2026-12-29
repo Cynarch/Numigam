@@ -3,6 +3,9 @@ extends RefCounted
 ## Efeitos visuais simples criados por código.
 
 
+static var _bolinhas: Dictionary[Color, SphereMesh] = {}
+
+
 static func _material(cor: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -42,18 +45,22 @@ static func tiro(pai: Node3D, inicio: Vector3, fim: Vector3, acertou: bool, elet
 
 static func _bolinha(pai: Node3D, pos: Vector3, raio: float, cor: Color, duracao: float) -> void:
 	var b := MeshInstance3D.new()
-	var malha := SphereMesh.new()
-	malha.radius = raio
-	malha.height = raio * 2.0
-	malha.radial_segments = 8
-	malha.rings = 4
-	malha.material = _material(cor)
-	b.mesh = malha
+	# Cor e geometria são compartilhadas. Só a escala muda por instância.
+	if not _bolinhas.has(cor):
+		var malha := SphereMesh.new()
+		malha.radius = 1.0
+		malha.height = 2.0
+		malha.radial_segments = 8
+		malha.rings = 4
+		malha.material = _material(cor)
+		_bolinhas[cor] = malha
+	b.mesh = _bolinhas[cor]
+	b.scale = Vector3.ONE * raio
 	b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	pai.add_child(b)
 	b.global_position = pos
 	var t := b.create_tween()
-	t.tween_property(b, "scale", Vector3.ONE * 0.05, duracao)
+	t.tween_property(b, "scale", Vector3.ONE * (raio * 0.05), duracao)
 	t.tween_callback(b.queue_free)
 
 
@@ -101,6 +108,8 @@ static func explosao_eletrica(pai: Node3D, centro: Vector3, raio: float) -> void
 
 	var onda := MeshInstance3D.new()
 	var malha := SphereMesh.new()
+	malha.radial_segments = 24
+	malha.rings = 12
 	malha.radius = raio
 	malha.height = raio * 2.0
 	var mat := _material(Color(0.35, 0.8, 1.0, 0.35))
@@ -216,6 +225,8 @@ static func vapor(pai: Node3D, centro: Vector3, alcance: float, quantas: int) ->
 static func clarao(pai: Node3D, centro: Vector3, alcance: float, cor: Color) -> void:
 	var bola := MeshInstance3D.new()
 	var malha := SphereMesh.new()
+	malha.radial_segments = 24
+	malha.rings = 12
 	var mat := _material(Color(cor, 0.5))
 	malha.material = mat
 	malha.radius = 1.0

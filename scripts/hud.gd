@@ -16,7 +16,62 @@ var _clarao: ColorRect
 var _metronomo: Metronomo
 
 
+var _fps := Label.new()
+var _inicio_amostra: int
+var _quadros := 0
+var _amostras_lentas := 0
+var _amostras_rapidas := 0
+var _escala_original: float
+
+
+func _preparar_fps() -> void:
+	_fps.name = "FPS"
+	_fps.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fps.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_fps.add_theme_font_size_override("font_size", 18)
+	_fps.add_theme_color_override("font_color", Color.WHITE)
+	_fps.add_theme_color_override("font_outline_color", Color.BLACK)
+	_fps.add_theme_constant_override("outline_size", 5)
+	add_child(_fps)
+	_fps.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_fps.offset_left = -150
+	_fps.offset_right = -20
+	_fps.offset_top = 10
+	_fps.offset_bottom = 40
+	%Avisos.offset_top = 46
+	_escala_original = get_viewport().scaling_3d_scale
+	_inicio_amostra = Time.get_ticks_msec()
+
+
+func _atualizar_fps() -> void:
+	_quadros += 1
+	var agora := Time.get_ticks_msec()
+	var tempo := agora - _inicio_amostra
+	if tempo < 500:
+		return
+	var fps := 1000.0 * _quadros / tempo
+	_fps.text = "%d FPS" % roundi(fps)
+	_quadros = 0
+	_inicio_amostra = agora
+	# Só reduz o cenário 3D após queda sustentada. A mira e o HUD ficam nítidos.
+	if get_tree().paused or not DisplayServer.window_is_focused():
+		_amostras_lentas = 0
+		_amostras_rapidas = 0
+		return
+	_amostras_lentas = _amostras_lentas + 1 if fps < 40 else 0
+	_amostras_rapidas = _amostras_rapidas + 1 if fps > 57 else 0
+	if _amostras_lentas == 4 and _escala_original > 0.75:
+		get_viewport().scaling_3d_scale = 0.75
+	elif _amostras_rapidas == 16:
+		get_viewport().scaling_3d_scale = _escala_original
+
+
+func _exit_tree() -> void:
+	get_viewport().scaling_3d_scale = _escala_original
+
+
 func _ready() -> void:
+	_preparar_fps()
 	acerto.modulate.a = 0.0
 	%Pausa.visible = false
 	_estilo_borda = %BordaUltimate.get_theme_stylebox("panel").duplicate()
@@ -36,6 +91,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_atualizar_fps()
 	_troca_aliados -= delta
 	if _troca_aliados <= 0.0:
 		_troca_aliados = 0.15

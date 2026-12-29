@@ -43,6 +43,7 @@ var _posicao_preso := Vector3.ZERO
 var _desatolar := 0.0
 var _delta := 0.0
 var _troca_alvo := 0.0
+var _primeira_busca := true
 var _obstaculo: Node3D          # construção ou mini-Lázaro que ele ataca antes do adversário
 var _colado := false            # corpo a corpo: batendo (true) ou tomando distância
 var _troca_colado := 0.0
@@ -70,6 +71,10 @@ func pensar(delta: float) -> void:
 	_troca_alvo -= delta
 	if _troca_alvo <= 0.0 or not is_instance_valid(_alvo) or not _alvo.is_inside_tree() or _alvo.morto:
 		_troca_alvo = 0.3
+		# Escolhe imediatamente, mas distribui as próximas buscas entre os bots.
+		if _primeira_busca:
+			_primeira_busca = false
+			_troca_alvo = (1 + absi(str(_eu.name).to_int()) % 18) / 60.0
 		_alvo = _escolher_alvo()
 	var vendo := false
 	var distancia := 1000.0
@@ -166,6 +171,9 @@ func _escolher_alvo() -> Jogador:
 			d += 5.0 * maxi(_atacantes(j).size() - ATACANTES + 1, 0)
 		if j == _alvo:
 			d -= 2.0  # evita ficar trocando
+		# A penalidade de visão só aumenta a distância.
+		if d >= menor:
+			continue
 		if _jogo.em_times() and not _enxerga(j):
 			d += 12.0
 		if d < menor:
@@ -344,9 +352,11 @@ func _ponto_de_patrulha() -> Vector3:
 
 func _seguir_caminho(delta: float, destino: Vector3) -> Vector3:
 	_proximo_caminho -= delta
-	if _proximo_caminho <= 0.0 or _caminho.is_empty():
+	if _proximo_caminho <= 0.0:
 		_proximo_caminho = 0.35
 		_caminho = _jogo.caminho(_eu.global_position, destino)
+		if _caminho.is_empty():
+			_proximo_caminho = 0.1  # aguarda a navegação sem consultar a cada quadro
 	if _caminho.is_empty():
 		var reto := destino - _eu.global_position  # sem mapa: tenta em linha reta
 		reto.y = 0.0

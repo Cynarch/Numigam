@@ -93,6 +93,8 @@ Podem mudar à vontade, se ele pedir:
 
 ### 1. Desempenho da arena — confirmar no PC do Hemil
 
+Hemil ainda relatou quedas nas lutas após desligar MSAA. O HUD agora mostra FPS a cada meio segundo e reduz a escala 3D para 75% após quatro amostras abaixo de 40 FPS. Volta após 16 amostras acima de 57 FPS ou ao sair. A interface mantém a resolução original. Bots distribuem consultas de visão e evitam consultas desnecessárias. Faíscas reutilizam malhas e clarões usam menos triângulos. Na Godot 4.8 com llvmpipe em 1280 × 720, 6x6 parado, a mudança de escala isolada reduziu a média de 136 para 106 ms por quadro. Falta verificar as quedas durante lutas no PC do Hemil. O teste sem janela já indicava recursos em uso ao encerrar antes das mudanças e ainda requer investigação.
+
 MSAA 4× desligado em `project.godot` para reduzir o tempo de renderização. Pode haver mais serrilhado. Medição local na Godot 4.8 estável, Compatibility, llvmpipe (software), 640 × 360, cena parada, duas amostras de 15 quadros por configuração. Tempos médios em ms por quadro, na ordem 4× / 2× / desligado:
 
 - Treino — 93,5 / 94,9 / 57,4
