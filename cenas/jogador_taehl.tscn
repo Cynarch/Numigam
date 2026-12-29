@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/jogador.tscn" id="1_ayx44"]
+[ext_resource type="PackedScene" path="res://cenas/herois/taehl.tscn" id="2_2lvqm"]
+[ext_resource type="ArrayMesh" path="res://modelos/taehl_braco_e.res" id="3_8unfg"]
+[ext_resource type="Script" path="res://scripts/herois/taehl.gd" id="3_geab3"]
+[ext_resource type="ArrayMesh" path="res://modelos/taehl_braco_d.res" id="4_uiuop"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8unfg"]
+radius = 0.38
+height = 1.8
+
+[node name="JogadorTaehl" unique_id=1368149162 instance=ExtResource("1_ayx44")]
+altura_critico = 1.5
+
+[node name="Colisao" parent="." index="0" unique_id=32281914]
+shape = SubResource("CapsuleShape3D_8unfg")
+
+[node name="Taehl" parent="Modelo" parent_id_path=PackedInt32Array(999508582) index="0" unique_id=1546111397 instance=ExtResource("2_2lvqm")]
+
+[node name="MaoE" type="Node3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa" parent_id_path=PackedInt32Array(702400133) index="0" unique_id=1019763147]
+transform = Transform3D(0.97589743, -0.053990874, -0.21144539, 0, 0.9689124, -0.24740396, 0.21822962, 0.24144089, 0.94555914, -0.27, -0.25, -0.46)
+
+[node name="Braco" type="MeshInstance3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoE" index="0" unique_id=501452114]
+cast_shadow = 0
+mesh = ExtResource("3_8unfg")
+
+[node name="MaoD" type="Node3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa" parent_id_path=PackedInt32Array(702400133) index="1" unique_id=889803367]
+transform = Transform3D(0.97589743, 0.053990874, 0.21144539, 0, 0.9689124, -0.24740396, -0.21822962, 0.24144089, 0.94555914, 0.27, -0.25, -0.46)
+
+[node name="Braco" type="MeshInstance3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoD" index="0" unique_id=1086314252]
+cast_shadow = 0
+mesh = ExtResource("4_uiuop")
+
+[node name="Nome" parent="." index="3" unique_id=1298409622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+
+[node name="BarraVida" parent="." index="6" unique_id=440192266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.06, 0)
+
+[node name="Heroi" type="Node" parent="." index="7" unique_id=1443670863]
+script = ExtResource("3_geab3")
+nome = "Taehl"
+velocidade = 1.05
+usa_arma = false
+recarga_1 = 9.0
+recarga_2 = 8.0
+habilidade_2_mira = false
+dano_para_ultimate = 750.0
+cor_ultimate = Color(0.47843137, 0.36078432, 1, 1)
+melee_dano = 0
+melee_alcance = 8.0
+melee_recarga = 9.0
+simbolos = Array[int]([35, 36, 31, 38])

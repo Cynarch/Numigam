@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/granada.gd" id="1_khkh8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ies18"]
+albedo_color = Color(0.15686275, 0.19215687, 0.23529412, 1)
+roughness = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_nt5g4"]
+material = SubResource("StandardMaterial3D_ies18")
+radius = 0.13
+height = 0.26
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vympc"]
+albedo_color = Color(0.37254903, 0.8627451, 1, 1)
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.37254903, 0.8627451, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_adofy"]
+material = SubResource("StandardMaterial3D_vympc")
+top_radius = 0.138
+bottom_radius = 0.138
+height = 0.05
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vr726"]
+albedo_color = Color(0.9490196, 0.7137255, 0.19607843, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_y8fv7"]
+material = SubResource("StandardMaterial3D_vr726")
+top_radius = 0.04
+bottom_radius = 0.05
+height = 0.07
+radial_segments = 24
+
+[node name="Granada" type="Node3D" unique_id=1857182585]
+script = ExtResource("1_khkh8")
+
+[node name="Casca" type="MeshInstance3D" parent="." unique_id=1795866130]
+mesh = SubResource("SphereMesh_nt5g4")
+
+[node name="Faixa" type="MeshInstance3D" parent="." unique_id=1609113211]
+mesh = SubResource("CylinderMesh_adofy")
+
+[node name="Pino" type="MeshInstance3D" parent="." unique_id=278200693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+mesh = SubResource("CylinderMesh_y8fv7")

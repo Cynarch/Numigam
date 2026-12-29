@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/jogador.gd" id="1_p7t4r"]
+[ext_resource type="Shader" path="res://materiais/barra_vida.gdshader" id="4_tyx0c"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_06a7y"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_nqn51"]
+properties/0/path = NodePath(".:rede_posicao")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rede_giro")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:rede_mira")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:rede_ultimate")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath(".:rede_carregada")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4a0i6"]
+properties/0/path = NodePath(".:vida")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:escudo")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:lentidao")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:morto")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:abates")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:mortes")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath(".:forma")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath(".:oculto")
+properties/7/spawn = true
+properties/7/replication_mode = 2
+properties/8/path = NodePath(".:embalo")
+properties/8/spawn = true
+properties/8/replication_mode = 2
+properties/9/path = NodePath(".:furia")
+properties/9/spawn = true
+properties/9/replication_mode = 2
+properties/10/path = NodePath(".:gravidade")
+properties/10/spawn = true
+properties/10/replication_mode = 2
+properties/11/path = NodePath(".:amaldicoado")
+properties/11/spawn = true
+properties/11/replication_mode = 2
+properties/12/path = NodePath(".:dancando")
+properties/12/spawn = true
+properties/12/replication_mode = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mi5lp"]
+render_priority = 0
+shader = ExtResource("4_tyx0c")
+shader_parameter/vida = null
+shader_parameter/inimigo = null
+shader_parameter/escudo = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_484bh"]
+size = Vector2(0.95, 0.12)
+
+[node name="Jogador" type="CharacterBody3D" unique_id=1075323498]
+script = ExtResource("1_p7t4r")
+
+[node name="Colisao" type="CollisionShape3D" parent="." unique_id=32281914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_06a7y")
+
+[node name="Modelo" type="Node3D" parent="." unique_id=999508582]
+
+[node name="Cabeca" type="Node3D" parent="." unique_id=192167103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera" type="Camera3D" parent="Cabeca" unique_id=269501112]
+fov = 80.0
+near = 0.03
+far = 300.0
+
+[node name="ArmaPrimeiraPessoa" type="Node3D" parent="Cabeca/Camera" unique_id=702400133]
+
+[node name="Nome" type="Label3D" parent="." unique_id=1298409622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.28, 0)
+billboard = 1
+text = "Nome"
+font_size = 48
+
+[node name="Sincronizador" type="MultiplayerSynchronizer" parent="." unique_id=638678077]
+replication_interval = 0.033333
+replication_config = SubResource("SceneReplicationConfig_nqn51")
+
+[node name="SincronizadorHost" type="MultiplayerSynchronizer" parent="." unique_id=1118637842]
+replication_config = SubResource("SceneReplicationConfig_4a0i6")
+
+[node name="BarraVida" type="MeshInstance3D" parent="." unique_id=440192266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 0)
+material_override = SubResource("ShaderMaterial_mi5lp")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_484bh")

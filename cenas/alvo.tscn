@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/alvo.gd" id="1_648u7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ec55v"]
+radius = 0.38
+height = 1.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mk8dv"]
+albedo_color = Color(0.84705883, 0.2784314, 0.24705882, 1)
+roughness = 0.6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_35dwr"]
+material = SubResource("StandardMaterial3D_mk8dv")
+radius = 0.36
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_01tje"]
+albedo_color = Color(1, 0.81960785, 0.4, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_mjnq3"]
+material = SubResource("StandardMaterial3D_01tje")
+radius = 0.24
+height = 0.48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gk457"]
+albedo_color = Color(0.16862746, 0.20392157, 0.2509804, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l3amx"]
+material = SubResource("StandardMaterial3D_gk457")
+bottom_radius = 0.55
+height = 0.08
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_l0p6j"]
+properties/0/path = NodePath(".:rede_posicao")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:derrubado")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Alvo" type="AnimatableBody3D" unique_id=220910145]
+sync_to_physics = false
+script = ExtResource("1_648u7")
+
+[node name="Colisao" type="CollisionShape3D" parent="." unique_id=793146347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("CapsuleShape3D_ec55v")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1219370879]
+
+[node name="Corpo" type="MeshInstance3D" parent="Visual" unique_id=487452786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("CapsuleMesh_35dwr")
+
+[node name="Cabeca" type="MeshInstance3D" parent="Visual" unique_id=835552192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("SphereMesh_mjnq3")
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=1185874240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("CylinderMesh_l3amx")
+
+[node name="Sincronizador" type="MultiplayerSynchronizer" parent="." unique_id=1126410083]
+replication_interval = 0.033333
+replication_config = SubResource("SceneReplicationConfig_l0p6j")

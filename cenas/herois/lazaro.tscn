@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/herois/modelo_lazaro.gd" id="1"]
+[ext_resource type="PackedScene" path="res://modelos/lazaro.glb" id="2"]
+
+[node name="Lazaro" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Corpo" parent="." instance=ExtResource("2")]
+transform = Transform3D(-1.05, 0, 0, 0, 1.05, 0, 0, 0, -1.05, 0, 0, 0)
+
+[node name="Tronco" type="Node3D" parent="."]
+
+[node name="CabecaVisual" type="Node3D" parent="Tronco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Bracos" type="Node3D" parent="Tronco"]
+
+[node name="PernaE" type="Node3D" parent="."]
+
+[node name="PernaD" type="Node3D" parent="."]

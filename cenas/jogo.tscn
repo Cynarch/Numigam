@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/jogo.gd" id="1_bkotw"]
+[ext_resource type="PackedScene" path="res://cenas/arena.tscn" id="2_dmxwg"]
+[ext_resource type="PackedScene" path="res://cenas/hud.tscn" id="3_dtkcs"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="4_srya6"]
+[ext_resource type="Script" path="res://scripts/poderes.gd" id="5_poder"]
+[ext_resource type="Script" path="res://scripts/bando.gd" id="6_bando"]
+
+[node name="Jogo" type="Node3D" unique_id=624632893]
+script = ExtResource("1_bkotw")
+
+[node name="Mapa" type="Node3D" parent="." instance=ExtResource("2_dmxwg")]
+
+[node name="Jogadores" type="Node3D" parent="." unique_id=102947855]
+
+[node name="GeradorDeJogadores" type="MultiplayerSpawner" parent="." unique_id=1091871330]
+spawn_path = NodePath("../Jogadores")
+
+[node name="Poderes" type="Node" parent="."]
+script = ExtResource("5_poder")
+
+[node name="Bando" type="Node" parent="."]
+script = ExtResource("6_bando")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=418434605 instance=ExtResource("3_dtkcs")]
+script = ExtResource("4_srya6")

@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/objetivos/ponto.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://cenas/objetivos/carga.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://cenas/objetivos/base.tscn" id="3"]
+[ext_resource type="Material" path="res://materiais/chao.tres" id="4"]
+[ext_resource type="Material" path="res://materiais/cobertura.tres" id="5"]
+
+[sub_resource type="Curve3D" id="curva"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 4, 0, 0, -4, 6, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, -16),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Environment" id="ar"]
+background_mode = 1
+background_color = Color(0.45, 0.55, 0.65, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.84, 0.87, 1)
+ambient_light_energy = 0.5
+
+[node name="Mapa" type="Node3D"]
+
+[node name="Chao" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(34, 1, 60)
+material = ExtResource("4")
+
+[node name="Caixa1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.25, 8)
+use_collision = true
+size = Vector3(4, 2.5, 1.5)
+material = ExtResource("5")
+
+[node name="Caixa2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.25, -8)
+use_collision = true
+size = Vector3(4, 2.5, 1.5)
+material = ExtResource("5")
+
+[node name="Caixa3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.25, 14)
+use_collision = true
+size = Vector3(4, 2.5, 1.5)
+material = ExtResource("5")
+
+[node name="Caixa4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.25, -14)
+use_collision = true
+size = Vector3(4, 2.5, 1.5)
+material = ExtResource("5")
+
+[node name="BaseA" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24)
+
+[node name="BaseB" parent="." instance=ExtResource("3")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -24)
+lado = 2
+
+[node name="Ponto" parent="." instance=ExtResource("1")]
+
+[node name="Carga" parent="." instance=ExtResource("2")]
+curve = SubResource("curva")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.81915206, -0.45198438, 0.35312894, 0, 0.6156615, 0.7880107, -0.57357645, -0.6455006, 0.5043204, 0, 0, 0)
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ar")

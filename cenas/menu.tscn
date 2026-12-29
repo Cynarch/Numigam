@@ -1,0 +1,1337 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://materiais/tema_menu.tres" id="1_dxv5o"]
+[ext_resource type="Script" path="res://scripts/menu.gd" id="2_ayrqh"]
+[ext_resource type="Shader" path="res://materiais/fundo_menu.gdshader" id="3_utwjh"]
+[ext_resource type="Texture2D" path="res://imagens/menu/fundo.jpg" id="4_g1dcb"]
+[ext_resource type="Script" path="res://scripts/vitrine_heroi.gd" id="5_62rvv"]
+[ext_resource type="Texture2D" path="res://imagens/menu/painel.png" id="6_60g7x"]
+[ext_resource type="Texture2D" path="res://imagens/menu/logo.png" id="7_5qu4j"]
+[ext_resource type="Texture2D" path="res://imagens/menu/brasa.png" id="8_we1rt"]
+[ext_resource type="Texture2D" path="res://imagens/menu/modo_treino.jpg" id="9_h7at5"]
+[ext_resource type="FontFile" path="res://fontes/Caudex-Bold.ttf" id="10_kgems"]
+[ext_resource type="Texture2D" path="res://imagens/menu/modo_bots.jpg" id="11_hialk"]
+[ext_resource type="Texture2D" path="res://imagens/menu/modo_chefe.jpg" id="12_dr0ct"]
+[ext_resource type="Texture2D" path="res://imagens/menu/modo_criar.jpg" id="13_5ov2j"]
+[ext_resource type="Texture2D" path="res://imagens/menu/modo_entrar.jpg" id="14_nivcs"]
+[ext_resource type="Texture2D" path="res://imagens/herois/faisca.png" id="15_0kbhh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jirf3"]
+shader = ExtResource("3_utwjh")
+shader_parameter/imagem = ExtResource("4_g1dcb")
+shader_parameter/cor = null
+shader_parameter/brasa = null
+shader_parameter/foco = null
+shader_parameter/escuro = null
+shader_parameter/luz_do_time = null
+shader_parameter/proporcao = null
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0d0kq"]
+albedo_color = Color(0.13725491, 0.14117648, 0.12156863, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2ed3s"]
+material = SubResource("StandardMaterial3D_0d0kq")
+top_radius = 0.78
+bottom_radius = 0.9
+height = 0.08
+radial_segments = 40
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kg0qb"]
+shading_mode = 0
+albedo_color = Color(0.29803923, 0.7647059, 1, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_8vwbn"]
+material = SubResource("StandardMaterial3D_kg0qb")
+inner_radius = 0.79
+outer_radius = 0.83
+rings = 48
+ring_segments = 8
+
+[sub_resource type="Environment" id="Environment_6jrvw"]
+background_mode = 1
+background_color = Color(0, 0, 0, 0)
+ambient_light_source = 2
+ambient_light_color = Color(0.827451, 0.85490197, 0.8235294, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_usyi2"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_objetivo"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_wt0gk"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_y6rmj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_db516"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.08345097, 0.21411763, 0.27999997, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29803923, 0.7647059, 1, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t0p0m"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.29803923, 0.7647059, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f22xo"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.14901961, 0.38235295, 0.5, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29803923, 0.7647059, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jnh4e"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.3822745, 0.7929412, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_iqxyk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lx1s8"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.27999997, 0.16909803, 0.06588235, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.6039216, 0.23529412, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5m6td"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.6039216, 0.23529412, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ivgh"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.5, 0.3019608, 0.11764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.6039216, 0.23529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4dih2"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.651451, 0.32705882, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vqbl2"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 0.6)
+border_color = Color(1, 1, 1, 1)
+
+[node name="Menu" type="Control" unique_id=1636877255]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_dxv5o")
+script = ExtResource("2_ayrqh")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=57611437]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_jirf3")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Vitrine" type="SubViewportContainer" parent="." unique_id=1041078198]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.27
+anchor_top = 0.05
+anchor_right = 0.7
+anchor_bottom = 0.77
+mouse_filter = 2
+stretch = true
+
+[node name="Janela" type="SubViewport" parent="Vitrine" unique_id=1840547519]
+own_world_3d = true
+transparent_bg = true
+msaa_3d = 2
+
+[node name="Palco" type="Node3D" parent="Vitrine/Janela" unique_id=2136173028]
+unique_name_in_owner = true
+script = ExtResource("5_62rvv")
+
+[node name="Base" type="MeshInstance3D" parent="Vitrine/Janela/Palco" unique_id=1230779945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+mesh = SubResource("CylinderMesh_2ed3s")
+
+[node name="Aro" type="MeshInstance3D" parent="Vitrine/Janela/Palco" unique_id=828895382]
+mesh = SubResource("TorusMesh_8vwbn")
+
+[node name="Camera" type="Camera3D" parent="Vitrine/Janela/Palco" unique_id=1876948246]
+transform = Transform3D(1, 0, 0, 0, 0.997551, 0.06994285, 0, -0.06994285, 0.997551, 0, 1.45, 5)
+fov = 33.0
+
+[node name="Luz" type="DirectionalLight3D" parent="Vitrine/Janela/Palco" unique_id=776718358]
+transform = Transform3D(0.81915206, -0.32898995, 0.46984634, 0, 0.81915206, 0.57357645, -0.57357645, -0.46984634, 0.6710101, 0, 0, 0)
+
+[node name="ContraLuz" type="DirectionalLight3D" parent="Vitrine/Janela/Palco" unique_id=711817486]
+transform = Transform3D(-0.9396926, 0.11697777, -0.32139382, 0, 0.9396926, 0.34202012, 0.34202015, 0.3213938, -0.8830222, 0, 0, 0)
+light_color = Color(0.49019608, 1, 0.6117647, 1)
+light_energy = 1.2
+
+[node name="Ambiente" type="WorldEnvironment" parent="Vitrine/Janela/Palco" unique_id=1487089478]
+environment = SubResource("Environment_6jrvw")
+
+[node name="TelaInicio" type="Control" parent="." unique_id=591505855]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Painel" type="TextureRect" parent="TelaInicio" unique_id=421179362]
+layout_mode = 0
+anchor_bottom = 1.0
+offset_right = 547.0
+mouse_filter = 2
+texture = ExtResource("6_60g7x")
+expand_mode = 1
+
+[node name="Logo" type="TextureRect" parent="TelaInicio" unique_id=1091727845]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 400.0
+offset_bottom = 190.0
+mouse_filter = 2
+texture = ExtResource("7_5qu4j")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Opcoes" type="VBoxContainer" parent="TelaInicio" unique_id=558478531]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 12.0
+offset_top = -30.0
+offset_right = 412.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="IrJogar" type="Button" parent="TelaInicio/Opcoes" unique_id=1815784900]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"Opcao"
+text = "JOGAR"
+
+[node name="BrasaE" type="TextureRect" parent="TelaInicio/Opcoes/IrJogar" unique_id=113583472]
+visible = false
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = -7.0
+offset_right = 124.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("8_we1rt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BrasaD" type="TextureRect" parent="TelaInicio/Opcoes/IrJogar" unique_id=1765463658]
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = -7.0
+offset_right = -24.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("8_we1rt")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="IrHerois" type="Button" parent="TelaInicio/Opcoes" unique_id=761207052]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"Opcao"
+text = "HERÓIS"
+
+[node name="BrasaE" type="TextureRect" parent="TelaInicio/Opcoes/IrHerois" unique_id=865692345]
+visible = false
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = -7.0
+offset_right = 124.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("8_we1rt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BrasaD" type="TextureRect" parent="TelaInicio/Opcoes/IrHerois" unique_id=2076556866]
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = -7.0
+offset_right = -24.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("8_we1rt")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="IrOpcoes" type="Button" parent="TelaInicio/Opcoes" unique_id=902709738]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"Opcao"
+text = "OPÇÕES"
+
+[node name="BrasaE" type="TextureRect" parent="TelaInicio/Opcoes/IrOpcoes" unique_id=87008321]
+visible = false
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = -7.0
+offset_right = 124.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("8_we1rt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BrasaD" type="TextureRect" parent="TelaInicio/Opcoes/IrOpcoes" unique_id=1832002120]
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = -7.0
+offset_right = -24.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("8_we1rt")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="BotaoSair" type="Button" parent="TelaInicio/Opcoes" unique_id=278788771]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"Opcao"
+text = "SAIR"
+
+[node name="BrasaE" type="TextureRect" parent="TelaInicio/Opcoes/BotaoSair" unique_id=865679948]
+visible = false
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = -7.0
+offset_right = 124.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("8_we1rt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BrasaD" type="TextureRect" parent="TelaInicio/Opcoes/BotaoSair" unique_id=707852855]
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = -7.0
+offset_right = -24.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("8_we1rt")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="TelaJogar" type="Control" parent="." unique_id=1541738289]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="VoltarJogar" type="Button" parent="TelaJogar" unique_id=666170308]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 42)
+layout_mode = 0
+offset_left = 48.0
+offset_top = 34.0
+offset_right = 172.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 16
+text = "VOLTAR"
+
+[node name="Titulo" type="Label" parent="TelaJogar" unique_id=1123224669]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 20.0
+offset_right = 696.0
+offset_bottom = 86.0
+theme_type_variation = &"Titulo"
+text = "Jogar"
+vertical_alignment = 1
+
+[node name="Modos" type="HBoxContainer" parent="TelaJogar" unique_id=725968807]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 48.0
+offset_top = 108.0
+offset_right = -48.0
+offset_bottom = 448.0
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ModoTreino" type="Button" parent="TelaJogar/Modos" unique_id=3279745]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Cartao"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_usyi2")
+
+[node name="Arte" type="TextureRect" parent="TelaJogar/Modos/ModoTreino" unique_id=1740887378]
+clip_contents = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+mouse_filter = 2
+texture = ExtResource("9_h7at5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Nome" type="Label" parent="TelaJogar/Modos/ModoTreino" unique_id=135515875]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -92.0
+offset_right = 216.0
+offset_bottom = -58.0
+theme_override_fonts/font = ExtResource("10_kgems")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "TREINO"
+
+[node name="Texto" type="Label" parent="TelaJogar/Modos/ModoTreino" unique_id=163198952]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -58.0
+offset_right = 208.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6627451, 0.63529414, 0.5803922, 1)
+text = "Teste as habilidades nos alvos"
+autowrap_mode = 3
+
+[node name="ModoBots" type="Button" parent="TelaJogar/Modos" unique_id=942209173]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Cartao"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_usyi2")
+
+[node name="Arte" type="TextureRect" parent="TelaJogar/Modos/ModoBots" unique_id=2116763627]
+clip_contents = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+mouse_filter = 2
+texture = ExtResource("11_hialk")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Nome" type="Label" parent="TelaJogar/Modos/ModoBots" unique_id=438999855]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -92.0
+offset_right = 216.0
+offset_bottom = -58.0
+theme_override_fonts/font = ExtResource("10_kgems")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "CONTRA BOTS"
+
+[node name="Texto" type="Label" parent="TelaJogar/Modos/ModoBots" unique_id=1615830090]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -58.0
+offset_right = 208.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6627451, 0.63529414, 0.5803922, 1)
+text = "Jogue contra o computador"
+autowrap_mode = 3
+
+[node name="ModoChefe" type="Button" parent="TelaJogar/Modos" unique_id=454163339]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Cartao"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_usyi2")
+
+[node name="Arte" type="TextureRect" parent="TelaJogar/Modos/ModoChefe" unique_id=1756062962]
+clip_contents = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+mouse_filter = 2
+texture = ExtResource("12_dr0ct")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Nome" type="Label" parent="TelaJogar/Modos/ModoChefe" unique_id=174474741]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -92.0
+offset_right = 216.0
+offset_bottom = -58.0
+theme_override_fonts/font = ExtResource("10_kgems")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "CONTRA O LÁZARO"
+
+[node name="Texto" type="Label" parent="TelaJogar/Modos/ModoChefe" unique_id=973128664]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -58.0
+offset_right = 208.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6627451, 0.63529414, 0.5803922, 1)
+text = "Quatro heróis contra o chefe"
+autowrap_mode = 3
+
+[node name="ModoCriar" type="Button" parent="TelaJogar/Modos" unique_id=1681009569]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Cartao"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_usyi2")
+
+[node name="Arte" type="TextureRect" parent="TelaJogar/Modos/ModoCriar" unique_id=902987076]
+clip_contents = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+mouse_filter = 2
+texture = ExtResource("13_5ov2j")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Nome" type="Label" parent="TelaJogar/Modos/ModoCriar" unique_id=35578377]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -92.0
+offset_right = 216.0
+offset_bottom = -58.0
+theme_override_fonts/font = ExtResource("10_kgems")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "CRIAR ONLINE"
+
+[node name="Texto" type="Label" parent="TelaJogar/Modos/ModoCriar" unique_id=767319042]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -58.0
+offset_right = 208.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6627451, 0.63529414, 0.5803922, 1)
+text = "Abra uma partida para os amigos"
+autowrap_mode = 3
+
+[node name="ModoEntrar" type="Button" parent="TelaJogar/Modos" unique_id=499623843]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Cartao"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_usyi2")
+
+[node name="Arte" type="TextureRect" parent="TelaJogar/Modos/ModoEntrar" unique_id=1095798605]
+clip_contents = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+mouse_filter = 2
+texture = ExtResource("14_nivcs")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Nome" type="Label" parent="TelaJogar/Modos/ModoEntrar" unique_id=586740428]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -92.0
+offset_right = 216.0
+offset_bottom = -58.0
+theme_override_fonts/font = ExtResource("10_kgems")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "ENTRAR ONLINE"
+
+[node name="Texto" type="Label" parent="TelaJogar/Modos/ModoEntrar" unique_id=1135402547]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -58.0
+offset_right = 208.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6627451, 0.63529414, 0.5803922, 1)
+text = "Entre na partida de um amigo"
+autowrap_mode = 3
+
+[node name="Painel" type="PanelContainer" parent="TelaJogar" unique_id=923415524]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 48.0
+offset_top = 468.0
+offset_right = -48.0
+offset_bottom = 596.0
+
+[node name="Coluna" type="VBoxContainer" parent="TelaJogar/Painel" unique_id=965744721]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Lista" type="HBoxContainer" parent="TelaJogar/Painel/Coluna" unique_id=627520581]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 40
+
+[node name="BlocoFormato" type="VBoxContainer" parent="TelaJogar/Painel/Coluna/Lista" unique_id=86069850]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Texto" type="Label" parent="TelaJogar/Painel/Coluna/Lista/BlocoFormato" unique_id=1959350526]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "FORMATO"
+
+[node name="Linha" type="HBoxContainer" parent="TelaJogar/Painel/Coluna/Lista/BlocoFormato" unique_id=853583250]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Formato1" type="Button" parent="TelaJogar/Painel/Coluna/Lista/BlocoFormato/Linha" unique_id=1266306954]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+button_group = SubResource("ButtonGroup_wt0gk")
+text = "1 x 1"
+
+[node name="Formato3" type="Button" parent="TelaJogar/Painel/Coluna/Lista/BlocoFormato/Linha" unique_id=1816326261]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+button_group = SubResource("ButtonGroup_wt0gk")
+text = "3 x 3"
+
+[node name="Formato6" type="Button" parent="TelaJogar/Painel/Coluna/Lista/BlocoFormato/Linha" unique_id=72149750]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+button_group = SubResource("ButtonGroup_wt0gk")
+text = "6 x 6"
+
+[node name="BlocoObjetivo" type="VBoxContainer" parent="TelaJogar/Painel/Coluna/Lista"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Texto" type="Label" parent="TelaJogar/Painel/Coluna/Lista/BlocoObjetivo"]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "OBJETIVO"
+
+[node name="Linha" type="HBoxContainer" parent="TelaJogar/Painel/Coluna/Lista/BlocoObjetivo"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="ObjetivoPonto" type="Button" parent="TelaJogar/Painel/Coluna/Lista/BlocoObjetivo/Linha"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+button_group = SubResource("ButtonGroup_objetivo")
+text = "PONTO"
+
+[node name="ObjetivoCarga" type="Button" parent="TelaJogar/Painel/Coluna/Lista/BlocoObjetivo/Linha"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+button_group = SubResource("ButtonGroup_objetivo")
+text = "CARGA"
+
+[node name="BlocoPve" type="VBoxContainer" parent="TelaJogar/Painel/Coluna/Lista" unique_id=145406090]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Texto" type="Label" parent="TelaJogar/Painel/Coluna/Lista/BlocoPve" unique_id=935095592]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "COMO JOGAR"
+
+[node name="Linha" type="HBoxContainer" parent="TelaJogar/Painel/Coluna/Lista/BlocoPve" unique_id=1255743120]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="PveBots" type="Button" parent="TelaJogar/Painel/Coluna/Lista/BlocoPve/Linha" unique_id=448705008]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+button_group = SubResource("ButtonGroup_y6rmj")
+text = "COM BOTS"
+
+[node name="PveOnline" type="Button" parent="TelaJogar/Painel/Coluna/Lista/BlocoPve/Linha" unique_id=1666798217]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+button_group = SubResource("ButtonGroup_y6rmj")
+text = "ONLINE"
+
+[node name="BlocoAdversario" type="VBoxContainer" parent="TelaJogar/Painel/Coluna/Lista" unique_id=1811579951]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Texto" type="Label" parent="TelaJogar/Painel/Coluna/Lista/BlocoAdversario" unique_id=211678898]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "ADVERSÁRIO"
+
+[node name="Adversario" type="OptionButton" parent="TelaJogar/Painel/Coluna/Lista/BlocoAdversario" unique_id=209493791]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 42)
+layout_mode = 2
+
+[node name="BlocoIP" type="VBoxContainer" parent="TelaJogar/Painel/Coluna/Lista" unique_id=787369993]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Texto" type="Label" parent="TelaJogar/Painel/Coluna/Lista/BlocoIP" unique_id=1261578407]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "IP DE QUEM CRIOU A PARTIDA"
+
+[node name="CampoIP" type="LineEdit" parent="TelaJogar/Painel/Coluna/Lista/BlocoIP" unique_id=1724603893]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 42)
+layout_mode = 2
+placeholder_text = "192.168.0.10"
+max_length = 60
+
+[node name="BlocoTime" type="VBoxContainer" parent="TelaJogar/Painel/Coluna/Lista" unique_id=621461169]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Texto" type="Label" parent="TelaJogar/Painel/Coluna/Lista/BlocoTime" unique_id=1754055891]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "ESCOLHA SEU TIME"
+
+[node name="Linha" type="HBoxContainer" parent="TelaJogar/Painel/Coluna/Lista/BlocoTime" unique_id=588658962]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TimeAzul" type="Button" parent="TelaJogar/Painel/Coluna/Lista/BlocoTime/Linha" unique_id=1512392310]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_db516")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t0p0m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_f22xo")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_jnh4e")
+theme_override_font_sizes/font_size = 17
+toggle_mode = true
+button_group = SubResource("ButtonGroup_iqxyk")
+text = "AZUL"
+
+[node name="TimeLaranja" type="Button" parent="TelaJogar/Painel/Coluna/Lista/BlocoTime/Linha" unique_id=246787247]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_lx1s8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5m6td")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1ivgh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_4dih2")
+theme_override_font_sizes/font_size = 17
+toggle_mode = true
+button_group = SubResource("ButtonGroup_iqxyk")
+text = "LARANJA"
+
+[node name="TimeQualquer" type="Button" parent="TelaJogar/Painel/Coluna/Lista/BlocoTime/Linha" unique_id=2115351101]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+toggle_mode = true
+button_group = SubResource("ButtonGroup_iqxyk")
+text = "TANTO FAZ"
+
+[node name="Dica" type="Label" parent="TelaJogar/Painel/Coluna" unique_id=2024034643]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.6627451, 0.63529414, 0.5803922, 1)
+
+[node name="TrocarHeroi" type="Button" parent="TelaJogar" unique_id=1785872845]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 76)
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -100.0
+offset_right = 378.0
+offset_bottom = -24.0
+theme_type_variation = &"Cartao"
+
+[node name="RetratoJogar" type="TextureRect" parent="TelaJogar/TrocarHeroi" unique_id=1263902569]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 76.0
+offset_bottom = 71.0
+mouse_filter = 2
+texture = ExtResource("15_0kbhh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeroiJogar" type="Label" parent="TelaJogar/TrocarHeroi" unique_id=1968239065]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 90.0
+offset_top = 7.0
+offset_right = 320.0
+offset_bottom = 41.0
+theme_override_fonts/font = ExtResource("10_kgems")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+
+[node name="Texto" type="Label" parent="TelaJogar/TrocarHeroi" unique_id=836981067]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 41.0
+offset_right = 320.0
+offset_bottom = 67.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.8509804, 0.44313726, 0.22745098, 1)
+text = "Trocar de herói"
+
+[node name="Aviso" type="Label" parent="TelaJogar" unique_id=1470372208]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 396.0
+offset_top = -100.0
+offset_right = -346.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.6156863, 0.54901963, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BotaoJogar" type="Button" parent="TelaJogar" unique_id=758702387]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 70)
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -326.0
+offset_top = -97.0
+offset_right = -56.0
+offset_bottom = -27.0
+theme_type_variation = &"BotaoJogar"
+text = "COMEÇAR"
+
+[node name="TelaHerois" type="Control" parent="." unique_id=577743179]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="VoltarHerois" type="Button" parent="TelaHerois" unique_id=875118860]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 42)
+layout_mode = 0
+offset_left = 48.0
+offset_top = 34.0
+offset_right = 172.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 16
+text = "VOLTAR"
+
+[node name="Titulo" type="Label" parent="TelaHerois" unique_id=335178376]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 20.0
+offset_right = 696.0
+offset_bottom = 86.0
+theme_type_variation = &"Titulo"
+text = "Heróis"
+vertical_alignment = 1
+
+[node name="Nome" type="VBoxContainer" parent="TelaHerois" unique_id=463125990]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 190.0
+offset_right = 398.0
+offset_bottom = 490.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="NomeHeroi" type="Label" parent="TelaHerois/Nome" unique_id=1685219455]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Titulo"
+theme_override_constants/line_spacing = -14
+theme_override_font_sizes/font_size = 56
+text = "Esfaki Ador"
+autowrap_mode = 3
+
+[node name="FuncaoHeroi" type="Label" parent="TelaHerois/Nome" unique_id=1490443771]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "DPS"
+autowrap_mode = 3
+
+[node name="ConfirmarHeroi" type="Button" parent="TelaHerois/Nome" unique_id=961196495]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"BotaoJogar"
+theme_override_font_sizes/font_size = 22
+text = "ESCOLHER"
+
+[node name="Habilidades" type="PanelContainer" parent="TelaHerois" unique_id=2099465855]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -408.0
+offset_top = 60.0
+offset_right = -48.0
+offset_bottom = 60.0
+
+[node name="Lista" type="VBoxContainer" parent="TelaHerois/Habilidades" unique_id=31811206]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Texto" type="Label" parent="TelaHerois/Habilidades/Lista" unique_id=407886826]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "HABILIDADES"
+
+[node name="ListaHabilidades" type="VBoxContainer" parent="TelaHerois/Habilidades/Lista" unique_id=361953130]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Explicacao" type="PanelContainer" parent="TelaHerois/Habilidades/Lista" unique_id=514009356]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vqbl2")
+
+[node name="Lista" type="VBoxContainer" parent="TelaHerois/Habilidades/Lista/Explicacao" unique_id=1909106762]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="NomeHabilidade" type="Label" parent="TelaHerois/Habilidades/Lista/Explicacao/Lista" unique_id=315097545]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_kgems")
+theme_override_font_sizes/font_size = 18
+
+[node name="TextoHabilidade" type="Label" parent="TelaHerois/Habilidades/Lista/Explicacao/Lista" unique_id=1513365728]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="Herois" type="HBoxContainer" parent="TelaHerois" unique_id=1526554541]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -168.0
+offset_bottom = -20.0
+mouse_filter = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="tank" type="VBoxContainer" parent="TelaHerois/Herois" unique_id=1057347650]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Texto" type="Label" parent="TelaHerois/Herois/tank" unique_id=1499742544]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "TANKS"
+
+[node name="Linha" type="HBoxContainer" parent="TelaHerois/Herois/tank" unique_id=1777149699]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="dps" type="VBoxContainer" parent="TelaHerois/Herois" unique_id=703264864]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Texto" type="Label" parent="TelaHerois/Herois/dps" unique_id=734102777]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "DPS"
+
+[node name="Linha" type="HBoxContainer" parent="TelaHerois/Herois/dps" unique_id=994555907]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="suporte" type="VBoxContainer" parent="TelaHerois/Herois" unique_id=841583071]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Texto" type="Label" parent="TelaHerois/Herois/suporte" unique_id=132966448]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "SUPORTES"
+
+[node name="Linha" type="HBoxContainer" parent="TelaHerois/Herois/suporte" unique_id=1917161389]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TelaOpcoes" type="Control" parent="." unique_id=536342038]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="VoltarOpcoes" type="Button" parent="TelaOpcoes" unique_id=1252740472]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 42)
+layout_mode = 0
+offset_left = 48.0
+offset_top = 34.0
+offset_right = 172.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 16
+text = "VOLTAR"
+
+[node name="Titulo" type="Label" parent="TelaOpcoes" unique_id=503966783]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 20.0
+offset_right = 696.0
+offset_bottom = 86.0
+theme_type_variation = &"Titulo"
+text = "Opções"
+vertical_alignment = 1
+
+[node name="Painel" type="PanelContainer" parent="TelaOpcoes" unique_id=1172454614]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 120.0
+offset_right = 568.0
+offset_bottom = 120.0
+
+[node name="Lista" type="VBoxContainer" parent="TelaOpcoes/Painel" unique_id=1109652247]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TextoNome" type="Label" parent="TelaOpcoes/Painel/Lista" unique_id=838129502]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "SEU NOME"
+
+[node name="CampoNome" type="LineEdit" parent="TelaOpcoes/Painel/Lista" unique_id=1509962533]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+placeholder_text = "Jogador"
+max_length = 16
+
+[node name="TextoVolume" type="Label" parent="TelaOpcoes/Painel/Lista" unique_id=2115266967]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "VOLUME"
+
+[node name="Volume" type="HSlider" parent="TelaOpcoes/Painel/Lista" unique_id=163299930]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="TextoControles" type="Label" parent="TelaOpcoes/Painel/Lista" unique_id=1842641315]
+layout_mode = 2
+theme_type_variation = &"Secao"
+text = "CONTROLES"
+
+[node name="Controles" type="GridContainer" parent="TelaOpcoes/Painel/Lista" unique_id=643040939]
+layout_mode = 2
+theme_override_constants/h_separation = 26
+theme_override_constants/v_separation = 3
+columns = 2
+
+[node name="TeclaAndar" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=847814045]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.8509804, 0.44313726, 0.22745098, 1)
+text = "WASD"
+
+[node name="AcaoAndar" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=1877808952]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "Andar"
+
+[node name="TeclaPular" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=2027792466]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.8509804, 0.44313726, 0.22745098, 1)
+text = "Espaço"
+
+[node name="AcaoPular" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=1111001790]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "Pular"
+
+[node name="TeclaAtacar" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=298989021]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.8509804, 0.44313726, 0.22745098, 1)
+text = "Clique"
+
+[node name="AcaoAtacar" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=1175282652]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "Atacar"
+
+[node name="TeclaHabilidades" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=745766657]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.8509804, 0.44313726, 0.22745098, 1)
+text = "Botão direito, E, F e Shift"
+
+[node name="AcaoHabilidades" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=1515124742]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "Habilidades"
+
+[node name="TeclaUltimate" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=962573715]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.8509804, 0.44313726, 0.22745098, 1)
+text = "Q"
+
+[node name="AcaoUltimate" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=1830579667]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "Ultimate"
+
+[node name="TeclaPlacar" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=1524226799]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.8509804, 0.44313726, 0.22745098, 1)
+text = "Tab"
+
+[node name="AcaoPlacar" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=1158929942]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "Placar"
+
+[node name="TeclaPausa" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=1311881015]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.8509804, 0.44313726, 0.22745098, 1)
+text = "Esc"
+
+[node name="AcaoPausa" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=495060893]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "Pausa"
+
+[node name="TeclaTelacheia" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=608090416]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.8509804, 0.44313726, 0.22745098, 1)
+text = "F11"
+
+[node name="AcaoTelacheia" type="Label" parent="TelaOpcoes/Painel/Lista/Controles" unique_id=1588660615]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
+text = "Tela cheia"

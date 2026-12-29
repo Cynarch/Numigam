@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/herois/modelo_taehl.gd" id="1"]
+[ext_resource type="PackedScene" path="res://modelos/taehl.glb" id="2"]
+
+[node name="Taehl" type="Node3D" unique_id=1546111397]
+script = ExtResource("1")
+metros_por_ciclo = 2.0
+balanco_perna = 0.3
+dobra_da_perna = 0.3
+balanco_braco = 0.45
+cor_raios = Color(0.56078434, 0.48235294, 1, 1)
+
+[node name="Corpo" parent="." instance=ExtResource("2")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Tronco" type="Node3D" parent="."]
+
+[node name="CabecaVisual" type="Node3D" parent="Tronco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Bracos" type="Node3D" parent="Tronco"]
+
+[node name="PernaE" type="Node3D" parent="."]
+
+[node name="PernaD" type="Node3D" parent="."]

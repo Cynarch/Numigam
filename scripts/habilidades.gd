@@ -1,0 +1,112 @@
+class_name Habilidades
+extends RefCounted
+## Textos do menu: nome de cada habilidade e o que aparece ao passar o mouse nela.
+## Se mudar o que uma habilidade faz, mude o texto aqui também.
+## Cada linha: [tecla, nome, explicação].
+
+const TEXTOS := {
+	"ork": [
+		["Mouse", "Punho a vapor", "Soco pesado de perto que atinge todos à frente. Acertar enche a pressão, que paga as outras habilidades."],
+		["Direito", "Soco-foguete", "Avança e soca o primeiro inimigo no caminho. Segure para ir mais longe e bater mais forte. Se o alvo bater numa parede, leva dano extra."],
+		["F", "Pisão", "Pisa no chão, fere quem está em volta e joga todos para cima."],
+		["Shift", "Jato de vapor", "Solta vapor e dá um escudo para você e para os aliados por perto."],
+		["Q", "Caldeira", "Abre a caldeira: uma explosão em volta fere e arremessa. Por alguns segundos, a pressão não acaba."],
+		["Passiva", "Blindagem", "Com menos da metade da vida, Sebastião sofre 6% menos dano."],
+	],
+	"rebite": [
+		["Mouse", "Chave gigante", "Golpe de perto que atinge todos à frente."],
+		["Direito", "Rebitador", "Dispara rebites que prendem o inimigo no chão por um instante."],
+		["E", "Gerador de campo", "Monta um gerador no chão. Ele recebe metade do dano de quem do seu time estiver dentro do campo."],
+		["Shift", "Salto guardião", "Salta até o aliado na mira e, por alguns segundos, recebe metade do dano dele. Sem aliado, salta para onde você olha. Fere quem estiver onde você cai."],
+		["Q", "Fortaleza", "Levanta um campo grande em volta de você. O time dentro dele sofre metade do dano, e quem ataca leva choque."],
+		["Passiva", "Sangue de troll", "Rebite começa a se curar mais cedo depois de uma luta."],
+	],
+	"pebe": [
+		["Mouse", "Punhos de pedra", "Dois socos e uma marretada que empurra."],
+		["E", "Casca de pedra", "Dá um escudo de pedra ao aliado na mira, ou a você. No fim, a casca estoura e fere quem está perto."],
+		["F", "Rachadura", "Racha o chão em linha reta e joga os inimigos para cima."],
+		["Shift", "Muro", "Segure para escolher o lugar e solte para erguer um muro que bloqueia tiros e passagem."],
+		["Q", "Gnomo Maluco", "Um anel de muros prende todos em volta enquanto o gnomo faz chover meteoros. O último é gigante. Se o golem cair, o gnomo continua sozinho e usa o Q para construir outro."],
+		["Passiva", "Pés de rocha", "Empurrões movem bem menos o golem."],
+	],
+	"khirgakk": [
+		["Mouse", "Martelo sagrado", "Martelada de perto que atinge todos à frente."],
+		["Direito", "Julgamento", "Bate o martelo no chão: uma linha de luz fere e deixa lentos os inimigos à frente."],
+		["E", "Juramento", "Dá na hora um escudo ao aliado na mira e tira lentidão e prisões dele. Sem aliado na mira, protege você, com um escudo menor."],
+		["Shift", "Investida", "Uma corrida curta para a frente, que fere e empurra quem estiver no caminho."],
+		["Q", "Solo Sagrado", "Fere quem está em volta e deixa um círculo de luz no chão. Dentro dele, o escudo do time vai enchendo, e os inimigos ficam lentos."],
+		["Passiva", "Fé de ferro", "Enquanto tem escudo, Khirgakk sofre 8% menos dano."],
+	],
+	"faisca": [
+		["Mouse", "Garras de choque", "Arranhões rápidos. Cada acerto deixa uma marca no inimigo, até três, e enche a voltagem, que acelera você."],
+		["Direito", "Bomba grudenta", "Segure para mirar e solte para jogar. Ela gruda no cenário. Aperte o botão direito de novo para detonar de longe."],
+		["Shift", "Arrancada", "Atravessa os inimigos na direção em que você olha e estoura as marcas. Estourar três marcas devolve a arrancada na hora."],
+		["F", "Cabo elétrico", "O cabo prende na parede ou no inimigo e puxa você até lá."],
+		["Q", "Raio Vivo", "Vira uma bola de raio, corre muito e dá choque em volta. No fim, explode."],
+		["Passiva", "Estática", "Quem bate em Esfaki Ador de perto leva um choquinho."],
+	],
+	"arc": [
+		["Mouse", "Raio", "Ataque de longe. O raio salta para outro inimigo perto do alvo."],
+		["Direito", "Esfera de tempestade", "Lança uma esfera lenta que dá choque em quem estiver perto dela."],
+		["E", "Descarga", "Solta eletricidade em volta: empurra e deixa lento quem chegou perto demais."],
+		["F", "Queda de raio", "Marca um ponto, e logo depois um raio forte cai nele e deixa lento quem for atingido."],
+		["Q", "Espada Roxa", "Arranca do chão uma espada roxa e luta de perto com ela por alguns segundos. O terceiro corte solta uma onda."],
+		["Passiva", "Ar carregado", "Arc Predonius causa 8% mais dano em quem está lento."],
+	],
+	"mergold": [
+		["Mouse", "Sabre", "Três cortes seguidos. O terceiro é mais forte e empurra."],
+		["Direito", "Contra-golpe", "Levanta o sabre por um instante. O ataque que vier da frente é anulado, e quem atacou de perto leva o golpe de volta."],
+		["Shift", "Corte sônico", "Atravessa os inimigos cortando. Acertar alguém devolve parte da recarga."],
+		["F", "Rugido", "Empurra e deixa lento quem está à sua frente."],
+		["Q", "Circuito", "Salta de inimigo em inimigo, corta cada um e volta para onde começou. Precisa de um inimigo por perto."],
+		["Passiva", "Embalo do mar", "Acertar alguém deixa Mergold 6% mais rápido por um momento."],
+	],
+	"gel": [
+		["Mouse", "Adagas de luz", "Ataques bem rápidos. Pelas costas, causam muito mais dano."],
+		["Direito", "Adaga lançada", "Arremessa uma adaga que fere e deixa lento."],
+		["E", "Refração", "Fica invisível e mais rápido por alguns segundos. O primeiro golpe dado invisível causa dano extra."],
+		["Shift", "Clarão", "Uma explosão de luz cega e deixa lentos os inimigos em volta."],
+		["Q", "Sombra Ambulante", "Surge atrás do inimigo na mira e o golpeia. Causa mais dano em quem tem menos da metade da vida, e derrotar devolve metade da carga."],
+		["Passiva", "Passos de sombra", "Os inimigos não ouvem os passos nem os pulos de Gel Azemn."],
+	],
+	"lazaro": [
+		["Mouse", "Baquetas", "Baquetadas rápidas de perto, uma mão de cada vez."],
+		["Direito", "Tambor", "Bate o tambor: a onda de som fere, empurra e deixa lento quem está em volta. Os mini-Lázaros batem duas vezes mais rápido por 4 segundos."],
+		["E", "Sumiço", "Fica invisível e mais rápido por alguns segundos. Atacar tira a invisibilidade."],
+		["F", "Mini-Lázaros", "Chama três mini-Lázaros que correm atrás dos inimigos e batem neles. Eles podem ser derrotados."],
+		["Auto", "Levanta-te", "Funciona sozinha: se você morrer com 100% de carga, volta na hora com 120 de vida, explode em volta e fica invisível."],
+		["Passiva", "Turma unida", "Cada golpe dos mini-Lázaros em um inimigo devolve 2 de vida a Lázaro."],
+	],
+	"taehl": [
+		["Mouse", "Fio oculto", "Cura o aliado ferido na mira ou fere o inimigo. Ferir também cura um pouco o aliado mais ferido por perto."],
+		["E", "Maldição", "Marca um inimigo. Quem do seu time ferir o amaldiçoado recupera vida."],
+		["F", "Purificação", "Cura você e os aliados em volta e tira lentidão e prisões."],
+		["Shift", "Véu oculto", "Deixa invisível o aliado na mira, ou você, e dá um escudo pequeno. Atacar tira a invisibilidade."],
+		["Q", "Ritual do Pryzma", "Cria um círculo no chão. Dentro dele o time se cura, e ninguém do time morre."],
+		["Passiva", "Dádiva do Pryzma", "Quando Taehl cura alguém, recupera um pouquinho de vida também."],
+	],
+	"jekel": [
+		["Mouse", "Martelo D'Alma", "Clique na batida do círculo da mira para bater mais forte e animar o time. Quatro acertos seguidos soltam um solo."],
+		["E", "Virada", "Troca a música. A Marcha deixa o time mais rápido, e o Peso aumenta o dano. Logo depois da troca, o efeito é maior."],
+		["F", "Riff", "Uma onda de som que empurra e deixa lento."],
+		["Shift", "Refrão", "Dá um escudo para você e para os aliados por perto."],
+		["Q", "Show dos Novos Fusion", "Os inimigos em volta dançam sem poder lutar, e o time fica mais rápido e mais forte."],
+		["Passiva", "Ouvido de músico", "Acertar na batida dá um escudinho a Jekel Fusion."],
+	],
+	"sillus": [
+		["Mouse", "Pedras em órbita", "Arremessa as pedras que giram em volta de você."],
+		["E", "Atração", "Puxa o aliado na mira até você e dá um escudo a ele. Sem aliado na mira, as pedras viram um escudo para você."],
+		["F", "Levitar", "Prende o inimigo no ar por um instante."],
+		["Shift", "Campo leve", "Cria uma área no chão onde o time pula mais alto e os inimigos ficam lentos."],
+		["Q", "Gravidade Zero", "Todos os inimigos da área sobem e depois despencam no chão."],
+		["Passiva", "Pés leves", "Sillus sempre cai devagar."],
+	],
+	"alwin": [
+		["Mouse", "Dardo de sangue", "Ataque de longe. Cada acerto devolve 6 de vida a Alwin."],
+		["Direito", "Lança rubra", "Uma lança que atravessa todos em linha reta. Se acertar alguém, devolve 18 de vida."],
+		["E", "Pacto de sangue", "Gasta 30 de vida para fortalecer o aliado na mira por 5 segundos: mais dano, mais velocidade e um escudo. Sem aliado na mira, gasta 15 e aumenta o seu dano."],
+		["Shift", "Algemas de sangue", "Prende o inimigo no chão por um instante e rouba um pouco de vida."],
+		["Q", "Ritual Escarlate", "Gasta 40 de vida. Você e os aliados em volta ganham dano, velocidade e escudo por alguns segundos, e seus dardos roubam mais vida."],
+		["Passiva", "Sangue fervente", "Com menos da metade da vida, Alwin causa 8% mais dano."],
+	],
+}

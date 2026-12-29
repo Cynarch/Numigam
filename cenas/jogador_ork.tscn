@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/jogador.tscn" id="1_2oe0o"]
+[ext_resource type="PackedScene" path="res://cenas/herois/sebastiao.tscn" id="2_k64q5"]
+[ext_resource type="ArrayMesh" path="res://modelos/sebastiao_braco_d.res" id="3_rba4k"]
+[ext_resource type="ArrayMesh" path="res://modelos/sebastiao_braco_e.res" id="4_abyqf"]
+[ext_resource type="Script" path="res://scripts/herois/ork.gd" id="5_u1nl1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w22rx"]
+height = 2.1
+
+[node name="JogadorOrk" unique_id=1635290556 instance=ExtResource("1_2oe0o")]
+altura_critico = 1.6800000000000002
+
+[node name="Colisao" parent="." index="0" unique_id=32281914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("CapsuleShape3D_w22rx")
+
+[node name="Sebastiao" parent="Modelo" parent_id_path=PackedInt32Array(999508582) index="0" unique_id=809401678 instance=ExtResource("2_k64q5")]
+
+[node name="Cabeca" parent="." index="2" unique_id=192167103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+
+[node name="MaoD" type="Node3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa" parent_id_path=PackedInt32Array(702400133) index="0" unique_id=320479634]
+transform = Transform3D(0.92880297, -0.31372142, 0.19724062, 0.3404319, 0.93261737, -0.119712204, -0.14639375, 0.17833605, 0.9730186, 0.34, -0.36, -0.66)
+
+[node name="Braco" type="MeshInstance3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoD" index="0" unique_id=43322863]
+cast_shadow = 0
+mesh = ExtResource("3_rba4k")
+
+[node name="MaoE" type="Node3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa" parent_id_path=PackedInt32Array(702400133) index="1" unique_id=1914621623]
+transform = Transform3D(0.92880297, 0.31372142, -0.19724062, -0.3404319, 0.93261737, -0.119712204, 0.14639375, 0.17833605, 0.9730186, -0.36, -0.38, -0.64)
+
+[node name="Braco" type="MeshInstance3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoE" index="0" unique_id=479948409]
+cast_shadow = 0
+mesh = ExtResource("4_abyqf")
+
+[node name="Nome" parent="." index="3" unique_id=1298409622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0)
+
+[node name="BarraVida" parent="." index="6" unique_id=440192266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.48, 0)
+
+[node name="Heroi" type="Node" parent="." index="7" unique_id=923685420]
+script = ExtResource("5_u1nl1")
+tecla_1 = 3
+nome = "Sebastião"
+vida_maxima = 450
+velocidade = 0.95
+usa_arma = false
+recarga_1 = 6.0
+tempo_carga_1 = 0.9
+recarga_2 = 11.0
+habilidade_2_mira = false
+dano_para_ultimate = 650.0
+duracao_ultimate = 7.0
+cor_ultimate = Color(1, 0.41960785, 0.14901961, 1)
+melee_dano = 40
+melee_alcance = 4.8
+melee_recarga = 5.0
+simbolos = Array[int]([10, 3, 9, 7])

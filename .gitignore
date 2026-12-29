@@ -1,0 +1,11 @@
+.godot/
+.import/
+.mono/
+.vscode/
+.idea/
+*.tmp
+*.log
+.env
+export_credentials.cfg
+Thumbs.db
+.DS_Store

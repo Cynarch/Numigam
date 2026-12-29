@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/grade.gdshader" id="1_nrf3k"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_nrf3k")
+shader_parameter/cor = Color(0.6627451, 0.4745098, 0.30980393, 1)
+shader_parameter/linha = null

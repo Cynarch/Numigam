@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/grade.gdshader" id="1_bn2g7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bn2g7")
+shader_parameter/cor = Color(0.49019608, 0.54509807, 0.6039216, 1)
+shader_parameter/linha = null

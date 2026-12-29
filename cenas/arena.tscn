@@ -1,0 +1,324 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://modelos/arena.glb" id="1_aaqrn"]
+[ext_resource type="Shape3D" path="res://modelos/arena_colisao_areia.res" id="2_rsenm"]
+[ext_resource type="Shape3D" path="res://modelos/arena_colisao_emblema.res" id="3_pw5y6"]
+[ext_resource type="Shape3D" path="res://modelos/arena_colisao_muros.res" id="4_blurf"]
+[ext_resource type="Shape3D" path="res://modelos/arena_colisao_degraus.res" id="5_6dtfb"]
+[ext_resource type="Shape3D" path="res://modelos/arena_colisao_lajes.res" id="6_m2eo3"]
+[ext_resource type="Shape3D" path="res://modelos/arena_colisao_colunas.res" id="7_cs6hx"]
+[ext_resource type="Shape3D" path="res://modelos/arena_colisao_ruinas.res" id="8_s1kqw"]
+[ext_resource type="Shape3D" path="res://modelos/arena_colisao_caixotes.res" id="9_1junw"]
+[ext_resource type="Shape3D" path="res://modelos/arena_colisao_portas.res" id="10_53ud7"]
+[ext_resource type="Shape3D" path="res://modelos/arena_colisao_ferro.res" id="11_a5r0g"]
+[ext_resource type="Shape3D" path="res://modelos/arena_colisao_abobada.res" id="12_epq5f"]
+[ext_resource type="PackedScene" path="res://cenas/objetivos/base.tscn" id="13_488a3"]
+[ext_resource type="Script" path="res://scripts/objetivos/base_do_time.gd" id="14_kpvel"]
+[ext_resource type="PackedScene" path="res://cenas/objetivos/ponto.tscn" id="15_0vkc0"]
+[ext_resource type="Script" path="res://scripts/objetivos/ponto.gd" id="16_xq4sv"]
+[ext_resource type="PackedScene" path="res://cenas/objetivos/carga.tscn" id="17_pt1wd"]
+[ext_resource type="Script" path="res://scripts/objetivos/carga.gd" id="18_wrgg7"]
+[ext_resource type="PackedScene" path="res://cenas/caixinha_som.tscn" id="19_hhhr2"]
+[ext_resource type="Script" path="res://scripts/caixinha_som.gd" id="20_fuhm0"]
+[ext_resource type="PackedScene" path="res://cenas/alvo.tscn" id="21_gibv5"]
+[ext_resource type="Script" path="res://scripts/alvo.gd" id="22_t4bud"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3sr0f"]
+points = PackedVector3Array(11.773328, 3.2, -10.641957, 10.641957, 3.2, -11.773328, 14.672465, 5.66, -13.541095, 13.541095, 5.66, -14.672465, 11.773328, 2.9, -10.641957, 10.641957, 2.9, -11.773328, 14.672465, 5.3599997, -13.541095, 13.541095, 5.3599997, -14.672465)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4w8vr"]
+points = PackedVector3Array(12.692567, 0, -8.520637, 11.490485, 0, -7.318555, 9.545941, 3.5, -11.667262, 8.34386, 3.5, -10.46518, 12.692567, -0.3, -8.520637, 11.490485, -0.3, -7.318555, 9.545941, 3.2, -11.667262, 8.34386, 3.2, -10.46518)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1xw8f"]
+points = PackedVector3Array(9.439876, 3.51, -11.6319065, 8.520637, 3.51, -12.551146, 10.040916, 3.2, -12.232947, 9.121677, 3.2, -13.152186, 9.439876, 3.21, -11.6319065, 8.520637, 3.21, -12.551146, 10.040916, 2.9, -12.232947, 9.121677, 2.9, -13.152186)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_40836"]
+points = PackedVector3Array(-10.641958, 3.2, -11.773327, -11.773329, 3.2, -10.641956, -13.541096, 5.66, -14.672464, -14.672466, 5.66, -13.541094, -10.641958, 2.9, -11.773327, -11.773329, 2.9, -10.641956, -13.541096, 5.3599997, -14.672464, -14.672466, 5.3599997, -13.541094)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qvc38"]
+points = PackedVector3Array(-11.773327, 3.2, 10.641958, -10.641956, 3.2, 11.773329, -14.672464, 5.66, 13.541096, -13.541094, 5.66, 14.672466, -11.773327, 2.9, 10.641958, -10.641956, 2.9, 11.773329, -14.672464, 5.3599997, 13.541096, -13.541094, 5.3599997, 14.672466)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fsqn2"]
+points = PackedVector3Array(-12.692566, 0, 8.5206375, -11.490484, 0, 7.318556, -9.54594, 3.5, 11.667263, -8.343859, 3.5, 10.465181, -12.692566, -0.3, 8.5206375, -11.490484, -0.3, 7.318556, -9.54594, 3.2, 11.667263, -8.343859, 3.2, 10.465181)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_alsrj"]
+points = PackedVector3Array(-9.439875, 3.51, 11.631907, -8.520636, 3.51, 12.5511465, -10.0409155, 3.2, 12.232948, -9.121676, 3.2, 13.152187, -9.439875, 3.21, 11.631907, -8.520636, 3.21, 12.5511465, -10.0409155, 2.9, 12.232948, -9.121676, 2.9, 13.152187)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7b3yg"]
+points = PackedVector3Array(10.641957, 3.2, 11.773328, 11.773328, 3.2, 10.641957, 13.541095, 5.66, 14.672465, 14.672465, 5.66, 13.541095, 10.641957, 2.9, 11.773328, 11.773328, 2.9, 10.641957, 13.541095, 5.3599997, 14.672465, 14.672465, 5.3599997, 13.541095)
+
+[sub_resource type="Environment" id="Environment_mlfju"]
+background_mode = 1
+background_color = Color(0.078431375, 0.07058824, 0.101960786, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8117647, 0.78431374, 0.8627451, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="Curve3D" id="Curve3D_1a4fp"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0.41666666, 0, -0.6666667, 0, 0, 11, -0.76666665, 0, 1.3333334, 0.76666665, 0, -1.3333334, 2.5, 0, 7, -1.1333333, 0, 1.0833334, 1.1333333, 0, -1.0833334, 4.6, 0, 3, -0.65000004, 0, 1, 0.65000004, 0, -1, 9.3, 0, 0.5, 0.8500001, 0, 0.5, -0.8500001, 0, -0.5, 8.5, 0, -3, 1.4166666, 0, -0.5, -1.4166666, 0, 0.5, 4.2, 0, -2.5, 1.4, 0, -0.8333333, -1.4, 0, 0.8333333, 0, 0, 0, 1.4666667, 0, -0.05, -1.4666667, 0, 0.05, -4.2, 0, 2.5, 0.7666667, 0, 0.9166667, -0.7666667, 0, -0.9166667, -8.8, 0, 0.3, -0.70000005, 0, 0.5833333, 0.70000005, 0, -0.5833333, -8.8, 0, -3, -1.0500001, 0, 0.6666667, 1.0500001, 0, -0.6666667, -4.6, 0, -3.2, -0.76666665, 0, 1.3000001, 0.76666665, 0, -1.3000001, -2.5, 0, -7, -0.41666666, 0, 0.6666667, 0, 0, 0, 0, 0, -11),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 13
+
+[node name="Mapa" type="Node3D" unique_id=1808567474]
+
+[node name="Modelo" type="Node3D" parent="." unique_id=82651332 instance=ExtResource("1_aaqrn")]
+
+[node name="Colisao" type="Node3D" parent="." unique_id=1160666094]
+
+[node name="Chao" type="StaticBody3D" parent="Colisao" unique_id=1292964352]
+
+[node name="Areia" type="CollisionShape3D" parent="Colisao/Chao" unique_id=1872039511]
+visible = false
+shape = ExtResource("2_rsenm")
+
+[node name="Emblema" type="CollisionShape3D" parent="Colisao/Chao" unique_id=1686493543]
+visible = false
+shape = ExtResource("3_pw5y6")
+
+[node name="Muros" type="CollisionShape3D" parent="Colisao/Chao" unique_id=1749099841]
+visible = false
+shape = ExtResource("4_blurf")
+
+[node name="Degraus" type="CollisionShape3D" parent="Colisao/Chao" unique_id=1341006647]
+visible = false
+shape = ExtResource("5_6dtfb")
+
+[node name="Lajes" type="CollisionShape3D" parent="Colisao/Chao" unique_id=239526671]
+visible = false
+shape = ExtResource("6_m2eo3")
+
+[node name="Colunas" type="CollisionShape3D" parent="Colisao/Chao" unique_id=702914183]
+visible = false
+shape = ExtResource("7_cs6hx")
+
+[node name="Ruinas" type="CollisionShape3D" parent="Colisao/Chao" unique_id=161921652]
+visible = false
+shape = ExtResource("8_s1kqw")
+
+[node name="Caixotes" type="CollisionShape3D" parent="Colisao/Chao" unique_id=582205800]
+visible = false
+shape = ExtResource("9_1junw")
+
+[node name="Portas" type="CollisionShape3D" parent="Colisao/Chao" unique_id=1389997353]
+visible = false
+shape = ExtResource("10_53ud7")
+
+[node name="Grade" type="StaticBody3D" parent="Colisao" unique_id=1243731219]
+
+[node name="Ferro" type="CollisionShape3D" parent="Colisao/Grade" unique_id=1094347925]
+visible = false
+shape = ExtResource("11_a5r0g")
+
+[node name="Teto" type="StaticBody3D" parent="Colisao" unique_id=1520840212 groups=["movel"]]
+
+[node name="Abobada" type="CollisionShape3D" parent="Colisao/Teto" unique_id=2034190742]
+visible = false
+shape = ExtResource("12_epq5f")
+
+[node name="Rampas" type="StaticBody3D" parent="Colisao" unique_id=445126245]
+
+[node name="Arquibancada1" type="CollisionShape3D" parent="Colisao/Rampas" unique_id=1908953126]
+shape = SubResource("ConvexPolygonShape3D_3sr0f")
+
+[node name="Escada1" type="CollisionShape3D" parent="Colisao/Rampas" unique_id=474014389]
+shape = SubResource("ConvexPolygonShape3D_4w8vr")
+
+[node name="Patamar1" type="CollisionShape3D" parent="Colisao/Rampas" unique_id=1952989939]
+shape = SubResource("ConvexPolygonShape3D_1xw8f")
+
+[node name="Arquibancada2" type="CollisionShape3D" parent="Colisao/Rampas" unique_id=1125740074]
+shape = SubResource("ConvexPolygonShape3D_40836")
+
+[node name="Arquibancada3" type="CollisionShape3D" parent="Colisao/Rampas" unique_id=2063435722]
+shape = SubResource("ConvexPolygonShape3D_qvc38")
+
+[node name="Escada2" type="CollisionShape3D" parent="Colisao/Rampas" unique_id=483824860]
+shape = SubResource("ConvexPolygonShape3D_fsqn2")
+
+[node name="Patamar2" type="CollisionShape3D" parent="Colisao/Rampas" unique_id=148997038]
+shape = SubResource("ConvexPolygonShape3D_alsrj")
+
+[node name="Arquibancada4" type="CollisionShape3D" parent="Colisao/Rampas" unique_id=1117040603]
+shape = SubResource("ConvexPolygonShape3D_7b3yg")
+
+[node name="Ligacoes" type="Node3D" parent="." unique_id=543908594]
+
+[node name="Escada1" type="NavigationLink3D" parent="Ligacoes" unique_id=551058980]
+start_position = Vector3(12.268303, 0.1, -7.3185554)
+end_position = Vector3(8.237794, 3.6, -11.349064)
+
+[node name="Patamar1" type="NavigationLink3D" parent="Ligacoes" unique_id=1598638328]
+start_position = Vector3(8.237794, 3.6, -11.349064)
+end_position = Vector3(9.758074, 3.3, -12.869344)
+
+[node name="Escada2" type="NavigationLink3D" parent="Ligacoes" unique_id=1587889706]
+start_position = Vector3(-12.268302, 0.1, 7.3185563)
+end_position = Vector3(-8.237793, 3.6, 11.349065)
+
+[node name="Patamar2" type="NavigationLink3D" parent="Ligacoes" unique_id=1049089585]
+start_position = Vector3(-8.237793, 3.6, 11.349065)
+end_position = Vector3(-9.758073, 3.3, 12.869345)
+
+[node name="Luzes" type="Node3D" parent="." unique_id=792402007]
+
+[node name="Lustre" type="OmniLight3D" parent="Luzes" unique_id=469271128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.6, 0)
+light_color = Color(1, 0.8509804, 0.627451, 1)
+light_energy = 2.6
+light_specular = 0.2
+omni_range = 27.0
+omni_attenuation = 0.8
+
+[node name="Tochas1" type="OmniLight3D" parent="Luzes" unique_id=1302787156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.485281, 3.6, 8.485281)
+light_color = Color(1, 0.6039216, 0.2901961, 1)
+light_energy = 1.5
+light_specular = 0.2
+omni_range = 11.0
+omni_attenuation = 0.8
+
+[node name="Tochas2" type="OmniLight3D" parent="Luzes" unique_id=2037214289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.485281, 3.6, 8.485281)
+light_color = Color(1, 0.6039216, 0.2901961, 1)
+light_energy = 1.5
+light_specular = 0.2
+omni_range = 11.0
+omni_attenuation = 0.8
+
+[node name="Tochas3" type="OmniLight3D" parent="Luzes" unique_id=2047183944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.485281, 3.6, -8.485281)
+light_color = Color(1, 0.6039216, 0.2901961, 1)
+light_energy = 1.5
+light_specular = 0.2
+omni_range = 11.0
+omni_attenuation = 0.8
+
+[node name="Tochas4" type="OmniLight3D" parent="Luzes" unique_id=772048472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.485281, 3.6, -8.485281)
+light_color = Color(1, 0.6039216, 0.2901961, 1)
+light_energy = 1.5
+light_specular = 0.2
+omni_range = 11.0
+omni_attenuation = 0.8
+
+[node name="VitralSul" type="OmniLight3D" parent="Luzes" unique_id=976730861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 20.5)
+light_color = Color(0.6627451, 0.54509807, 1, 1)
+light_energy = 1.6
+light_specular = 0.2
+omni_range = 15.0
+omni_attenuation = 0.8
+
+[node name="VitralNorte" type="OmniLight3D" parent="Luzes" unique_id=1231891544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, -20.5)
+light_color = Color(1, 0.54509807, 0.72156864, 1)
+light_energy = 1.6
+light_specular = 0.2
+omni_range = 15.0
+omni_attenuation = 0.8
+
+[node name="Sol" type="DirectionalLight3D" parent="Luzes" unique_id=1382627283]
+transform = Transform3D(0.90630776, -0.39184484, 0.15831561, 0, 0.37460664, 0.92718387, -0.42261827, -0.8403139, 0.3395089, 0, 0, 0)
+light_color = Color(1, 0.9411765, 0.8627451, 1)
+light_energy = 0.55
+
+[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=992274918]
+environment = SubResource("Environment_mlfju")
+
+[node name="BaseAzul" type="Node3D" parent="." unique_id=165935085 instance=ExtResource("13_488a3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.62, 21)
+script = ExtResource("14_kpvel")
+
+[node name="BaseLaranja" type="Node3D" parent="." unique_id=631692518 instance=ExtResource("13_488a3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5.62, -21)
+script = ExtResource("14_kpvel")
+lado = 2
+
+[node name="Ponto" type="Node3D" parent="." unique_id=1634070160 instance=ExtResource("15_0vkc0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+script = ExtResource("16_xq4sv")
+raio = 4.5
+
+[node name="Carga" type="Path3D" parent="." unique_id=886258888 instance=ExtResource("17_pt1wd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+curve = SubResource("Curve3D_1a4fp")
+script = ExtResource("18_wrgg7")
+modo = "carga"
+raio = 4.5
+
+[node name="CaixinhaDeSom" type="Node3D" parent="." unique_id=15402041 instance=ExtResource("19_hhhr2")]
+transform = Transform3D(0.9393727, 0, 0.3428978, 0, 1, 0, -0.3428978, 0, 0.9393727, 5.6, 5.6, 22.6)
+script = ExtResource("20_fuhm0")
+
+[node name="PontosDeNascimento" type="Node3D" parent="." unique_id=1822987113]
+
+[node name="Ponto1" type="Marker3D" parent="PontosDeNascimento" unique_id=1821538880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 11)
+
+[node name="Ponto2" type="Marker3D" parent="PontosDeNascimento" unique_id=1175583518]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.15, -11)
+
+[node name="Ponto3" type="Marker3D" parent="PontosDeNascimento" unique_id=327921076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.15, 11)
+
+[node name="Ponto4" type="Marker3D" parent="PontosDeNascimento" unique_id=1966286266]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, 0.15, -11)
+
+[node name="Ponto5" type="Marker3D" parent="PontosDeNascimento" unique_id=1683018204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.15, 11)
+
+[node name="Ponto6" type="Marker3D" parent="PontosDeNascimento" unique_id=492591552]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0.15, -11)
+
+[node name="Ponto7" type="Marker3D" parent="PontosDeNascimento" unique_id=125850267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.15, 11)
+
+[node name="Ponto8" type="Marker3D" parent="PontosDeNascimento" unique_id=1977680544]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.5, 0.15, -11)
+
+[node name="Alvos" type="Node3D" parent="." unique_id=36472188]
+
+[node name="Alvo1" type="AnimatableBody3D" parent="Alvos" unique_id=220910145 instance=ExtResource("21_gibv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.1, 3)
+sync_to_physics = false
+script = ExtResource("22_t4bud")
+
+[node name="Alvo2" type="AnimatableBody3D" parent="Alvos" unique_id=1788291650 instance=ExtResource("21_gibv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.1, -2)
+sync_to_physics = false
+script = ExtResource("22_t4bud")
+
+[node name="Alvo3" type="AnimatableBody3D" parent="Alvos" unique_id=1210496720 instance=ExtResource("21_gibv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -8)
+sync_to_physics = false
+script = ExtResource("22_t4bud")
+deslocamento = Vector3(6, 0, 0)
+
+[node name="Alvo4" type="AnimatableBody3D" parent="Alvos" unique_id=321537994 instance=ExtResource("21_gibv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.1, 1)
+sync_to_physics = false
+script = ExtResource("22_t4bud")
+
+[node name="Alvo5" type="AnimatableBody3D" parent="Alvos" unique_id=838116182 instance=ExtResource("21_gibv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.1, -3)
+sync_to_physics = false
+script = ExtResource("22_t4bud")
+deslocamento = Vector3(0, 0, 5)
+
+[node name="Alvo6" type="AnimatableBody3D" parent="Alvos" unique_id=286284395 instance=ExtResource("21_gibv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 5.6, -21)
+sync_to_physics = false
+script = ExtResource("22_t4bud")
+deslocamento = Vector3(6, 0, 0)
+
+[node name="Alvo7" type="AnimatableBody3D" parent="Alvos" unique_id=148487340 instance=ExtResource("21_gibv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 5.6, 0)
+sync_to_physics = false
+script = ExtResource("22_t4bud")
+
+[node name="Alvo8" type="AnimatableBody3D" parent="Alvos" unique_id=398790147 instance=ExtResource("21_gibv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 5.6, 0)
+sync_to_physics = false
+script = ExtResource("22_t4bud")

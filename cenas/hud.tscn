@@ -1,0 +1,595 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_nkjil"]
+[ext_resource type="Script" path="res://scripts/icone_habilidade.gd" id="2_8alo0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8alo0"]
+bg_color = Color(0.9, 0.05, 0.02, 0.1)
+border_width_left = 46
+border_width_top = 46
+border_width_right = 46
+border_width_bottom = 46
+border_color = Color(0.9, 0.08, 0.04, 0.55)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbhdj"]
+draw_center = false
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.37, 0.86, 1, 0.55)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jfuea"]
+bg_color = Color(0.05, 0.08, 0.12, 0.75)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jnuu4"]
+bg_color = Color(0.34509805, 0.8509804, 0.46666667, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_recurso"]
+bg_color = Color(1, 0.55, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chefe"]
+bg_color = Color(0.85, 0.2, 0.16, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_345sl"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.04, 0.07, 0.11, 0.88)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="HUD" type="CanvasLayer" unique_id=418434605]
+script = ExtResource("1_nkjil")
+
+[node name="Tela" type="Control" parent="." unique_id=557491518]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dano" type="Panel" parent="Tela" unique_id=70343829]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8alo0")
+
+[node name="Mira" type="Control" parent="Tela" unique_id=1010366609]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+
+[node name="Cima" type="ColorRect" parent="Tela/Mira" unique_id=1769032320]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -13.0
+offset_right = 1.0
+offset_bottom = -5.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.9)
+
+[node name="Baixo" type="ColorRect" parent="Tela/Mira" unique_id=1643307076]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 5.0
+offset_right = 1.0
+offset_bottom = 13.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.9)
+
+[node name="Esq" type="ColorRect" parent="Tela/Mira" unique_id=774764412]
+layout_mode = 0
+offset_left = -13.0
+offset_top = -1.0
+offset_right = -5.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.9)
+
+[node name="Dir" type="ColorRect" parent="Tela/Mira" unique_id=473599386]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -1.0
+offset_right = 13.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.9)
+
+[node name="Acerto" type="Control" parent="Tela/Mira" unique_id=1404891978]
+unique_name_in_owner = true
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Traco1" type="Line2D" parent="Tela/Mira/Acerto" unique_id=2078850893]
+points = PackedVector2Array(6.3639607, 6.3639607, 13.435029, 13.435029)
+width = 2.5
+
+[node name="Traco2" type="Line2D" parent="Tela/Mira/Acerto" unique_id=776270020]
+points = PackedVector2Array(-6.3639607, 6.3639607, -13.435029, 13.435029)
+width = 2.5
+
+[node name="Traco3" type="Line2D" parent="Tela/Mira/Acerto" unique_id=1392923936]
+points = PackedVector2Array(-6.363961, -6.3639603, -13.43503, -13.435027)
+width = 2.5
+
+[node name="Traco4" type="Line2D" parent="Tela/Mira/Acerto" unique_id=2120177240]
+points = PackedVector2Array(6.36396, -6.363962, 13.435026, -13.435031)
+width = 2.5
+
+[node name="Status" type="Label" parent="Tela" unique_id=1810956343]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 19.0
+offset_bottom = 41.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 6
+
+[node name="Municao" type="Label" parent="Tela" unique_id=1144613533]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -78.0
+offset_right = -30.0
+offset_bottom = -26.0
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 6
+text = "30 / 30"
+horizontal_alignment = 2
+
+[node name="BordaUltimate" type="Panel" parent="Tela" unique_id=174384095]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vbhdj")
+
+[node name="Habilidades" type="HBoxContainer" parent="Tela" unique_id=1998361054]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -122.0
+offset_right = 200.0
+offset_bottom = -18.0
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="IconeMelee" type="Control" parent="Tela/Habilidades" unique_id=474067942]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 88)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+script = ExtResource("2_8alo0")
+simbolo = 3
+tecla = "F"
+
+[node name="Icone1" type="Control" parent="Tela/Habilidades" unique_id=311994848]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 88)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+script = ExtResource("2_8alo0")
+
+[node name="Icone2" type="Control" parent="Tela/Habilidades" unique_id=1738219905]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 88)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+script = ExtResource("2_8alo0")
+simbolo = 1
+tecla = "Shift"
+
+[node name="IconeUltimate" type="Control" parent="Tela/Habilidades" unique_id=544550603]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 104)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+script = ExtResource("2_8alo0")
+simbolo = 2
+tecla = "Q"
+cor = Color(1, 0.7882353, 0.23529412, 1)
+
+[node name="Vida" type="ProgressBar" parent="Tela" unique_id=1610216080]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -50.0
+offset_right = 310.0
+offset_bottom = -28.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_jfuea")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jnuu4")
+max_value = 200.0
+value = 200.0
+show_percentage = false
+
+[node name="Forca" type="ProgressBar" parent="Tela"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = 70.0
+offset_right = 70.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_jfuea")
+theme_override_styles/fill = SubResource("StyleBoxFlat_recurso")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="AliadoMirado" type="Label" parent="Tela"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 34.0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.6156863, 0.9411765, 0.6784314, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="PlacarTimes" type="HBoxContainer" parent="Tela"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 40.0
+offset_right = 220.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_constants/separation = 36
+
+[node name="PontosAzul" type="Label" parent="Tela/PlacarTimes"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.29803923, 0.7647059, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 2
+
+[node name="PontosLaranja" type="Label" parent="Tela/PlacarTimes"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 0.6039216, 0.23529412, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 8
+
+[node name="Chefe" type="VBoxContainer" parent="Tela"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -290.0
+offset_top = 44.0
+offset_right = 290.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TextoChefe" type="Label" parent="Tela/Chefe"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 1
+
+[node name="VidaChefe" type="ProgressBar" parent="Tela/Chefe"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_jfuea")
+theme_override_styles/fill = SubResource("StyleBoxFlat_chefe")
+show_percentage = false
+
+[node name="AvisoChefe" type="Label" parent="Tela/Chefe"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 1
+
+[node name="Faixa" type="VBoxContainer" parent="Tela"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_top = 0.24
+anchor_bottom = 0.24
+offset_bottom = 130.0
+mouse_filter = 2
+
+[node name="TituloFaixa" type="Label" parent="Tela/Faixa"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 1
+
+[node name="TextoFaixa" type="Label" parent="Tela/Faixa"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 1
+
+[node name="Aliados" type="VBoxContainer" parent="Tela"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 18.0
+offset_top = 56.0
+offset_right = 218.0
+offset_bottom = 300.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ModeloAliado" type="VBoxContainer" parent="Tela"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Nome" type="Label" parent="Tela/ModeloAliado"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 5
+
+[node name="Vida" type="ProgressBar" parent="Tela/ModeloAliado"]
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_jfuea")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jnuu4")
+show_percentage = false
+
+[node name="Recurso" type="ProgressBar" parent="Tela"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -118.0
+offset_right = 310.0
+offset_bottom = -98.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_jfuea")
+theme_override_styles/fill = SubResource("StyleBoxFlat_recurso")
+show_percentage = false
+
+[node name="TextoRecurso" type="Label" parent="Tela/Recurso"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 4
+vertical_alignment = 1
+
+[node name="TextoVida" type="Label" parent="Tela" unique_id=81309550]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -90.0
+offset_right = 310.0
+offset_bottom = -54.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 6
+text = "200 / 200"
+
+[node name="Resumo" type="Label" parent="Tela" unique_id=1828495170]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 14.0
+offset_right = 200.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="Avisos" type="VBoxContainer" parent="Tela" unique_id=945197757]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -480.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 200.0
+mouse_filter = 2
+
+[node name="Morte" type="ColorRect" parent="Tela" unique_id=612256312]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.2, 0.01, 0.01, 0.5)
+
+[node name="TextoMorte" type="Label" parent="Tela/Morte" unique_id=1478473600]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Placar" type="CenterContainer" parent="Tela" unique_id=607962604]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Fundo" type="PanelContainer" parent="Tela/Placar" unique_id=34082492]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_345sl")
+
+[node name="Lista" type="VBoxContainer" parent="Tela/Placar/Fundo" unique_id=1074272107]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titulo" type="Label" parent="Tela/Placar/Fundo/Lista" unique_id=1152478672]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Placar"
+horizontal_alignment = 1
+
+[node name="Tabela" type="GridContainer" parent="Tela/Placar/Fundo/Lista" unique_id=1229797406]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="Pausa" type="ColorRect" parent="." unique_id=1752196182]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.07, 0.11, 0.78)
+
+[node name="Centro" type="CenterContainer" parent="Pausa" unique_id=619796301]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Lista" type="VBoxContainer" parent="Pausa/Centro" unique_id=1519020795]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titulo" type="Label" parent="Pausa/Centro/Lista" unique_id=2132787735]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Pausa"
+horizontal_alignment = 1
+
+[node name="TextoSensibilidade" type="Label" parent="Pausa/Centro/Lista" unique_id=972176076]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Sensibilidade do mouse"
+
+[node name="Sensibilidade" type="HSlider" parent="Pausa/Centro/Lista" unique_id=1856284438]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+min_value = 0.1
+max_value = 3.0
+step = 0.05
+value = 1.0
+
+[node name="TextoVolume" type="Label" parent="Pausa/Centro/Lista"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Volume"
+
+[node name="Volume" type="HSlider" parent="Pausa/Centro/Lista"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="BotaoContinuar" type="Button" parent="Pausa/Centro/Lista" unique_id=1766429511]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Continuar"
+
+[node name="BotaoMenu" type="Button" parent="Pausa/Centro/Lista" unique_id=36573168]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Voltar ao menu"

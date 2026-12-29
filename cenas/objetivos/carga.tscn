@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetivos/carga.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="forma"]
+size = Vector3(1.8, 1.5, 2.8)
+
+[sub_resource type="BoxMesh" id="caixa"]
+size = Vector3(1.8, 1.1, 2.8)
+
+[sub_resource type="CylinderMesh" id="roda"]
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.2
+
+[node name="Carga" type="Path3D"]
+script = ExtResource("1")
+modo = "carga"
+raio = 4.5
+
+[node name="Carrinho" type="AnimatableBody3D" parent="." groups=["movel"]]
+sync_to_physics = false
+
+[node name="Colisao" type="CollisionShape3D" parent="Carrinho"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("forma")
+
+[node name="Visual" type="Node3D" parent="Carrinho"]
+
+[node name="Caixa" type="MeshInstance3D" parent="Carrinho/Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("caixa")
+
+[node name="Roda1" type="MeshInstance3D" parent="Carrinho/Visual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.95, 0.35, -0.9)
+mesh = SubResource("roda")
+
+[node name="Roda2" type="MeshInstance3D" parent="Carrinho/Visual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.95, 0.35, -0.9)
+mesh = SubResource("roda")
+
+[node name="Roda3" type="MeshInstance3D" parent="Carrinho/Visual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.95, 0.35, 0.9)
+mesh = SubResource("roda")
+
+[node name="Roda4" type="MeshInstance3D" parent="Carrinho/Visual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.95, 0.35, 0.9)
+mesh = SubResource("roda")

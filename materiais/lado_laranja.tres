@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/grade.gdshader" id="1_yiaem"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_yiaem")
+shader_parameter/cor = Color(0.7882353, 0.43529412, 0.16862746, 1)
+shader_parameter/linha = null

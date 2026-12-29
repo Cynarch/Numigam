@@ -1,0 +1,331 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiais/chao.tres" id="1_s13sd"]
+[ext_resource type="Material" path="res://materiais/parede.tres" id="2_qdfy1"]
+[ext_resource type="Material" path="res://materiais/lado_azul.tres" id="3_uaioj"]
+[ext_resource type="Material" path="res://materiais/lado_laranja.tres" id="4_n16se"]
+[ext_resource type="Material" path="res://materiais/plataforma.tres" id="5_ei77o"]
+[ext_resource type="Material" path="res://materiais/cobertura.tres" id="6_jjo2x"]
+[ext_resource type="PackedScene" path="res://cenas/alvo.tscn" id="7_q4ihw"]
+[ext_resource type="Script" path="res://scripts/alvo.gd" id="8_i83c0"]
+[ext_resource type="PackedScene" path="res://cenas/caixinha_som.tscn" id="9_caixa"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ryni4"]
+sky_top_color = Color(0.23137255, 0.47058824, 0.72156864, 1)
+sky_horizon_color = Color(0.7372549, 0.8392157, 0.91764706, 1)
+ground_bottom_color = Color(0.3372549, 0.40392157, 0.47843137, 1)
+ground_horizon_color = Color(0.7372549, 0.8392157, 0.91764706, 1)
+
+[sub_resource type="Sky" id="Sky_kksps"]
+sky_material = SubResource("ProceduralSkyMaterial_ryni4")
+
+[sub_resource type="Environment" id="Environment_1omod"]
+background_mode = 2
+sky = SubResource("Sky_kksps")
+ambient_light_source = 2
+ambient_light_color = Color(0.8117647, 0.8392157, 0.87058824, 1)
+ambient_light_energy = 0.42
+reflected_light_source = 1
+
+[node name="Mapa" type="Node3D" unique_id=1818048418]
+
+[node name="Estrutura" type="Node3D" parent="." unique_id=141437518]
+
+[node name="Chao" type="CSGBox3D" parent="Estrutura" unique_id=1941452466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(42, 1, 66)
+material = ExtResource("1_s13sd")
+
+[node name="ParedeOeste" type="CSGBox3D" parent="Estrutura" unique_id=875514334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 3.5, 0)
+use_collision = true
+size = Vector3(1, 7, 66)
+material = ExtResource("2_qdfy1")
+
+[node name="ParedeLeste" type="CSGBox3D" parent="Estrutura" unique_id=910270853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 3.5, 0)
+use_collision = true
+size = Vector3(1, 7, 66)
+material = ExtResource("2_qdfy1")
+
+[node name="ParedeAzul" type="CSGBox3D" parent="Estrutura" unique_id=258449046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 33)
+use_collision = true
+size = Vector3(43, 7, 1)
+material = ExtResource("3_uaioj")
+
+[node name="ParedeLaranja" type="CSGBox3D" parent="Estrutura" unique_id=1733835123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -33)
+use_collision = true
+size = Vector3(43, 7, 1)
+material = ExtResource("4_n16se")
+
+[node name="PlataformaCentral" type="CSGBox3D" parent="Estrutura" unique_id=189404720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+use_collision = true
+size = Vector3(12, 2.5, 10)
+material = ExtResource("5_ei77o")
+
+[node name="RampaCentralAzul" type="CSGBox3D" parent="Estrutura" unique_id=863816786]
+transform = Transform3D(1, 0, 0, 0, 0.94174194, -0.33633637, 0, 0.33633637, 0.94174194, 0, 1.0616516, 8.432733)
+use_collision = true
+size = Vector3(4, 0.4, 7.4330344)
+material = ExtResource("5_ei77o")
+
+[node name="RampaCentralLaranja" type="CSGBox3D" parent="Estrutura" unique_id=1956581138]
+transform = Transform3D(1, 0, 0, 0, 0.94174194, 0.33633637, 0, -0.33633637, 0.94174194, 0, 1.0616516, -8.432733)
+use_collision = true
+size = Vector3(4, 0.4, 7.4330344)
+material = ExtResource("5_ei77o")
+
+[node name="PassarelaOeste" type="CSGBox3D" parent="Estrutura" unique_id=1620973463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 1.25, 0)
+use_collision = true
+size = Vector3(5.5, 2.5, 18)
+material = ExtResource("5_ei77o")
+
+[node name="RampaAzulOeste" type="CSGBox3D" parent="Estrutura" unique_id=426754865]
+transform = Transform3D(1, 0, 0, 0, 0.94174194, -0.33633637, 0, 0.33633637, 0.94174194, -17.75, 1.0616516, 12.432733)
+use_collision = true
+size = Vector3(3.5, 0.4, 7.4330344)
+material = ExtResource("5_ei77o")
+
+[node name="RampaLaranjaOeste" type="CSGBox3D" parent="Estrutura" unique_id=814250529]
+transform = Transform3D(1, 0, 0, 0, 0.94174194, 0.33633637, 0, -0.33633637, 0.94174194, -17.75, 1.0616516, -12.432733)
+use_collision = true
+size = Vector3(3.5, 0.4, 7.4330344)
+material = ExtResource("5_ei77o")
+
+[node name="DivisoriaLaranjaOeste" type="CSGBox3D" parent="Estrutura" unique_id=1221030374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2, -16)
+use_collision = true
+size = Vector3(1, 4, 9)
+material = ExtResource("2_qdfy1")
+
+[node name="BaseLaranjaOeste" type="CSGBox3D" parent="Estrutura" unique_id=1041526146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.75, -23.5)
+use_collision = true
+size = Vector3(8, 3.5, 1)
+material = ExtResource("4_n16se")
+
+[node name="CaixaLaranjaOeste" type="CSGBox3D" parent="Estrutura" unique_id=1756503456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.65, -14)
+use_collision = true
+size = Vector3(2, 1.3, 2)
+material = ExtResource("6_jjo2x")
+
+[node name="CaixaBaixaLaranjaOeste" type="CSGBox3D" parent="Estrutura" unique_id=1789667005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.55, -20)
+use_collision = true
+size = Vector3(3, 1.1, 1.2)
+material = ExtResource("6_jjo2x")
+
+[node name="CoberturaAltaLaranjaOeste" type="CSGBox3D" parent="Estrutura" unique_id=1468029733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 3.1, -3)
+use_collision = true
+size = Vector3(2, 1.2, 0.6)
+material = ExtResource("6_jjo2x")
+
+[node name="DivisoriaAzulOeste" type="CSGBox3D" parent="Estrutura" unique_id=1119755230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2, 16)
+use_collision = true
+size = Vector3(1, 4, 9)
+material = ExtResource("2_qdfy1")
+
+[node name="BaseAzulOeste" type="CSGBox3D" parent="Estrutura" unique_id=1772227706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.75, 23.5)
+use_collision = true
+size = Vector3(8, 3.5, 1)
+material = ExtResource("3_uaioj")
+
+[node name="CaixaAzulOeste" type="CSGBox3D" parent="Estrutura" unique_id=2039242477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.65, 14)
+use_collision = true
+size = Vector3(2, 1.3, 2)
+material = ExtResource("6_jjo2x")
+
+[node name="CaixaBaixaAzulOeste" type="CSGBox3D" parent="Estrutura" unique_id=498238735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.55, 20)
+use_collision = true
+size = Vector3(3, 1.1, 1.2)
+material = ExtResource("6_jjo2x")
+
+[node name="CoberturaAltaAzulOeste" type="CSGBox3D" parent="Estrutura" unique_id=966409006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 3.1, 3)
+use_collision = true
+size = Vector3(2, 1.2, 0.6)
+material = ExtResource("6_jjo2x")
+
+[node name="PassarelaLeste" type="CSGBox3D" parent="Estrutura" unique_id=1439403691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 1.25, 0)
+use_collision = true
+size = Vector3(5.5, 2.5, 18)
+material = ExtResource("5_ei77o")
+
+[node name="RampaAzulLeste" type="CSGBox3D" parent="Estrutura" unique_id=433139007]
+transform = Transform3D(1, 0, 0, 0, 0.94174194, -0.33633637, 0, 0.33633637, 0.94174194, 17.75, 1.0616516, 12.432733)
+use_collision = true
+size = Vector3(3.5, 0.4, 7.4330344)
+material = ExtResource("5_ei77o")
+
+[node name="RampaLaranjaLeste" type="CSGBox3D" parent="Estrutura" unique_id=1570888798]
+transform = Transform3D(1, 0, 0, 0, 0.94174194, 0.33633637, 0, -0.33633637, 0.94174194, 17.75, 1.0616516, -12.432733)
+use_collision = true
+size = Vector3(3.5, 0.4, 7.4330344)
+material = ExtResource("5_ei77o")
+
+[node name="DivisoriaLaranjaLeste" type="CSGBox3D" parent="Estrutura" unique_id=1951615535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2, -16)
+use_collision = true
+size = Vector3(1, 4, 9)
+material = ExtResource("2_qdfy1")
+
+[node name="BaseLaranjaLeste" type="CSGBox3D" parent="Estrutura" unique_id=2012793754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.75, -23.5)
+use_collision = true
+size = Vector3(8, 3.5, 1)
+material = ExtResource("4_n16se")
+
+[node name="CaixaLaranjaLeste" type="CSGBox3D" parent="Estrutura" unique_id=1415261890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.65, -14)
+use_collision = true
+size = Vector3(2, 1.3, 2)
+material = ExtResource("6_jjo2x")
+
+[node name="CaixaBaixaLaranjaLeste" type="CSGBox3D" parent="Estrutura" unique_id=1970548970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.55, -20)
+use_collision = true
+size = Vector3(3, 1.1, 1.2)
+material = ExtResource("6_jjo2x")
+
+[node name="CoberturaAltaLaranjaLeste" type="CSGBox3D" parent="Estrutura" unique_id=676798987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3.1, -3)
+use_collision = true
+size = Vector3(2, 1.2, 0.6)
+material = ExtResource("6_jjo2x")
+
+[node name="DivisoriaAzulLeste" type="CSGBox3D" parent="Estrutura" unique_id=1323646649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2, 16)
+use_collision = true
+size = Vector3(1, 4, 9)
+material = ExtResource("2_qdfy1")
+
+[node name="BaseAzulLeste" type="CSGBox3D" parent="Estrutura" unique_id=2007968083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.75, 23.5)
+use_collision = true
+size = Vector3(8, 3.5, 1)
+material = ExtResource("3_uaioj")
+
+[node name="CaixaAzulLeste" type="CSGBox3D" parent="Estrutura" unique_id=401928249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.65, 14)
+use_collision = true
+size = Vector3(2, 1.3, 2)
+material = ExtResource("6_jjo2x")
+
+[node name="CaixaBaixaAzulLeste" type="CSGBox3D" parent="Estrutura" unique_id=660225599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.55, 20)
+use_collision = true
+size = Vector3(3, 1.1, 1.2)
+material = ExtResource("6_jjo2x")
+
+[node name="CoberturaAltaAzulLeste" type="CSGBox3D" parent="Estrutura" unique_id=745428751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3.1, 3)
+use_collision = true
+size = Vector3(2, 1.2, 0.6)
+material = ExtResource("6_jjo2x")
+
+[node name="CaixinhaDeSom" parent="." instance=ExtResource("9_caixa")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -19.9, 0, 31.9)
+
+[node name="PontosDeNascimento" type="Node3D" parent="." unique_id=923225314]
+
+[node name="Ponto1" type="Marker3D" parent="PontosDeNascimento" unique_id=1602231688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 28)
+
+[node name="Ponto2" type="Marker3D" parent="PontosDeNascimento" unique_id=312363752]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.05, -28)
+
+[node name="Ponto3" type="Marker3D" parent="PontosDeNascimento" unique_id=104318622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 28)
+
+[node name="Ponto4" type="Marker3D" parent="PontosDeNascimento" unique_id=553330051]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 0.05, -28)
+
+[node name="Ponto5" type="Marker3D" parent="PontosDeNascimento" unique_id=1013211557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, 28)
+
+[node name="Ponto6" type="Marker3D" parent="PontosDeNascimento" unique_id=268832342]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0.05, -28)
+
+[node name="Ponto7" type="Marker3D" parent="PontosDeNascimento" unique_id=1625684228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.05, 28)
+
+[node name="Ponto8" type="Marker3D" parent="PontosDeNascimento" unique_id=799936737]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8, 0.05, -28)
+
+[node name="Ponto9" type="Marker3D" parent="PontosDeNascimento" unique_id=1416596205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, 28)
+
+[node name="Ponto10" type="Marker3D" parent="PontosDeNascimento" unique_id=276041831]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 0.05, -28)
+
+[node name="Alvos" type="Node3D" parent="." unique_id=20289808]
+
+[node name="Alvo1" type="AnimatableBody3D" parent="Alvos" unique_id=220910145 instance=ExtResource("7_q4ihw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 18)
+sync_to_physics = false
+script = ExtResource("8_i83c0")
+
+[node name="Alvo2" type="AnimatableBody3D" parent="Alvos" unique_id=749430148 instance=ExtResource("7_q4ihw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 13)
+sync_to_physics = false
+script = ExtResource("8_i83c0")
+
+[node name="Alvo3" type="AnimatableBody3D" parent="Alvos" unique_id=96938309 instance=ExtResource("7_q4ihw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+sync_to_physics = false
+script = ExtResource("8_i83c0")
+deslocamento = Vector3(4, 0, 0)
+
+[node name="Alvo4" type="AnimatableBody3D" parent="Alvos" unique_id=1235919272 instance=ExtResource("7_q4ihw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 12)
+sync_to_physics = false
+script = ExtResource("8_i83c0")
+
+[node name="Alvo5" type="AnimatableBody3D" parent="Alvos" unique_id=641057355 instance=ExtResource("7_q4ihw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 2.5, 0)
+sync_to_physics = false
+script = ExtResource("8_i83c0")
+deslocamento = Vector3(0, 0, 6)
+
+[node name="Alvo6" type="AnimatableBody3D" parent="Alvos" unique_id=810653657 instance=ExtResource("7_q4ihw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 2.5, 0)
+sync_to_physics = false
+script = ExtResource("8_i83c0")
+deslocamento = Vector3(0, 0, 6)
+
+[node name="Alvo7" type="AnimatableBody3D" parent="Alvos" unique_id=604867124 instance=ExtResource("7_q4ihw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -12)
+sync_to_physics = false
+script = ExtResource("8_i83c0")
+
+[node name="Alvo8" type="AnimatableBody3D" parent="Alvos" unique_id=2024496734 instance=ExtResource("7_q4ihw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -18)
+sync_to_physics = false
+script = ExtResource("8_i83c0")
+
+[node name="Alvo9" type="AnimatableBody3D" parent="Alvos" unique_id=256821715 instance=ExtResource("7_q4ihw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, -13)
+sync_to_physics = false
+script = ExtResource("8_i83c0")
+
+[node name="Sol" type="DirectionalLight3D" parent="." unique_id=1507198133]
+transform = Transform3D(0.81915206, -0.45198438, 0.35312894, 0, 0.6156615, 0.7880107, -0.57357645, -0.6455006, 0.5043204, 0, 0, 0)
+light_color = Color(1, 0.94509804, 0.8627451, 1)
+light_energy = 0.75
+shadow_enabled = true
+directional_shadow_max_distance = 70.0
+
+[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=1121482900]
+environment = SubResource("Environment_1omod")
