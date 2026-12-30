@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/jogador_conjurador.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://cenas/herois/forja.tscn" id="2_modelo"]
+[ext_resource type="Script" path="res://scripts/herois/forja.gd" id="3_heroi"]
+
+[node name="JogadorForja" instance=ExtResource("1_base")]
+
+[node name="Forja" parent="Modelo" index="0" instance=ExtResource("2_modelo")]
+
+[node name="Heroi" type="Node" parent="." index="7"]
+script = ExtResource("3_heroi")
+nome = "Forja"
+vida_maxima = 250
+velocidade = 0.98
+usa_arma = false
+recarga_1 = 11.0
+recarga_2 = 9.0
+habilidade_2_mira = false
+dano_para_ultimate = 620
+cor_ultimate = Color(1.0, 0.5725, 0.3765, 1)
+tecla_melee = 3
+melee_dano = 32
+melee_alcance = 18.0
+melee_recarga = 7.0
+simbolos = Array[int]([14, 13, 6, 16])

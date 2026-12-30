@@ -123,6 +123,10 @@ var _recuo := 0.0
 var _arma_repouso := Vector3.ZERO
 var _giro_repouso := Vector3.ZERO
 var _tempo_passos := 0.0
+var _ritmo := 0.0
+var _queda := 0.0
+var _impacto_chao := 0.0
+var _inclinacao_maos := 0.0
 var _jogo: Jogo
 var _mira_granada: MiraGranada
 var _granada_mao: Node3D
@@ -302,9 +306,22 @@ func _seguir_rede(delta: float) -> void:
 	_animar_corpo(delta, v, _no_ar < 0.05)
 
 
+var _tempo_visual := 0.0
+
+
 func _animar_corpo(delta: float, v: Vector3, no_chao: bool) -> void:
-	corpo.animar(global_basis.inverse() * (Vector3.ZERO if morto else v), no_chao or morto, cabeca.rotation.x, rede_ultimate, delta)
 	_tocar_passos(delta, v, no_chao)
+	_tempo_visual += delta
+	# O som e a simulação continuam na frequência de física.
+	var observador := get_viewport().get_camera_3d()
+	if observador and not morto:
+		var longe := observador.global_position.distance_squared_to(global_position) > 324.0
+		var atras := observador.is_position_behind(global_position + Vector3.UP)
+		if _tempo_visual < (0.1 if atras else 0.032 if longe else 0.0):
+			return
+	delta = _tempo_visual
+	_tempo_visual = 0.0
+	corpo.animar(global_basis.inverse() * (Vector3.ZERO if morto else v), no_chao or morto, cabeca.rotation.x, rede_ultimate, delta)
 	if dancando and not morto:
 		corpo.dancar()
 	corpo.mostrar_estado(escudo > 0, lentidao > 0.0, oculto, amaldicoado)
@@ -439,7 +456,19 @@ func _animar_primeira_pessoa(delta: float) -> void:
 	var rapidez := Vector2(velocity.x, velocity.z).length()
 	if is_on_floor():
 		_tempo_passos += rapidez * delta
-	var balanco := Vector3(sin(_tempo_passos * 1.3) * 0.008, -absf(cos(_tempo_passos * 1.3)) * 0.008, 0)
+		_impacto_chao = maxf(_impacto_chao, _queda)
+		_queda = 0.0
+	else:
+		_queda = clampf(-velocity.y * 0.004, 0.0, 0.045)
+	_impacto_chao *= exp(-12.0 * delta)
+	var mistura := 1.0 - exp(-10.0 * delta)
+	_ritmo = lerpf(_ritmo, clampf(rapidez / 7.0, 0.0, 1.1) if is_on_floor() else 0.0, mistura)
+	_inclinacao_maos = lerpf(_inclinacao_maos, clampf(-velocity.dot(global_basis.x) * 0.009, -0.09, 0.09), mistura)
+	var fase := _tempo_passos * 1.3
+	var balanco := Vector3(sin(fase) * 0.014, cos(fase * 2.0) * 0.009, sin(fase * 2.0) * 0.006) * _ritmo
+	balanco.y += sin(_jogo.agora() * 0.0022) * 0.003 - _impacto_chao
+	if heroi.mirando:
+		balanco *= 0.25
 	_recuo = move_toward(_recuo, 0.0, delta * 8.0)
 	var baixa := sin(clampf(recarregando / TEMPO_RECARGA, 0.0, 1.0) * PI)
 	if heroi.mirando:
@@ -451,7 +480,7 @@ func _animar_primeira_pessoa(delta: float) -> void:
 	camera.h_offset = randf_range(-1, 1) * 0.06 * _tremor
 	camera.v_offset = randf_range(-1, 1) * 0.06 * _tremor
 	arma.position = _arma_repouso + balanco + Vector3(0, -0.14 * baixa, 0.05 * _recuo)
-	arma.rotation = _giro_repouso + Vector3(0.03 * _recuo - 0.7 * baixa, 0, 0.35 * sin(_arremesso * PI))
+	arma.rotation = _giro_repouso + Vector3(0.03 * _recuo - 0.7 * baixa, 0, 0.35 * sin(_arremesso * PI) + _inclinacao_maos * (0.2 if heroi.mirando else 1.0))
 	if mao_e:
 		var pose: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]
 		if heroi.carregando:

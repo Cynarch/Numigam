@@ -11,11 +11,11 @@ void vertex() {
 
 void fragment() {
 	vec2 borda = step(vec2(0.02, 0.16), UV) * step(UV, vec2(0.98, 0.84));
-	vec3 cheia = mix(vec3(0.95, 0.2, 0.15), vec3(0.3, 0.9, 0.4), smoothstep(0.2, 0.6, vida));
+	vec3 cheia = vec3(0.16, 0.94, 0.66);
 	if (inimigo) {
 		cheia = vec3(0.95, 0.25, 0.2);
 	}
 	float dentro = borda.x * borda.y;
 	float x = (UV.x - 0.02) / 0.96;
-	ALBEDO = mix(vec3(0.03), x <= vida ? cheia : (x <= vida + escudo ? vec3(1.0, 0.8, 0.25) : vec3(0.18)), dentro);
+	ALBEDO = mix(vec3(0.03), x <= vida ? cheia : (x <= vida + escudo ? (inimigo ? vec3(1.0, 0.8, 0.25) : vec3(0.25, 0.65, 1.0)) : vec3(0.18)), dentro);
 }

@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" path="res://imagens/menu/logo.png" id="7_5qu4j"]
 [ext_resource type="Texture2D" path="res://imagens/menu/brasa.png" id="8_we1rt"]
 [ext_resource type="Texture2D" path="res://imagens/menu/modo_treino.jpg" id="9_h7at5"]
-[ext_resource type="FontFile" path="res://fontes/Caudex-Bold.ttf" id="10_kgems"]
+[ext_resource type="FontFile" path="res://fontes/BarlowCondensed-SemiBold.ttf" id="10_kgems"]
 [ext_resource type="Texture2D" path="res://imagens/menu/modo_bots.jpg" id="11_hialk"]
 [ext_resource type="Texture2D" path="res://imagens/menu/modo_chefe.jpg" id="12_dr0ct"]
 [ext_resource type="Texture2D" path="res://imagens/menu/modo_criar.jpg" id="13_5ov2j"]
@@ -1026,9 +1026,9 @@ vertical_alignment = 1
 [node name="Nome" type="VBoxContainer" parent="TelaHerois" unique_id=463125990]
 layout_mode = 0
 offset_left = 48.0
-offset_top = 190.0
-offset_right = 398.0
-offset_bottom = 490.0
+offset_top = 100.0
+offset_right = 524.0
+offset_bottom = 260.0
 mouse_filter = 2
 theme_override_constants/separation = 4
 
@@ -1044,7 +1044,7 @@ autowrap_mode = 3
 [node name="FuncaoHeroi" type="Label" parent="TelaHerois/Nome" unique_id=1490443771]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
 text = "DPS"
 autowrap_mode = 3
@@ -1106,16 +1106,15 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 15
 autowrap_mode = 3
 
-[node name="Herois" type="HBoxContainer" parent="TelaHerois" unique_id=1526554541]
+[node name="Herois" type="VBoxContainer" parent="TelaHerois" unique_id=1526554541]
 unique_name_in_owner = true
 layout_mode = 0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -168.0
-offset_bottom = -20.0
+offset_left = 48.0
+offset_top = 278.0
+offset_right = 528.0
+offset_bottom = 686.0
 mouse_filter = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 14
 alignment = 1
 
 [node name="tank" type="VBoxContainer" parent="TelaHerois/Herois" unique_id=1057347650]
@@ -1131,7 +1130,7 @@ text = "TANKS"
 [node name="Linha" type="HBoxContainer" parent="TelaHerois/Herois/tank" unique_id=1777149699]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 5
 
 [node name="dps" type="VBoxContainer" parent="TelaHerois/Herois" unique_id=703264864]
 layout_mode = 2
@@ -1146,7 +1145,7 @@ text = "DPS"
 [node name="Linha" type="HBoxContainer" parent="TelaHerois/Herois/dps" unique_id=994555907]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 5
 
 [node name="suporte" type="VBoxContainer" parent="TelaHerois/Herois" unique_id=841583071]
 layout_mode = 2
@@ -1161,7 +1160,7 @@ text = "SUPORTES"
 [node name="Linha" type="HBoxContainer" parent="TelaHerois/Herois/suporte" unique_id=1917161389]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 5
 
 [node name="TelaOpcoes" type="Control" parent="." unique_id=536342038]
 unique_name_in_owner = true

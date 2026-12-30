@@ -75,7 +75,11 @@ func pensar(delta: float) -> void:
 		if _primeira_busca:
 			_primeira_busca = false
 			_troca_alvo = (1 + absi(str(_eu.name).to_int()) % 18) / 60.0
-		_alvo = _escolher_alvo()
+		var novo := _escolher_alvo()
+		if novo != _alvo:
+			_tempo_vendo = 0.0
+			_sabe_posicao = false
+		_alvo = novo
 	var vendo := false
 	var distancia := 1000.0
 	if _alvo:
@@ -166,6 +170,8 @@ func _escolher_alvo() -> Jogador:
 			continue
 		# Prefere quem está perto, à vista e com pouca vida.
 		var d := _eu.global_position.distance_to(j.global_position) + 5.0 * j.vida / j.heroi.vida_maxima
+		if _jogo.objetivo and _jogo.objetivo.dentro(j.global_position):
+			d -= 8.0 if _jogo.objetivo.prorrogacao else 4.0
 		# Quem luta de perto procura um adversário que ainda não esteja cercado.
 		if _de_perto():
 			d += 5.0 * maxi(_atacantes(j).size() - ATACANTES + 1, 0)
@@ -201,6 +207,10 @@ func _decidir_recuo(delta: float) -> void:
 	_recuando = maxf(_recuando - delta, 0.0)
 	_espera_recuo = maxf(_espera_recuo - delta, 0.0)
 	var fracao := float(_eu.vida) / _eu.heroi.vida_maxima
+	var zona := _jogo.objetivo
+	if zona and zona.prorrogacao and zona.na_zona[_eu.time] <= 1:
+		_recuando = 0.0
+		return
 	if fracao < VIDA_PARA_RECUAR and _eu.heroi.recua_bot() and _espera_recuo <= 0.0 and not _eu.rede_ultimate:
 		_recuando = 9.0
 		_espera_recuo = 22.0
@@ -220,7 +230,11 @@ func _ponto_longe_do_alvo() -> Vector3:
 	return melhor
 
 
+var _teste_lateral := 0.0
+
+
 func _andar(delta: float, vendo: bool, distancia: float) -> void:
+	_teste_lateral -= delta
 	_troca_lado -= delta
 	if _troca_lado <= 0.0:
 		_troca_lado = randf_range(0.6, 1.5)
@@ -229,7 +243,12 @@ func _andar(delta: float, vendo: bool, distancia: float) -> void:
 	var faixa := _eu.heroi.distancia_bot()
 	var objetivo := _jogo.objetivo
 	var destino := objetivo.destino_do_bot(_eu) if objetivo else Vector3.INF
-	if _recuando > 0.0:
+	if objetivo and objetivo.prorrogacao and objetivo.na_zona[_eu.time] <= 1:
+		# Não abandona a disputa para perseguir um inimigo ou procurar cura.
+		var centro := objetivo.centro()
+		if _longe(centro, objetivo.raio * 0.55):
+			direcao = _seguir_caminho(delta, centro)
+	elif _recuando > 0.0:
 		direcao = _seguir_caminho(delta, _destino_patrulha)
 	elif objetivo and _longe(destino, objetivo.raio + maxf(faixa.y, 4.0)):
 		direcao = _seguir_caminho(delta, destino)  # longe da zona, não para no meio do caminho para brigar
@@ -239,10 +258,13 @@ func _andar(delta: float, vendo: bool, distancia: float) -> void:
 		para_alvo.y = 0.0
 		para_alvo = para_alvo.normalized()
 		var lateral := para_alvo.cross(Vector3.UP) * lado
-		if not _jogo.linha_livre(_eu.global_position + Vector3.UP * 0.8, _eu.global_position + Vector3.UP * 0.8 + lateral * 1.6):
-			lado = -lado
-			_troca_lado = 0.8
-			lateral = -lateral
+		if faixa.x > 0.0 and _teste_lateral <= 0.0:
+			_teste_lateral = 0.12
+			var peito := _eu.global_position + Vector3.UP * 0.8
+			if not _jogo.linha_livre(peito, peito + lateral * 1.6):
+				lado = -lado
+				_troca_lado = 0.8
+				lateral = -lateral
 		if faixa.x > 0.0:
 			direcao = lateral
 			if distancia < faixa.x:

@@ -12,6 +12,7 @@ var _renasce_em := 0.0
 var _estilo_borda: StyleBoxFlat
 var _causa_morte := ""
 var _troca_aliados := 0.0
+var _troca_placar := 0.0
 var _clarao: ColorRect
 var _metronomo: Metronomo
 
@@ -22,6 +23,7 @@ var _quadros := 0
 var _amostras_lentas := 0
 var _amostras_rapidas := 0
 var _escala_original: float
+var _qualidade_reduzida := 0
 
 
 func _preparar_fps() -> void:
@@ -58,20 +60,39 @@ func _atualizar_fps() -> void:
 		_amostras_lentas = 0
 		_amostras_rapidas = 0
 		return
-	_amostras_lentas = _amostras_lentas + 1 if fps < 40 else 0
-	_amostras_rapidas = _amostras_rapidas + 1 if fps > 57 else 0
-	if _amostras_lentas == 4 and _escala_original > 0.75:
-		get_viewport().scaling_3d_scale = 0.75
-	elif _amostras_rapidas == 16:
-		get_viewport().scaling_3d_scale = _escala_original
+	# O intervalo entre trocas evita reconstruir os buffers a cada oscilação.
+	_amostras_lentas = _amostras_lentas + 1 if fps < 48 else 0
+	_amostras_rapidas = _amostras_rapidas + 1 if fps > 58 else 0
+	if _amostras_lentas >= 3 and _qualidade_reduzida < 2:
+		_ajustar_custo(_qualidade_reduzida + 1)
+	elif _amostras_rapidas >= 24 and _qualidade_reduzida > 0:
+		_ajustar_custo(_qualidade_reduzida - 1)
+
+
+func _ajustar_custo(nivel: int) -> void:
+	_amostras_lentas = 0
+	_amostras_rapidas = 0
+	_qualidade_reduzida = nivel
+	var escala: float = [_escala_original, 0.8, 0.62][nivel]
+	get_viewport().scaling_3d_scale = minf(_escala_original, escala)
+	var mapa := get_parent().get_node_or_null("Mapa/Luzes")
+	if mapa:
+		for luz in mapa.get_children():
+			if luz is OmniLight3D and (luz.name.begins_with("Tochas") or luz.name.begins_with("Vitral")):
+				luz.visible = nivel == 0
+	if ModeloHeroi.economizar_passes != (nivel > 0):
+		ModeloHeroi.economizar_passes = nivel > 0
+		get_tree().call_group("modelos_ativos", "_vestir")
 
 
 func _exit_tree() -> void:
+	ModeloHeroi.economizar_passes = false
 	get_viewport().scaling_3d_scale = _escala_original
 
 
 func _ready() -> void:
 	_preparar_fps()
+	_fps.add_theme_font_override("font", preload("res://fontes/BarlowCondensed-SemiBold.ttf"))
 	acerto.modulate.a = 0.0
 	%Pausa.visible = false
 	_estilo_borda = %BordaUltimate.get_theme_stylebox("panel").duplicate()
@@ -99,7 +120,12 @@ func _process(delta: float) -> void:
 	_mostrar_chefe()
 	%Placar.visible = Input.is_action_pressed("placar") and not pausado
 	if %Placar.visible:
-		_montar_placar()
+		_troca_placar -= delta
+		if _troca_placar <= 0.0:
+			_troca_placar = 0.2
+			_montar_placar()
+	else:
+		_troca_placar = 0.0
 	if %Morte.visible and not get_tree().paused:
 		_renasce_em = maxf(_renasce_em - delta, 0.0)
 		%TextoMorte.text = "%s\nRenascendo em %d..." % [_causa_morte, ceili(_renasce_em)]
@@ -149,7 +175,7 @@ func cegar(tempo: float) -> void:
 
 
 func definir_status(texto: String) -> void:
-	%Status.text = texto
+	%Status.text = texto.to_upper()
 
 
 func definir_municao(atual: int, total: int) -> void:
@@ -172,10 +198,7 @@ func marcar_acerto(critico: bool, derrotou := false) -> void:
 # -------------------------------------------------------- vida e placar
 
 func definir_vida(atual: int, total: int, escudo: int, perdeu: bool) -> void:
-	%Vida.max_value = total
-	%Vida.value = atual
-	%TextoVida.text = "%d / %d" % [atual, total] + ("  +%d" % escudo if escudo > 0 else "")
-	%Vida.self_modulate = Color("ff5a4d") if atual <= total * 0.3 else Color.WHITE
+	%Vitalidade.atualizar(atual, total, escudo)
 	if perdeu:
 		if _tween_dano:
 			_tween_dano.kill()
@@ -226,25 +249,26 @@ func _mostrar_aliados() -> void:
 	while %Aliados.get_child_count() > lista.size():
 		%Aliados.get_child(-1).free()
 	while %Aliados.get_child_count() < lista.size():
-		%Aliados.add_child(%ModeloAliado.duplicate(0))
+		%Aliados.add_child(%ModeloAliado.duplicate(Node.DUPLICATE_SCRIPTS))
 		%Aliados.get_child(-1).visible = true
 	for i in lista.size():
 		var j: Jogador = lista[i]
 		var linha: Control = %Aliados.get_child(i)
 		linha.modulate.a = 0.45 if j.morto else 1.0
-		linha.get_node("Nome").text = j.nome_exibido()
-		linha.get_node("Vida").max_value = j.heroi.vida_maxima
-		linha.get_node("Vida").value = j.vida
+		linha.identificar(j.tipo, j.nome_exibido())
+		linha.atualizar(j.vida, j.heroi.vida_maxima, j.escudo)
 
 
 func anunciar_abate(autor: String, vitima: String, arma: String, time_autor := 0) -> void:
 	var linha := Label.new()
 	linha.add_theme_color_override("font_color", Jogo.CORES_TIMES[time_autor])
-	linha.text = "%s  >  %s   (%s)" % [autor, vitima, arma]
+	linha.text = "%s    /    %s    /    %s" % [autor, arma.to_upper(), vitima]
 	linha.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	linha.add_theme_font_size_override("font_size", 17)
 	linha.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
-	linha.add_theme_constant_override("outline_size", 6)
+	linha.add_theme_constant_override("outline_size", 3)
+	linha.size_flags_horizontal = Control.SIZE_SHRINK_END
+	linha.add_theme_stylebox_override("normal", %Status.get_theme_stylebox("normal"))
 	%Avisos.add_child(linha)
 	if %Avisos.get_child_count() > 5:
 		%Avisos.get_child(0).queue_free()
@@ -294,6 +318,7 @@ func _celula(tabela: GridContainer, texto: String, cor: Color) -> void:
 
 ## Ajusta a tela ao herói escolhido.
 func configurar_heroi(h: Heroi) -> void:
+	%Vitalidade.identificar(h.jogador.tipo, h.nome)
 	var icones: Array[IconeHabilidade] = [%IconeMelee, %Icone1, %Icone2, %IconeUltimate]
 	for i in icones.size():
 		icones[i].simbolo = h.simbolos[i]
@@ -329,7 +354,7 @@ func atualizar_heroi(h: Heroi) -> void:
 	%Forca.visible = h.carregando
 	%Forca.value = minf(h.forca, 1.0)
 	%Forca.self_modulate = Color("ffd23c") if h.forca >= 1.0 else Color.WHITE
-	%Resumo.text = "Abates %d     Mortes %d" % [h.jogador.abates, h.jogador.mortes]
+	%Resumo.text = "ABATES   %d      /      MORTES   %d" % [h.jogador.abates, h.jogador.mortes]
 	if h.ultimate_restante > 0.0:
 		%IconeUltimate.atualizar(h.ultimate_restante / h.duracao_ultimate, _segundos(h.ultimate_restante), true)
 	else:

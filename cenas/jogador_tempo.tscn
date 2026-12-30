@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/jogador_conjurador.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://cenas/herois/tempo.tscn" id="2_modelo"]
+[ext_resource type="Script" path="res://scripts/herois/tempo.gd" id="3_heroi"]
+
+[node name="JogadorTempo" instance=ExtResource("1_base")]
+
+[node name="Tempo" parent="Modelo" index="0" instance=ExtResource("2_modelo")]
+
+[node name="Heroi" type="Node" parent="." index="7"]
+script = ExtResource("3_heroi")
+nome = "Tempo"
+vida_maxima = 210
+velocidade = 1.0
+usa_arma = false
+recarga_1 = 9.0
+recarga_2 = 10.0
+habilidade_2_mira = false
+dano_para_ultimate = 580
+cor_ultimate = Color(0.5804, 0.6353, 1.0, 1)
+tecla_melee = 3
+melee_dano = 31
+melee_alcance = 17.0
+melee_recarga = 7.0
+simbolos = Array[int]([42, 37, 43, 44])

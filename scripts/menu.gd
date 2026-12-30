@@ -12,12 +12,12 @@ const DICAS := {
 }
 const DICAS_OBJETIVO := {
 	"ponto": "Ponto: fiquem no centro da arena até somar 100%.",
-	"carga": "Carga: um time empurra o carrinho até o portão, o outro impede, e depois trocam.",
+	"carga": "Porto do Sol • Escolte o Cofre Solar até o portão. Depois, os times trocam de lado.",
 }
 
 ## Onde o herói 3D aparece em cada tela (esquerda, topo, direita, base), de 0 a 1. Fora da lista, ele some.
 const LUGAR_DO_HEROI := {
-	"TelaHerois": Vector4(0.27, 0.05, 0.7, 0.77),
+	"TelaHerois": Vector4(0.395, 0.11, 0.705, 0.93),
 	"TelaOpcoes": Vector4(0.48, 0.06, 0.98, 0.97),
 }
 
@@ -180,7 +180,7 @@ func _criar_cartao(id: String, grupo: ButtonGroup) -> Button:
 	b.toggle_mode = true
 	b.button_group = grupo
 	b.theme_type_variation = "Cartao"
-	b.custom_minimum_size = Vector2(82, 112)
+	b.custom_minimum_size = Vector2(55, 88)
 	b.tooltip_text = Sessao.HEROIS[id].nome
 	for estado: String in ["pressed", "hover_pressed"]:
 		var caixa := StyleBoxFlat.new()
@@ -200,15 +200,16 @@ func _criar_cartao(id: String, grupo: ButtonGroup) -> Button:
 	foto.offset_left = 4
 	foto.offset_right = -4
 	foto.offset_top = 4
-	foto.offset_bottom = -26
+	foto.offset_bottom = -23
 	var nome := Label.new()
-	nome.text = Sessao.HEROIS[id].nome
-	nome.add_theme_font_size_override("font_size", 12)
+	nome.text = Sessao.HEROIS[id].nome.get_slice(" ", 0)
+	nome.add_theme_font_size_override("font_size", 14 if nome.text.length() <= 8 else 12)
+	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nome.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(nome)
 	nome.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	nome.offset_top = -27
+	nome.offset_top = -26
 	nome.offset_bottom = -3
 	return b
 
@@ -296,7 +297,7 @@ func _escolher_heroi(id: String) -> void:
 	var dados: Dictionary = Sessao.HEROIS[id]
 	(%Herois.get_node("%s/Linha/%s" % [dados.funcao, id]) as Button).button_pressed = true
 	%Palco.mostrar(id, _cor_do_time())
-	%NomeHeroi.text = dados.nome
+	%NomeHeroi.text = dados.nome.to_upper()
 	%NomeHeroi.add_theme_color_override("font_color", dados.cor)
 	%FuncaoHeroi.text = dados.resumo
 	%HeroiJogar.text = dados.nome

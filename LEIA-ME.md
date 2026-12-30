@@ -45,7 +45,18 @@ O dash fica no Shift (Mergold, Esfaki Ador e o salto do Rebite). O botão direit
 
 Para mudar uma tecla, abra a cena do herói, clique no nó `Heroi` e use o grupo `Teclas`. Não deixe duas habilidades na mesma tecla. Depois troque a tecla no texto do menu, em `scripts/habilidades.gd`.
 
+## Escolta e elenco
+
+Em uma partida com bots, escolha 3x3 ou 6x6 e Carga para jogar no Porto do Sol (`cenas/porto_sol.tscn`). Escolha Ponto para voltar à arena. A carga é um cofre que atravessa o porto por duas etapas.
+
+São oito personagens por função. Os novos tanks são Brasa, Boreal, Raiz e Ônix. Vespa, Nimbo e Mirra entram como DPS. Aurora, Maré, Tempo e Forja são suportes. Passe o mouse sobre as habilidades na seleção para consultar efeitos e comandos. Os 11 compartilham `scripts/herois/conjurador.gd` e cada kit fica no script do personagem.
+
+O contador de FPS aparece no canto superior direito. Após três amostras abaixo de 48 FPS, o jogo reduz o custo do cenário e a resolução 3D, primeiro para 80% e depois para 62% se a lentidão continuar. A resolução do HUD é preservada. Após 24 amostras acima de 58 FPS, recupera um nível de qualidade.
+
 ## Modelos 3D
+
+O arquivo `modelos/Fontes_Blender.zip` contém as peças editáveis de Alwin e do novo elenco. Extraia fora do projeto. O jogo carrega as malhas .res e anima as articulações por código.
+
 
 O Alwin usa a cena `cenas/herois/alwin.tscn`, com malhas em `modelos/alwin/` e movimento da capa em `scripts/herois/modelo_alwin.gd`. As luvas em primeira pessoa ficam em `cenas/jogador_alwin.tscn`.
 

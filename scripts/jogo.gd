@@ -61,14 +61,25 @@ var mapa_nav := RID()
 var _regiao_nav := RID()
 
 
-## Troca o mapa antes de a partida entrar em cena, se Sessao.mapa pedir outro.
+const PORTO_SOL := "res://cenas/porto_sol.tscn"
+
+
+## As cenas de teste podem indicar explicitamente outro mapa. Em partidas
+## normais o host escolhe antes de criar jogadores, e o cliente segue o host.
 func _notification(oque: int) -> void:
-	if oque != NOTIFICATION_SCENE_INSTANTIATED or Sessao.mapa == "":
+	if oque != NOTIFICATION_SCENE_INSTANTIATED:
 		return
+	if Sessao.mapa != "":
+		_trocar_mapa(Sessao.mapa)
+	elif em_times() and not Sessao.chefe and Sessao.objetivo == "carga":
+		_trocar_mapa(PORTO_SOL)
+
+
+func _trocar_mapa(caminho_mapa: String) -> void:
 	var antigo := $Mapa
 	remove_child(antigo)
 	antigo.free()
-	var novo := (load(Sessao.mapa) as PackedScene).instantiate()
+	var novo := (load(caminho_mapa) as PackedScene).instantiate()
 	novo.name = "Mapa"
 	add_child(novo)
 	move_child(novo, 0)
@@ -181,7 +192,7 @@ func _registrar(nome: String, heroi: String, time: int) -> void:
 		if contra_chefe and do_time(AZUL).filter(func(j: Jogador) -> bool: return j.bot == null).size() >= TIME_CONTRA_CHEFE.size():
 			_recusar.rpc_id(id, "Essa luta contra o Lázaro já tem quatro pessoas.")
 			return
-		_preparar_cliente.rpc_id(id, placar_times, contra_chefe)
+		_preparar_cliente.rpc_id(id, placar_times, contra_chefe, $Mapa.scene_file_path == PORTO_SOL)
 		_entrar_no_time(id, nome, heroi, time)
 	else:
 		_adicionar(id, nome, heroi)
@@ -195,8 +206,16 @@ func em_times() -> bool:
 
 ## Em times não há alvos de treino. O placar chega pronto para quem entra no meio.
 @rpc("authority", "reliable")
-func _preparar_cliente(placar: Array[int], pve: bool) -> void:
+func _preparar_cliente(placar: Array[int], pve: bool, porto: bool) -> void:
 	contra_chefe = pve
+	if porto and $Mapa.scene_file_path != PORTO_SOL:
+		# O estado periódico da carga pode chegar antes da mensagem confiável.
+		if objetivo:
+			for painel in hud.get_children():
+				if painel is PainelObjetivo and painel.objetivo == objetivo:
+					painel.free()
+			objetivo = null
+		_trocar_mapa(PORTO_SOL)
 	_tirar_alvos()
 	placar_times = placar
 	hud.definir_placar_times(placar_times)

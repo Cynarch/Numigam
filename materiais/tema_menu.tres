@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://c4i2nl52o53u1"]
 
-[ext_resource type="FontFile" uid="uid://2w8owvyni0sh" path="res://fontes/Caudex-Bold.ttf" id="1_nq2m0"]
-[ext_resource type="FontFile" uid="uid://h8c5x3pls7vf" path="res://fontes/MetalMania-Regular.ttf" id="2_es8m5"]
+[ext_resource type="FontFile" path="res://fontes/BarlowCondensed-SemiBold.ttf" id="1_nq2m0"]
+[ext_resource type="FontFile" path="res://fontes/BarlowCondensed-BlackItalic.ttf" id="2_es8m5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m5qhc"]
 content_margin_left = 20.0
@@ -326,7 +326,7 @@ border_color = Color(1, 1, 1, 1)
 
 [resource]
 default_font = ExtResource("1_nq2m0")
-default_font_size = 16
+default_font_size = 18
 BotaoJogar/base_type = &"Button"
 BotaoJogar/colors/font_color = Color(1, 1, 1, 1)
 BotaoJogar/colors/font_focus_color = Color(1, 1, 1, 1)
@@ -389,7 +389,7 @@ Secao/font_sizes/font_size = 14
 Titulo/base_type = &"Label"
 Titulo/colors/font_color = Color(0.9529412, 0.92941177, 0.8862745, 1)
 Titulo/colors/font_outline_color = Color(0.047058824, 0.043137256, 0.039215688, 0.9)
-Titulo/constants/outline_size = 10
+Titulo/constants/outline_size = 4
 Titulo/font_sizes/font_size = 46
 Titulo/fonts/font = ExtResource("2_es8m5")
 TooltipPanel/styles/panel = SubResource("StyleBoxFlat_ynbfn")

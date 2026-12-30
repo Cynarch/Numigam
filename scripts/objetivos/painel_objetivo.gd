@@ -3,7 +3,7 @@ extends Control
 ## Parte da tela que mostra o objetivo: barra no alto e um marcador na direção da zona.
 
 const MARGEM := 70.0
-const ALTO := 44.0  # espaço para a linha de abates e mortes
+const ALTO := 30.0  # espaço para a linha de abates e mortes
 
 var objetivo: Objetivo
 
@@ -19,8 +19,12 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	draw_set_transform(Vector2(0, ALTO))
+	var x := size.x * 0.5
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(x - 282, 1), Vector2(x + 282, 1),
+		Vector2(x + 259, 56), Vector2(x - 259, 56)]), Color("091328ce"))
 	objetivo.desenhar(self)
-	texto(Vector2(size.x / 2.0, 88), objetivo.situacao(), 20, Color("ffd23c") if objetivo.prorrogacao else Color.WHITE)
+	texto(Vector2(size.x / 2.0, 82), objetivo.situacao(), 20, Color("ffd23c") if objetivo.prorrogacao else Color.WHITE)
 	draw_set_transform(Vector2.ZERO)
 	_marcador()
 
@@ -47,10 +51,10 @@ func _marcador() -> void:
 
 ## Texto centralizado, com contorno.
 func texto(onde: Vector2, frase: String, tamanho: int, cor: Color) -> void:
-	var fonte := get_theme_default_font()
+	var fonte := preload("res://fontes/BarlowCondensed-SemiBold.ttf")
 	var largura := fonte.get_string_size(frase, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho).x
 	var p := onde - Vector2(largura / 2.0, 0)
-	draw_string_outline(fonte, p, frase, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, 7, Color(0, 0, 0, 0.75))
+	draw_string_outline(fonte, p, frase, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, 4, Color(0, 0, 0, 0.75))
 	draw_string(fonte, p, frase, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, cor)
 
 

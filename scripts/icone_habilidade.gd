@@ -5,6 +5,10 @@ extends Control
 
 enum Simbolo { ARRANCADA, GRANADA, RAIO, SOCO, CHUTE, INVESTIDA, ESCUDO, FURIA, GANCHO, VAPOR, PISAO, GARRA, CHAVE, GERADOR, REBITES, SALTO, CUPULA, CASCA, RACHADURA, MURO, MONTANHA, METEORO, GOLEM, PEDRADA, ESPADA, ESFERA, TEMPESTADE, RUGIDO, CONTRAGOLPE, CIRCUITO, ADAGA, INVISIVEL, CLARAO, SOMBRA, CABO, CURA, MALDICAO, PASSO, PRISMA, NOTA, PALCO, ATRACAO, LEVITAR, CAMPO, GRAVIDADE, TAMBOR, BANDO, RENASCER }
 
+const TIPO := preload("res://fontes/BarlowCondensed-BlackItalic.ttf")
+const FUNDO := Color("091328e8")
+
+@export var suprema := false
 @export var simbolo := Simbolo.ARRANCADA
 @export var tecla := "E"
 @export var cor := Color("4cc3ff")
@@ -30,27 +34,40 @@ func bloquear(valor: bool) -> void:
 
 func _draw() -> void:
 	var lado := minf(size.x, size.y - 24.0)
-	var ret := Rect2(Vector2((size.x - lado) / 2.0, 0), Vector2(lado, lado))
+	var c := Vector2(size.x * 0.5, lado * 0.5)
 	var pronta := progresso >= 1.0 or ativa
-	var fundo := StyleBoxFlat.new()
-	fundo.set_corner_radius_all(12)
-	fundo.bg_color = Color(0.05, 0.08, 0.12, 0.75)
-	fundo.set_border_width_all(3)
-	fundo.border_color = cor if pronta else Color(0.5, 0.56, 0.63, 0.6)
-	draw_style_box(fundo, ret)
-	# Preenchimento de baixo para cima conforme carrega.
-	if progresso > 0.0:
-		var alto := (lado - 10.0) * clampf(progresso, 0.0, 1.0)
-		draw_rect(Rect2(ret.position + Vector2(5, lado - 5.0 - alto), Vector2(lado - 10.0, alto)), Color(cor, 0.38 if pronta else 0.18))
-	_desenhar_simbolo(ret.get_center(), lado / 64.0, Color(1, 1, 1, 1.0 if texto == "" else 0.22))
-	var fonte := get_theme_default_font()
+	var carga := clampf(progresso, 0.0, 1.0)
+	var borda := cor if pronta else Color("a5b6cf")
+	if suprema:
+		var raio := lado * 0.43
+		draw_circle(c, raio + 6, FUNDO, true, -1, true)
+		draw_arc(c, raio, 0, TAU, 64, Color("344056"), 6, true)
+		draw_arc(c, raio, -PI/2, -PI/2 + TAU * carga, 64, cor, 6, true)
+		for i in 10:
+			var d := Vector2.UP.rotated(TAU * i / 10)
+			draw_line(c + d * (raio - 4), c + d * (raio + 4), FUNDO, 2, true)
+		if pronta:
+			draw_circle(c, raio - 7, Color(cor, 0.28), true, -1, true)
+			draw_arc(c, raio + 6, 0, TAU, 64, Color.WHITE, 1.5, true)
+	else:
+		var pontos := PackedVector2Array([
+			c + Vector2(-24, -30), c + Vector2(31, -30), c + Vector2(31, 20),
+			c + Vector2(21, 30), c + Vector2(-31, 30), c + Vector2(-31, -23)])
+		draw_colored_polygon(pontos, FUNDO)
+		pontos.append(pontos[0])
+		draw_polyline(pontos, borda, 1.5, true)
+		draw_line(c + Vector2(-29, 28), c + Vector2(-29 + 49 * carga, 28), cor, 4.0)
+	_desenhar_simbolo(c, lado / 64.0, Color(1, 1, 1, 1.0 if texto == "" else 0.18))
 	if texto != "":
-		var t := 24
-		var base := ret.get_center().y + (fonte.get_ascent(t) - fonte.get_descent(t)) / 2.0
-		draw_string(fonte, Vector2(ret.position.x, base), texto, HORIZONTAL_ALIGNMENT_CENTER, lado, t)
-	var pos_tecla := Vector2(0, size.y - 4.0)
-	draw_string_outline(fonte, pos_tecla, tecla, HORIZONTAL_ALIGNMENT_CENTER, size.x, 14, 5, Color(0, 0, 0, 0.7))
-	draw_string(fonte, pos_tecla, tecla, HORIZONTAL_ALIGNMENT_CENTER, size.x, 14)
+		var t := 28 if suprema else 25
+		var base := c.y + (TIPO.get_ascent(t) - TIPO.get_descent(t)) / 2.0
+		draw_string(TIPO, Vector2(0, base), texto, HORIZONTAL_ALIGNMENT_CENTER, size.x, t)
+	# Tecla separada do símbolo para continuar legível com a habilidade bloqueada.
+	var largura := maxf(32.0, TIPO.get_string_size(tecla, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 16)
+	var pos := Vector2(c.x, size.y - 11)
+	var h := largura * 0.5
+	_poligono(pos, 1, [Vector2(-h + 4, -10), Vector2(h, -10), Vector2(h - 4, 10), Vector2(-h, 10)], cor if suprema else Color.WHITE)
+	draw_string(TIPO, Vector2(0, pos.y + 6), tecla, HORIZONTAL_ALIGNMENT_CENTER, size.x, 16, Color("0c1e32"))
 
 
 func _desenhar_simbolo(c: Vector2, e: float, tinta: Color) -> void:

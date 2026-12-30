@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/jogador_conjurador.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://cenas/herois/brasa.tscn" id="2_modelo"]
+[ext_resource type="Script" path="res://scripts/herois/brasa.gd" id="3_heroi"]
+
+[node name="JogadorBrasa" instance=ExtResource("1_base")]
+
+[node name="Brasa" parent="Modelo" index="0" instance=ExtResource("2_modelo")]
+
+[node name="Heroi" type="Node" parent="." index="7"]
+script = ExtResource("3_heroi")
+nome = "Brasa"
+vida_maxima = 435
+velocidade = 0.93
+usa_arma = false
+recarga_1 = 11.0
+recarga_2 = 8.0
+habilidade_2_mira = false
+dano_para_ultimate = 740
+cor_ultimate = Color(1.0, 0.4431, 0.2196, 1)
+tecla_melee = 3
+melee_dano = 48
+melee_alcance = 12.0
+melee_recarga = 6.0
+simbolos = Array[int]([21, 6, 5, 10])

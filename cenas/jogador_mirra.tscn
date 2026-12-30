@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/jogador_conjurador.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://cenas/herois/mirra.tscn" id="2_modelo"]
+[ext_resource type="Script" path="res://scripts/herois/mirra.gd" id="3_heroi"]
+
+[node name="JogadorMirra" instance=ExtResource("1_base")]
+
+[node name="Mirra" parent="Modelo" index="0" instance=ExtResource("2_modelo")]
+
+[node name="Heroi" type="Node" parent="." index="7"]
+script = ExtResource("3_heroi")
+nome = "Mirra"
+vida_maxima = 195
+velocidade = 1.03
+usa_arma = false
+recarga_1 = 10.0
+recarga_2 = 8.0
+habilidade_2_mira = false
+dano_para_ultimate = 680
+cor_ultimate = Color(1.0, 0.4353, 0.702, 1)
+tecla_melee = 3
+melee_dano = 45
+melee_alcance = 19.0
+melee_recarga = 6.0
+simbolos = Array[int]([38, 32, 31, 33])

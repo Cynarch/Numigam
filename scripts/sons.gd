@@ -22,6 +22,17 @@ const GOLPES := {
 	"sillus": {"basico": "pedra", "atracao": "atrai", "orbita": "escudo", "f": "levita", "campo": "zona", "zero": "gravidade"},
 	"khirgakk": {"basico": "martelo", "julgamento": "raio_forte", "juramento": "escudo", "investida": "arrancada", "sagrado": "cristal"},
 	"alwin": {"basico": "garra", "lanca": "corte_forte", "pacto": "sombria", "algemas": "atrai", "escarlate": "sombria"},
+	"brasa": {"basico": "soco", "lanca": "baque", "pacto": "escudo", "algemas": "arrancada", "escarlate": "explosao"},
+	"boreal": {"basico": "cristal", "lanca": "cabo", "pacto": "escudo", "algemas": "baque", "escarlate": "cristal"},
+	"raiz": {"basico": "pedra", "lanca": "atrai", "pacto": "ergue", "algemas": "terremoto", "escarlate": "zona"},
+	"onix": {"basico": "martelo", "lanca": "levita", "pacto": "metal", "algemas": "atrai", "escarlate": "gravidade"},
+	"vespa": {"basico": "adaga", "lanca": "corte_forte", "pacto": "some", "algemas": "arrancada", "escarlate": "onda"},
+	"nimbo": {"basico": "raio", "lanca": "raio_forte", "pacto": "magia", "algemas": "arrancada", "escarlate": "raio_forte"},
+	"mirra": {"basico": "magia", "lanca": "cristal", "pacto": "clarao", "algemas": "some", "escarlate": "sombria"},
+	"aurora": {"basico": "magia", "lanca": "clarao", "pacto": "escudo", "algemas": "ergue", "escarlate": "cristal"},
+	"mare": {"basico": "onda", "lanca": "baque", "pacto": "escudo", "algemas": "arrancada", "escarlate": "onda"},
+	"tempo": {"basico": "cristal", "lanca": "levita", "pacto": "ergue", "algemas": "zona", "escarlate": "gravidade"},
+	"forja": {"basico": "metal", "lanca": "rebites", "pacto": "escudo", "algemas": "metal", "escarlate": "ergue"},
 }
 
 static var _ultimo := {}

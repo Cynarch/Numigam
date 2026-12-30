@@ -29,10 +29,12 @@ var _estado := 0
 var _inimigo := false
 
 ## Uma só camada vermelha para todos os inimigos.
+static var economizar_passes := false
 static var _mat_inimigo: ShaderMaterial
 
 
 func _ready() -> void:
+	add_to_group("modelos_ativos")
 	_altura_tronco = tronco.position.y
 	for peca: MeshInstance3D in find_children("Luz*", "MeshInstance3D"):
 		if _luz == null:
@@ -147,7 +149,7 @@ func marcar_inimigo(valor: bool) -> void:
 
 ## O estado (escudo, lentidão...) e o tom de inimigo podem aparecer juntos.
 func _vestir() -> void:
-	var camada: Material = _mat_inimigo if _inimigo else null
+	var camada: Material = _mat_inimigo if _inimigo and not economizar_passes else null
 	if _estado > 0:
 		_mat_estado.next_pass = camada
 		camada = _mat_estado

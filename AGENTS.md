@@ -74,11 +74,11 @@ Cada herói tem duas cenas: `cenas/jogador_<chave>.tscn` (jogador, mãos e núme
 - A caixinha de som com a música dele deve existir em qualquer mapa novo.
 - Modo PVE: 4 heróis contra o Lázaro chefe, com mais vida e muitos mini-Lázaros. Nesse modo, ninguém joga de Lázaro.
 
-### Os 13 heróis
+### Os 24 heróis
 
-- **Tanks:** Sebastião (ogro de pijama, soco-foguete reto), Rebite (troll), Pebe (golem com um gnomo no ombro, que sobrevive à queda e constrói outro) e Khirgakk (anão paladino de armadura dourada).
-- **DPS:** Esfaki Ador (goblin, com bomba detonada de longe), Arc Predonius (Logidis, feiticeiro de raio; a ultimate é uma espada roxa que o deixa corpo a corpo), Mergold (Lenqno, povo leonino, espadachim e pirata), Gel Azemn (Obstectis, elfo loiro de pele bem preta, ladino de luz) e Lázaro (invisível, mini-Lázaros e tambor; a ultimate é automática e o revive).
-- **Suportes:** Taehl Indiganium (elfo), Jekel Fusion (orc músico, martelo no ritmo), Sillus (gnomo da gravidade) e Alwin (mago de sangue, cabelo vermelho curto e capa preta).
+- **Tanks:** Sebastião (ogro de pijama, soco-foguete reto), Rebite (troll), Pebe (golem com um gnomo no ombro, que sobrevive à queda e constrói outro) e Khirgakk (anão paladino de armadura dourada), Brasa, Boreal, Raiz e Ônix.
+- **DPS:** Esfaki Ador (goblin, com bomba detonada de longe), Arc Predonius (Logidis, feiticeiro de raio; a ultimate é uma espada roxa que o deixa corpo a corpo), Mergold (Lenqno, povo leonino, espadachim e pirata), Gel Azemn (Obstectis, elfo loiro de pele bem preta, ladino de luz) e Lázaro (invisível, mini-Lázaros e tambor; a ultimate é automática e o revive), Vespa, Nimbo e Mirra.
+- **Suportes:** Taehl Indiganium (elfo), Jekel Fusion (orc músico, martelo no ritmo), Sillus (gnomo da gravidade) e Alwin (mago de sangue, cabelo vermelho curto e capa preta), Aurora, Maré, Tempo e Forja.
 
 ### Escolhas do Claude que o Hemil ainda não aprovou
 
@@ -91,6 +91,9 @@ Podem mudar à vontade, se ele pedir:
 - na arena: os lugares das bases, o trajeto da carga e as luzes.
 
 ## Pendências
+
+- Conferir no Windows o FPS nas lutas de 6x6, a nitidez da escala automática, o HUD e a leitura das barras de aliados. A medição da nuvem usa renderização por software.
+- Avaliar equilíbrio dos 11 novos heróis, rotas da IA na prorrogação e os flancos do Porto do Sol. Hemil pediu uma atualização integrada, testes locais na Godot 4.8 e envio ao GitHub. Deixar o multiplayer fora dos testes até novo pedido.
 
 - Confirmar com Hemil o novo visual de Alwin, a capa em movimento e as luvas em primeira pessoa. O modelo de 11 peças usa as articulações do ModeloDuelista e malhas com cores de vértice. A troca preserva os valores das habilidades.
 
@@ -131,7 +134,6 @@ Num teste em rede da arena, o programa do segundo jogador (cliente) fechou com e
 
 ### 4. Falta fazer
 
-- O carrinho da carga ainda é uma caixa cinza (`Carrinho/Visual`, em `cenas/objetivos/carga.tscn`). O Hemil pode mandar um modelo.
 - Ele quer mudar mais coisas nos suportes no futuro. Espere o pedido.
 
 ## Como testar
