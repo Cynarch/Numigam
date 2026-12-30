@@ -35,7 +35,6 @@ func _draw() -> void:
 	var centro := get_viewport_rect().get_center()
 	var ocupadas: Array[Rect2] = [Rect2(centro - Vector2(17, 17), Vector2(34, 34))]
 	var foco: Jogador
-	var origem := Vector2.ZERO
 	var menor := 105.0 * 105.0
 	var visiveis: Array[Jogador] = []
 	for j: Jogador in jogo.jogadores.get_children():
@@ -63,33 +62,39 @@ func _draw() -> void:
 		var ponto := camera.unproject_position(mundo).round()
 		var amigo := time != 0 and j.time == time
 		var longe := camera.global_position.distance_squared_to(mundo) > 225.0
-		var largura := 72 if j == foco else (44 if longe else 58)
-		var altura := 5 if j == foco else 3
-		var barra := Rect2(ponto.x - largura * 0.5, ponto.y - altura - 4, largura, altura)
+		var largura := 76 if j == foco else (60 if longe else 70)
+		var altura := 5 if longe and j != foco else 6
+		var barra := Rect2(ponto.x - largura * 0.5, ponto.y - altura - 20, largura, altura)
 		if barra.grow(2).intersects(ocupadas[0]):
-			barra.position.y = centro.y - 21 - altura
+			barra.position.y = centro.y - 36 - altura
 		if _sobrepoe(barra.grow(2), ocupadas):
 			continue
 		ocupadas.append(barra.grow(2))
-		if j == foco:
-			origem = Vector2(ponto.x, barra.position.y - 5)
+		var cor := VERDE if amigo else CORAL
 		var total := float(maxi(j.heroi.vida_maxima, j.vida + j.escudo))
 		var vida := roundf(largura * maxi(0, j.vida) / total)
 		draw_rect(barra.grow(1), FUNDO)
-		draw_rect(Rect2(barra.position, Vector2(vida, altura)), VERDE if amigo else CORAL)
+		draw_rect(barra, cor.darkened(0.72))
+		draw_rect(Rect2(barra.position, Vector2(vida, altura)), cor)
 		if j.escudo > 0:
 			var extra := roundf(largura * j.escudo / total)
 			draw_rect(Rect2(barra.position + Vector2(vida, 0), Vector2(extra, altura)), Color("61caff") if amigo else Color("ffd259"))
+		# Cada divisão representa 10% do total exibido.
+		for i in range(1, 10):
+			var x := roundf(largura * i * 0.1)
+			draw_rect(Rect2(barra.position + Vector2(x, 0), Vector2(1, altura)), Color("08132bb0"))
 
-	if origem != Vector2.ZERO:
-		var nome := foco.nome_exibido().trim_prefix("Bot ").to_upper()
-		if nome.length() > 15:
-			nome = nome.left(14) + "…"
-		var largura := ceilf(FONTE.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x)
-		origem.x -= roundf(largura * 0.5)
-		if not _sobrepoe(Rect2(origem - Vector2(2, 15), Vector2(largura + 4, 17)), ocupadas):
-			draw_string_outline(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, FUNDO)
-			draw_string(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, VERDE if foco == aliado_mirado else Color.WHITE)
+		var tamanho := 14 if j == foco else 12
+		var nome := j.nome_exibido().trim_prefix("Bot ").to_upper()
+		if nome.length() > 14:
+			nome = nome.left(13) + "…"
+		var texto := ceilf(FONTE.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho).x)
+		var origem := Vector2(ponto.x - roundf(texto * 0.5), barra.end.y + tamanho + 1)
+		var area := Rect2(origem.x - 2, barra.end.y + 2, texto + 4, tamanho + 2)
+		if not _sobrepoe(area, ocupadas):
+			ocupadas.append(area)
+			draw_string_outline(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, 3, FUNDO)
+			draw_string(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, cor)
 
 
 func _sobrepoe(area: Rect2, ocupadas: Array[Rect2]) -> bool:
