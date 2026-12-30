@@ -1,9 +1,9 @@
 extends Node2D
 ## A camada 2D mantém as letras nítidas mesmo com resolução 3D reduzida.
 const FONTE := preload("res://fontes/BarlowCondensed-BlackItalic.ttf")
-const FUNDO := Color("071429ee")
-const VERDE := Color("40ffb5")
-const CORAL := Color("ff5364")
+const FUNDO := Color("060e20")
+const VERDE := Color("23ffad")
+const CORAL := Color("ff3857")
 
 var aliado_mirado: Jogador
 @onready var jogo := get_parent().get_parent() as Jogo
@@ -78,8 +78,11 @@ func _draw() -> void:
 		var escudo := Color("61caff") if amigo else Color("ffd259")
 		# Cada bloco tem fundo próprio, com dois pixels livres até o próximo.
 		var bloco := passo - 2
+		# Inclinação de dois pixels, alinhada ao itálico do nome.
+		var eixo := Vector2(-2.0 / (altura + 2), 1)
+		draw_set_transform_matrix(Transform2D(Vector2.RIGHT, eixo, barra.position + Vector2.RIGHT))
 		for i in range(10):
-			var p := barra.position + Vector2(i * passo, 0)
+			var p := Vector2(i * passo, 0)
 			var hp := roundf(bloco * clampf(vida - i, 0.0, 1.0))
 			var fim := roundf(bloco * clampf(protegido - i, 0.0, 1.0))
 			draw_rect(Rect2(p - Vector2.DOWN, Vector2(bloco, altura + 2)), FUNDO)
@@ -88,7 +91,12 @@ func _draw() -> void:
 			if fim > hp:
 				draw_rect(Rect2(p + Vector2(hp, 0), Vector2(fim - hp, altura)), escudo)
 
-		var tamanho := 14 if j == foco else 12
+			if fim > 0:
+				draw_rect(Rect2(p, Vector2(fim, 1)), Color("ffffffaa"))
+				draw_rect(Rect2(p + Vector2(0, altura - 1), Vector2(fim, 1)), Color("00142f55"))
+		draw_set_transform_matrix(Transform2D.IDENTITY)
+
+		var tamanho := 14 if j == foco else 13
 		var nome := j.nome_exibido().trim_prefix("Bot ").to_upper()
 		if nome.length() > 14:
 			nome = nome.left(13) + "…"
@@ -97,8 +105,8 @@ func _draw() -> void:
 		var area := Rect2(origem.x - 2, barra.end.y + 2, texto + 4, tamanho + 2)
 		if not _sobrepoe(area, ocupadas):
 			ocupadas.append(area)
-			draw_string_outline(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, 3, FUNDO)
-			draw_string(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, cor)
+			draw_string_outline(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, 4, FUNDO)
+			draw_string(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, cor.lightened(0.36))
 
 
 func _sobrepoe(area: Rect2, ocupadas: Array[Rect2]) -> bool:
