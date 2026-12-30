@@ -12,6 +12,7 @@ Escrito em 29/12/2026. Se o código disser outra coisa, confie no código e avis
 - **Um pedido por vez.** Se vierem vários, faça o primeiro, pare, diga o que foi feito e o que falta, e espere a confirmação. Só junte pedidos se ele disser.
 - Faça só o que foi pedido. Se tiver outra ideia, sugira em uma linha.
 - Prefira o caminho que gasta menos créditos: mudanças pequenas e testes curtos.
+- Ao concluir cada atualização solicitada, envie os commits do projeto à main de Cynarch/Numigam sem pedir nova confirmação, salvo orientação contrária do Hemil. Preserve alterações de terceiros.
 - **Antes de gravar, veja o que mudou** (`git status` e `git diff`). Ele também edita pelo editor, e outra IA (Claude) trabalha neste projeto. Não sobrescreva o trabalho dos outros.
 - Peça para ele salvar e fechar a cena na Godot antes de você editar um `.tscn` que esteja aberto.
 - Gere o `.exe` só quando ele pedir.
