@@ -9,7 +9,7 @@ radius = 0.38
 height = 1.75
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfejk"]
-albedo_color = Color(0.9411765, 0.7882353, 0.68235296, 1)
+albedo_color = Color(0.16, 0.14, 0.23, 1)
 roughness = 0.7
 
 [sub_resource type="SphereMesh" id="SphereMesh_t6ohl"]
@@ -43,7 +43,7 @@ radial_segments = 24
 rings = 12
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ttvex"]
-albedo_color = Color(0.9372549, 0.9019608, 0.8235294, 1)
+albedo_color = Color(0.92, 0.63, 0.28, 1)
 roughness = 0.9
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_du7dq"]
@@ -54,7 +54,7 @@ height = 0.12041595
 radial_segments = 20
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0qtxy"]
-albedo_color = Color(0.5529412, 0.49803922, 0.41960785, 1)
+albedo_color = Color(0.25, 0.2, 0.34, 1)
 roughness = 0.9
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_ihnh8"]

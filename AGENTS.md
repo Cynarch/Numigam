@@ -92,6 +92,8 @@ Podem mudar à vontade, se ele pedir:
 
 ## Pendências
 
+- Confirmar com Hemil o novo visual de Alwin, a capa em movimento e as luvas em primeira pessoa. O modelo de 11 peças usa as articulações do ModeloDuelista e malhas com cores de vértice. A troca preserva os valores das habilidades.
+
 ### 1. Desempenho da arena — confirmar no PC do Hemil
 
 Após novas quedas no PC, ativamos Jolt Physics e antecipamos a preparação dos símbolos musicais na entrada da partida. Na Godot 4.8 sem renderização, 6x6 local com Alwin, 1.800 quadros e descarte dos 120 iniciais, a mediana do movimento de todos os personagens por quadro passou de 3,81 para 0,63 ms. O primeiro efeito de notas passou de 32 para cerca de 6 ms em teste isolado. Ainda há picos na entrada. Conferir no PC as lutas, escadas, saltos e empurrões porque a física é global. Testes locais por código confirmaram o efeito dos cinco golpes do Alwin e da passiva antes da troca de modelo.

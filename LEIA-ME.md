@@ -47,6 +47,8 @@ Para mudar uma tecla, abra a cena do herói, clique no nó `Heroi` e use o grupo
 
 ## Modelos 3D
 
+O Alwin usa a cena `cenas/herois/alwin.tscn`, com malhas em `modelos/alwin/` e movimento da capa em `scripts/herois/modelo_alwin.gd`. As luvas em primeira pessoa ficam em `cenas/jogador_alwin.tscn`.
+
 - Coloque os arquivos na pasta `modelos/`. O formato ideal é `.glb`.
 - Personagem: cerca de 1,8 m de altura, origem nos pés, olhando para -Z.
 - Peças com nome começando em `Cor` recebem a cor do jogador, e em `Luz` brilham.
