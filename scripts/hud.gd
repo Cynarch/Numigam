@@ -91,6 +91,9 @@ func _exit_tree() -> void:
 
 
 func _ready() -> void:
+	var placas := preload("res://scripts/placas.gd").new()
+	add_child(placas)
+	move_child(placas, 0)
 	_preparar_fps()
 	_fps.add_theme_font_override("font", preload("res://fontes/BarlowCondensed-SemiBold.ttf"))
 	acerto.modulate.a = 0.0

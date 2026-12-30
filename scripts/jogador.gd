@@ -158,7 +158,12 @@ var _salto_plano := Vector3.ZERO
 var _limite_saida := SOBRA_DA_ARRANCADA  # velocidade que sobra depois da arrancada
 var _altura_flutua := INF
 var _batida := 0.0      # tempo em que bater na parede ainda machuca
-var _mat_barra: ShaderMaterial
+
+
+@onready var marca_vida: Marker3D = $BarraVida
+@onready var marca_nome: Marker3D = $Nome
+var placa_livre := false
+var rever_placa := 0
 
 
 func preparar(nome: String, pos: Vector3, giro: float, cor: Color) -> void:
@@ -205,7 +210,6 @@ func _ready() -> void:
 	_arma_repouso = arma.position
 	_giro_repouso = arma.rotation
 	_altura_olhos = cabeca.position.y
-	$Nome.text = _nome
 	corpo.pintar(_cor)
 	_posicao_anterior = position
 	var meu := local()
@@ -214,8 +218,6 @@ func _ready() -> void:
 	if mao_e:
 		_repouso_e = mao_e.transform
 		_repouso_d = mao_d.transform
-	_mat_barra = $BarraVida.material_override.duplicate()
-	$BarraVida.material_override = _mat_barra
 	if forma != 0:
 		heroi.mudar_forma(forma)
 	_mostrar_vida(false)
@@ -795,9 +797,6 @@ func aliados_feridos(alcance: float) -> int:
 func mostrar_lado(meu_time: int) -> void:
 	var aliado := time != 0 and time == meu_time
 	var inimigo := not aliado and not local()
-	$Nome.modulate = Color("9df0ad") if aliado else (Color("ff9a8f") if inimigo else Color.WHITE)
-	$Nome.no_depth_test = aliado
-	_mat_barra.set_shader_parameter("inimigo", inimigo)
 	for m: Node in $Modelo.get_children():
 		if m is ModeloHeroi:
 			m.marcar_inimigo(inimigo)
@@ -990,9 +989,6 @@ func voltar_ao_mapa(pos: Vector3, giro: float) -> void:
 
 
 func _mostrar_vida(perdeu: bool) -> void:
-	var total := float(maxi(heroi.vida_maxima, vida + escudo))
-	_mat_barra.set_shader_parameter("vida", vida / total)
-	_mat_barra.set_shader_parameter("escudo", escudo / total)
 	if local():
 		_jogo.hud.definir_vida(vida, heroi.vida_maxima, escudo, perdeu)
 		if perdeu:

@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" path="res://cenas/herois/lazaro.tscn" id="2_2pt8c"]
 [ext_resource type="ArrayMesh" path="res://modelos/lazaro_braco_d.res" id="3_vts1q"]
 [ext_resource type="ArrayMesh" path="res://modelos/lazaro_braco_e.res" id="4_le226"]
-[ext_resource type="Shader" path="res://materiais/barra_vida.gdshader" id="5_0vhtj"]
 [ext_resource type="Script" path="res://scripts/herois/lazaro.gd" id="6_f36nr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_06a7y"]
@@ -133,16 +132,6 @@ properties/12/path = NodePath(".:dancando")
 properties/12/spawn = true
 properties/12/replication_mode = 2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mi5lp"]
-render_priority = 0
-shader = ExtResource("5_0vhtj")
-shader_parameter/vida = null
-shader_parameter/inimigo = null
-shader_parameter/escudo = null
-
-[sub_resource type="QuadMesh" id="QuadMesh_484bh"]
-size = Vector2(0.95, 0.12)
-
 [node name="JogadorLazaro" type="CharacterBody3D" unique_id=1075323498]
 script = ExtResource("1_dfb4u")
 altura_critico = 1.46
@@ -212,11 +201,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.137, 0)
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_u8u7l")
 
-[node name="Nome" type="Label3D" parent="." unique_id=1298409622]
+[node name="Nome" type="Marker3D" parent="." unique_id=1298409622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.28, 0)
-billboard = 1
-text = "Nome"
-font_size = 48
 
 [node name="Sincronizador" type="MultiplayerSynchronizer" parent="." unique_id=638678077]
 replication_interval = 0.033333
@@ -225,11 +211,8 @@ replication_config = SubResource("SceneReplicationConfig_nqn51")
 [node name="SincronizadorHost" type="MultiplayerSynchronizer" parent="." unique_id=1118637842]
 replication_config = SubResource("SceneReplicationConfig_4a0i6")
 
-[node name="BarraVida" type="MeshInstance3D" parent="." unique_id=440192266]
+[node name="BarraVida" type="Marker3D" parent="." unique_id=440192266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.04, 0)
-material_override = SubResource("ShaderMaterial_mi5lp")
-cast_shadow = 0
-mesh = SubResource("QuadMesh_484bh")
 
 [node name="Heroi" type="Node" parent="." unique_id=366845205]
 script = ExtResource("6_f36nr")

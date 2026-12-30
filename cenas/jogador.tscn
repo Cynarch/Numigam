@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/jogador.gd" id="1_p7t4r"]
-[ext_resource type="Shader" path="res://materiais/barra_vida.gdshader" id="4_tyx0c"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_06a7y"]
 radius = 0.4
@@ -65,16 +64,6 @@ properties/12/path = NodePath(".:dancando")
 properties/12/spawn = true
 properties/12/replication_mode = 2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mi5lp"]
-render_priority = 0
-shader = ExtResource("4_tyx0c")
-shader_parameter/vida = null
-shader_parameter/inimigo = null
-shader_parameter/escudo = null
-
-[sub_resource type="QuadMesh" id="QuadMesh_484bh"]
-size = Vector2(0.95, 0.12)
-
 [node name="Jogador" type="CharacterBody3D" unique_id=1075323498]
 script = ExtResource("1_p7t4r")
 
@@ -94,11 +83,8 @@ far = 300.0
 
 [node name="ArmaPrimeiraPessoa" type="Node3D" parent="Cabeca/Camera" unique_id=702400133]
 
-[node name="Nome" type="Label3D" parent="." unique_id=1298409622]
+[node name="Nome" type="Marker3D" parent="." unique_id=1298409622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.28, 0)
-billboard = 1
-text = "Nome"
-font_size = 48
 
 [node name="Sincronizador" type="MultiplayerSynchronizer" parent="." unique_id=638678077]
 replication_interval = 0.033333
@@ -107,8 +93,5 @@ replication_config = SubResource("SceneReplicationConfig_nqn51")
 [node name="SincronizadorHost" type="MultiplayerSynchronizer" parent="." unique_id=1118637842]
 replication_config = SubResource("SceneReplicationConfig_4a0i6")
 
-[node name="BarraVida" type="MeshInstance3D" parent="." unique_id=440192266]
+[node name="BarraVida" type="Marker3D" parent="." unique_id=440192266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 0)
-material_override = SubResource("ShaderMaterial_mi5lp")
-cast_shadow = 0
-mesh = SubResource("QuadMesh_484bh")

@@ -92,6 +92,8 @@ Podem mudar à vontade, se ele pedir:
 
 ## Pendências
 
+- Conferir em combate no Windows a legibilidade das placas de nome, vida e escudo com resolução 3D reduzida. Quando mais de três placas coincidem, o HUD prioriza as que já estão posicionadas.
+
 - Conferir no Windows o FPS nas lutas de 6x6, a nitidez da escala automática, o HUD e a leitura das barras de aliados. A medição da nuvem usa renderização por software.
 - Avaliar equilíbrio dos 11 novos heróis, rotas da IA na prorrogação e os flancos do Porto do Sol. Hemil pediu uma atualização integrada, testes locais na Godot 4.8 e envio ao GitHub. Deixar o multiplayer fora dos testes até novo pedido.
 

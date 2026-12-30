@@ -14,7 +14,8 @@ Projeto para a Godot 4.8 (versão padrão, sem .NET). Abra a Godot, clique em **
 | Dificuldade do bot (reação, mira, quando foge) | início de `scripts/bot.gd` |
 | Vida, dano, recargas, pressão e habilidades de cada herói | `cenas/jogador_ork.tscn`, `jogador_faisca.tscn`, `jogador_rebite.tscn`, `jogador_pebe.tscn`, `jogador_arc.tscn`, `jogador_mergold.tscn`, `jogador_gel.tscn`, `jogador_lazaro.tscn`, `jogador_taehl.tscn`, `jogador_jekel.tscn`, `jogador_sillus.tscn`, `jogador_khirgakk.tscn` ou `jogador_alwin.tscn`, nó `Heroi` (painel Inspetor) |
 | Como funcionam a queda de raio, a esfera, o contra-golpe, o circuito, a sombra, a cura, o Ritual do Pryzma e a Gravidade Zero | `scripts/poderes.gd` |
-| O que vale para todos os heróis (câmera, nome, barra de vida) | `cenas/jogador.tscn` |
+| Câmera e posição das placas | `cenas/jogador.tscn` |
+| Nome, vida e escudo acima de aliados e adversários | `scripts/placas.gd` na camada do HUD |
 | Dano, raio e velocidade da bomba de Esfaki Ador | início de `scripts/granada.gd` |
 | Tempo da batida, folga para acertar e efeito das músicas do Jekel | `cenas/jogador_jekel.tscn`, nó `Heroi`, grupos `Ritmo` e `Músicas` |
 | Ataques, vida e ultimate do gnomo | `cenas/jogador_pebe.tscn`, nó `Heroi`, grupos `Gnomo Maluco` e `Gnomo sozinho` |
