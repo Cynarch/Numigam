@@ -92,7 +92,7 @@ Podem mudar à vontade, se ele pedir:
 
 ## Pendências
 
-- Conferir o contraste das barras no Porto e na arena. Os dez blocos separados usam azul-petróleo e gelo para aliados, vinho e pêssego para adversários. As inclinações opostas ajudam a distinguir os times.
+- Conferir o contraste das barras no Porto e na arena. Os dez blocos separados usam azul-petróleo e gelo para aliados, vinho e pêssego para adversários. Facetas de gelo e veios de brasa diferenciam os blocos cheios. O escudo mantém cor lisa.
 
 - Conferir no Windows o FPS nas lutas de 6x6, a nitidez da escala automática, o HUD e a leitura das barras de aliados. A medição da nuvem usa renderização por software.
 - Avaliar equilíbrio dos 11 novos heróis, rotas da IA na prorrogação e os flancos do Porto do Sol. Hemil pediu uma atualização integrada, testes locais na Godot 4.8 e envio ao GitHub. Deixar o multiplayer fora dos testes até novo pedido.

@@ -12,8 +12,35 @@ const BRASA := {
 	"luz": Color("ffe1ac"), "nome": Color("ffbc99")
 }
 
+# Um atlas compartilhado pelos dez segmentos de cada equipe.
+# A textura permanece fixa no bloco, inclusive quando a vida diminui.
+var _textura: ImageTexture
 var aliado_mirado: Jogador
 @onready var jogo := get_parent().get_parent() as Jogo
+
+
+func _ready() -> void:
+	var atlas := Image.create(60, 12, false, Image.FORMAT_RGBA8)
+	for i in range(10):
+		var gelo: Color = GELO.inicio.lerp(GELO.fim, i / 9.0)
+		var brasa: Color = BRASA.inicio.lerp(BRASA.fim, i / 9.0)
+		for y in range(6):
+			for x in range(6):
+				# Facetas triangulares alternam a direção da luz.
+				var u := x if i % 2 == 0 else 5 - x
+				var face := gelo.lightened(0.35) if u + y < 5 else gelo.darkened(0.16)
+				if u == y:
+					face = GELO.luz
+				elif u < y:
+					face = face.lerp(gelo, 0.65)
+				atlas.set_pixel(6 * i + x, y, face)
+				# Veios quentes com pequenas bifurcações sobre o fundo vinho.
+				var veio := (i * 3 + y + (1 if y == 3 else 0)) % 6
+				var quente := brasa.darkened(0.16) if x < veio else brasa
+				if x == veio or (y == 2 and x == veio + 1):
+					quente = brasa.lerp(BRASA.luz, 0.78)
+				atlas.set_pixel(6 * i + x, y + 6, quente)
+	_textura = ImageTexture.create_from_image(atlas)
 
 
 func _process(_delta: float) -> void:
@@ -95,8 +122,8 @@ func _draw() -> void:
 			var fim := roundf(bloco * clampf(protegido - i, 0.0, 1.0))
 			draw_rect(Rect2(p - Vector2.DOWN, Vector2(bloco, altura + 2)), paleta.base)
 			if hp > 0:
-				var cor: Color = paleta.inicio.lerp(paleta.fim, i / 9.0)
-				draw_rect(Rect2(p, Vector2(hp, altura)), cor)
+				var recorte := Rect2(i * 6, 0 if amigo else 6, hp, altura)
+				draw_texture_rect_region(_textura, Rect2(p, recorte.size), recorte)
 			if fim > hp:
 				draw_rect(Rect2(p + Vector2(hp, 0), Vector2(fim - hp, altura)), escudo)
 
