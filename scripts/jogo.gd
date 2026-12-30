@@ -648,47 +648,72 @@ func _processar_dano(atirador: Jogador, caminho_alvo: NodePath, ponto: Vector3) 
 
 
 ## Só no host: todo dano do jogo passa por aqui.
-func aplicar_dano(autor: int, alvo: Node3D, dano: int, ponto: Vector3, critico: bool, arma: String) -> bool:
+func aplicar_dano(autor: int, alvo: Node3D, dano: int, ponto: Vector3, critico: bool, arma: String, dano_final := false, fogo_amigo := false, resultado: Dictionary = {}) -> bool:
 	var quem := jogadores.get_node_or_null(str(autor)) as Jogador
-	if quem and (alvo is Jogador and aliados(quem, alvo) or montado(alvo) and alvo.do_lado_de(quem)):
+	if quem and not fogo_amigo and (alvo is Jogador and aliados(quem, alvo) or montado(alvo) and alvo.do_lado_de(quem)):
 		return false
 	if tregua:
 		return false
-	if quem and quem.ritmo and dano > 0:
+	if not dano_final and quem and quem.ritmo and dano > 0:
 		dano = maxi(roundi(dano * Ritmo.DANO), 1)
 	if alvo is Jogador:
-		if alvo.morto or alvo.protecao > 0.0:
+		if alvo.morto or (alvo.heroi is Alwin and alvo.heroi.sol > 0.0) or alvo.protecao > 0.0:
 			return false
 		if quem:
 			dano = quem.heroi.ajustar_dano_causado(roundi(dano * quem.furia), alvo)
 		dano = alvo.heroi.ajustar_dano_sofrido(dano)
 		dano = _amortecer(alvo, dano, quem, arma)
+		if dano > 0 and is_instance_valid(alvo.cadeia):
+			var grupo: Array[Jogador] = alvo.cadeia.membros()
+			if grupo.size() >= 2 and grupo.has(alvo):
+				var reduzido := maxi(1, roundi(dano * 0.85))
+				var parcela := floori(float(reduzido) / grupo.size())
+				var sobra := reduzido % grupo.size()
+				# Distribui uma vez. Cada membro usa seu próprio escudo e passiva.
+				var acertou := false
+				for membro: Jogador in grupo:
+					var parte := parcela + int(sobra > 0)
+					sobra -= 1
+					if parte > 0 and _entregar_dano(quem, membro, parte, membro.global_position + Vector3.UP, critico, arma, resultado):
+						acertou = true
+				return acertou
+	return _entregar_dano(quem, alvo, dano, ponto, critico, arma, resultado)
+
+
+func _entregar_dano(quem: Jogador, alvo: Node3D, dano: int, ponto: Vector3, critico: bool, arma: String, resultado: Dictionary) -> bool:
+	var amigo := quem != null and alvo is Jogador and aliados(quem, alvo)
+	var limite := dano
+	if resultado.has("dano"):
+		# Cura proporcional não conta o excesso de dano do golpe fatal.
+		limite = alvo.vida + alvo.escudo if alvo is Jogador else alvo._vida if alvo is Alvo else alvo.vida
 	var forma: int = alvo.forma if alvo is Jogador else 0
 	dano = alvo.receber_dano(dano)
 	if dano <= 0:
 		return false
+	if not amigo and resultado.has("dano"):
+		resultado.dano += mini(limite, dano)
 	if alvo is Jogador and alvo.forma != forma:
 		_anunciar_quebra.rpc(quem.nome_exibido() if quem else "?", alvo.nome_exibido(), quem.time if quem else 0)
 	if alvo is Jogador and alvo.amaldicoado and quem:
 		quem.curar(ceili(dano * Taehl.MALDICAO_CURA))
 	var derrotou: bool = alvo.foi_derrotado()
-	if quem and quem.bot:
+	if quem and quem.bot and not amigo:
 		quem.heroi.ao_causar_dano(dano)
-	elif quem:
-		_confirmar_acerto.rpc_id(autor, dano, ponto, critico, derrotou)
+	elif quem and not amigo:
+		_confirmar_acerto.rpc_id(quem.id(), dano, ponto, critico, derrotou)
 	if alvo is Construcao:
 		_ferir_construcao.rpc(alvo.name, alvo.vida)
 	if alvo is MiniLazaro:
 		bando.feriu(alvo)
 	if derrotou and alvo is Jogador:
 		alvo.mortes += 1
-		if quem:
+		if quem and not amigo:
 			quem.abates += 1
-		if quem and quem.time != 0:
+		if quem and not amigo and quem.time != 0:
 			placar_times[quem.time] += 1
 		_anunciar_abate.rpc(quem.nome_exibido() if quem else "?", alvo.nome_exibido(), alvo.id(), arma,
 			quem.time if quem else 0, placar_times)
-	elif quem and alvo is Jogador and alvo.heroi.revide > 0 and not arma in RESPOSTAS \
+	elif quem and not amigo and alvo is Jogador and alvo.heroi.revide > 0 and not arma in RESPOSTAS \
 			and quem.global_position.distance_to(alvo.global_position) < 3.6:
 		aplicar_dano(alvo.id(), quem, alvo.heroi.revide, quem.global_position + Vector3.UP, false, REVIDE)
 	return true

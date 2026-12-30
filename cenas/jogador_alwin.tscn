@@ -235,5 +235,5 @@ cor_ultimate = Color(1, 0.18431373, 0.27058825, 1)
 tecla_melee = 3
 melee_dano = 35
 melee_alcance = 18.0
-melee_recarga = 6.0
-simbolos = Array[int]([30, 7, 8, 38])
+melee_recarga = 0.5
+simbolos = Array[int]([35, 34, 30, 25])

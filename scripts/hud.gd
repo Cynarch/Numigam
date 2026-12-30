@@ -17,6 +17,7 @@ var _clarao: ColorRect
 var _metronomo: Metronomo
 
 
+var _passiva: IconeHabilidade
 var placas := preload("res://scripts/placas.gd").new()
 var _fps := Label.new()
 var _inicio_amostra: int
@@ -322,6 +323,16 @@ func _celula(tabela: GridContainer, texto: String, cor: Color) -> void:
 ## Ajusta a tela ao herói escolhido.
 func configurar_heroi(h: Heroi) -> void:
 	%Vitalidade.identificar(h.jogador.tipo, h.nome)
+	if not _passiva:
+		_passiva = IconeHabilidade.new()
+		_passiva.simbolo = IconeHabilidade.Simbolo.CLARAO
+		_passiva.cor = Color("ffcb5f")
+		_passiva.tecla = "PASSIVA"
+		_passiva.size = Vector2(72, 88)
+		_passiva.position = Vector2(345, 0)
+		_passiva.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		%Vitalidade.add_child(_passiva)
+	_passiva.visible = h is Alwin
 	var icones: Array[IconeHabilidade] = [%IconeMelee, %Icone1, %Icone2, %IconeUltimate]
 	for i in icones.size():
 		icones[i].simbolo = h.simbolos[i]
@@ -357,6 +368,21 @@ func atualizar_heroi(h: Heroi) -> void:
 	%Forca.value = minf(h.forca, 1.0)
 	%Forca.self_modulate = Color("ffd23c") if h.forca >= 1.0 else Color.WHITE
 	%Resumo.text = "ABATES   %d      /      MORTES   %d" % [h.jogador.abates, h.jogador.mortes]
+	if h is Alwin:
+		var solar: bool = h.sol > 0
+		_passiva.tecla = "SOL" if solar else "PASSIVA"
+		_passiva.atualizar(1.0 - h.espera_sol / h.recarga_sol, _segundos(h.sol if solar else h.espera_sol), solar)
+		var simbolo := IconeHabilidade.Simbolo.CLARAO if solar else IconeHabilidade.Simbolo.ESFERA
+		if %IconeUltimate.simbolo != simbolo or %IconeUltimate.cor != (Alwin.LUZ if solar else Alwin.SANGUE):
+			%IconeUltimate.simbolo = simbolo
+			%IconeMelee.simbolo = IconeHabilidade.Simbolo.GRANADA if solar else IconeHabilidade.Simbolo.CURA
+			%IconeUltimate.cor = Alwin.LUZ if solar else Alwin.SANGUE
+			%IconeMelee.queue_redraw()
+			%IconeUltimate.queue_redraw()
+		%IconeUltimate.atualizar(h.energia if h.esfera else h.carga / 100.0, "%d%%" % roundi(h.energia * 100) if h.esfera else ("" if h.carga >= 100 else "%d%%" % floori(h.carga)), h.esfera)
+		%BordaUltimate.visible = solar or h.esfera or h.jogador.escudo > 0
+		_estilo_borda.border_color = Color(Alwin.SANGUE if h.esfera else Alwin.LUZ, 0.6)
+		return
 	if h.ultimate_restante > 0.0:
 		%IconeUltimate.atualizar(h.ultimate_restante / h.duracao_ultimate, _segundos(h.ultimate_restante), true)
 	else:

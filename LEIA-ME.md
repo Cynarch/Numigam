@@ -54,6 +54,17 @@ São oito personagens por função. Os novos tanks são Brasa, Boreal, Raiz e Ô
 
 O contador de FPS aparece no canto superior direito. Após três amostras abaixo de 48 FPS, o jogo reduz o custo do cenário e a resolução 3D, primeiro para 80% e depois para 62% se a lentidão continuar. A resolução do HUD é preservada. Após 24 amostras acima de 58 FPS, recupera um nível de qualidade.
 
+## Alwin em partidas locais
+
+Ajuste o nó Heroi em `cenas/jogador_alwin.tscn`. A lógica está em `scripts/herois/alwin.gd`, os efeitos em `scripts/herois/luz_alwin.gd` e a aparência do orbe em `materiais/eclipse.gdshader`. Os números de dano e cura deste kit já incluem o ritmo desejado.
+
+- **Esquerdo, Sifão** — segure para drenar os inimigos visíveis num cone à frente até 15 m. São 8 de dano e até 3 de recuperação por alvo a cada 0,2 s.
+- **Direito, Véu vital** — mantenha a mira em um aliado ferido. Transfere 5 HP seus para curar até 10 a cada 0,5 s.
+- **E, Cadeia de sangue** — segure e passe a mira por até dois aliados. Solte para fechar com um ou espere conectar o segundo. Por 8 s, o dano é reduzido em 15% e dividido entre os participantes. Morte ou distância superior a 20 m rompe o vínculo. Custos de HP são pagos diretamente.
+- **Shift, Lança glacial** — causa 55 de dano na região do impacto, empurra e devolve 60% do dano efetivo.
+- **Q, Eclipse** — com a ultimate pronta, segure para mirar e solte para atingir uma esfera de 7 m. O dano cresce até 300 por inimigo. Cada participante recupera 50% do dano total efetivo. Sozinho, paga 20 HP/s e carrega em 4 s. Em dupla, cada um paga 30 HP/s por cerca de 2,67 s. Em trio, 40 HP/s por 2 s. Continuar segurando após 100% continua drenando. O custo preserva 1 HP e chegar a esse limite com Alwin solta a esfera.
+- **Primeira luz** — ao sofrer dano fatal, explode (45 de dano em 6 m) e vira um sol imortal por 7 s. Recarga de 240 s junto à vida. Use Espaço e Ctrl para subir e descer. M1 atravessa inimigos e M2 carrega uma bomba de luz até 1,2 s. E e Shift mantêm as funções. O Q carregado vira Supernova (300 em 11 m). As duas explosões solares atingem aliados. Se a transformação interromper o Eclipse, conserva a ultimate pronta. Ao terminar, mantém a vida restante.
+
 ## Modelos 3D
 
 O arquivo `modelos/Fontes_Blender.zip` contém as peças editáveis de Alwin e do novo elenco. Extraia fora do projeto. O jogo carrega as malhas .res e anima as articulações por código.

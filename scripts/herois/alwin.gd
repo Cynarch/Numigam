@@ -1,145 +1,385 @@
 class_name Alwin
 extends Heroi
-## Alwin, mago de sangue: doa a própria vida para fortalecer o time e a recupera roubando a dos inimigos.
-## Não cura aliados. Clique: Dardo de sangue | Botão direito: Lança rubra | E: Pacto (gasta vida, fortalece o aliado mirado)
-## Shift: Algemas de sangue | Q: Ritual Escarlate (gasta vida, fortalece o time em volta)
-## Passiva: Sangue Fervente (com menos da metade da vida, causa um pouco mais de dano).
 
-@export_group("Dardo de sangue (clique)")
-@export var dardo_dano := 20
-@export var dardo_alcance := 15.0
-@export var dardo_intervalo := 0.5
-@export var dardo_roubo := 6               # vida que volta a cada acerto
-@export var dardo_roubo_ritual := 14       # durante a ultimate
-@export_group("Lança rubra (botão direito)")
-@export var lanca_roubo := 18
-@export_group("Pacto de sangue (E)")
-@export var pacto_custo := 30              # vida que Alwin doa
-@export var pacto_custo_proprio := 15      # sem aliado na mira
-@export var pacto_alcance := 20.0
-@export var pacto_dano := 1.25             # multiplica o dano do aliado
-@export var pacto_dano_proprio := 1.15
-@export var pacto_velocidade := 1.15
-@export var pacto_escudo := 40
-@export var pacto_tempo := 5.0
-@export_group("Algemas de sangue (Shift)")
-@export var algemas_dano := 15
-@export var algemas_tempo := 1.1           # segundos preso no chão
-@export var algemas_alcance := 13.0
-@export var algemas_roubo := 10
-@export_group("Ritual Escarlate (Q)")
-@export var ritual_custo := 40
-@export var ritual_raio := 12.0
-@export var ritual_dano := 1.3
-@export var ritual_velocidade := 1.2
-@export var ritual_escudo := 50
-@export_group("Passiva: Sangue Fervente")
-@export var fervente_dano := 1.08
+const SANGUE := Color("ef174b")
+const VEU := Color("51ffe2")
+const LUZ := Color("ffdb73")
+const Visual := preload("res://scripts/herois/luz_alwin.gd")
 
-const SANGUE := Color("ff2f45")
+@export_group("Véus")
+@export var alcance := 15.0
+@export var sucao := 8
+@export var roubo := 3
+@export var custo_cura := 5
+@export var cura := 10
+@export_group("Cadeia")
+@export var duracao_elo := 8.0
+@export var distancia_elo := 20.0
+@export_group("Lança")
+@export var impulso := 18.0
+@export var dano_lanca := 55
+@export_group("Eclipse")
+@export var tempo_esfera := 4.0
+@export var raio_esfera := 7.0
+@export var dano_esfera := 300
+@export var custo_por_segundo := 20.0
+@export_group("Sol")
+@export var duracao_sol := 7.0
+@export var recarga_sol := 240.0
+@export var dano_renascer := 45
+@export var raio_renascer := 6.0
+@export var raio_nova := 11.0
+@export var dano_nova := 300
+@export var dano_feixe := 9
+@export var dano_bomba := 60
+@export var tempo_bomba := 1.2
 
-var _espera := 0.0
+var sol := 0.0
+var espera_sol := 0.0
+var teto_voo := 0.0
+var elo := 0.0
+var tecendo := false
+var ligados: Array[Jogador] = []
+var esfera := false
+var energia := 0.0
+var bomba := 0.0
+var _pulso := 0.0
+var _dreno := 0.0
+var _visual := Visual.new()
+var _em_impacto := false
+var _jogo: Jogo
 
 
 func _ready() -> void:
-	alcance_aliado = pacto_alcance
+	alcance_aliado = distancia_elo
 
 
-## O Pacto precisa de vida sobrando: ele nunca derrota o próprio Alwin.
+func atualizar(delta: float, livre: bool, cmd: Comandos) -> void:
+	_jogo = jogador._jogo
+	espera_sol = maxf(0, espera_sol - delta)
+	_pulso = maxf(0, _pulso - delta)
+	if _pulso < 0.00001:
+		_pulso = 0
+	if sol > 0:
+		sol = maxf(0, sol - delta)
+		if sol < 0.00001:
+			_fim_sol()
+	if espera_sol < 0.00001:
+		espera_sol = 0
+	_atualizar_elo(delta)
+	# M2 é contínuo. A leitura do botão é feita abaixo.
+	var direito := cmd.melee or cmd.melee_seguro
+	var toque := cmd.melee
+	cmd.melee = false
+	super(delta, livre and not esfera, cmd)
+	cmd.melee = toque
+	if jogador.morto or not livre:
+		return
+	if tecendo:
+		_conectar(jogador.aliado_na_mira(distancia_elo))
+		if not cmd.habilidade_1_segura or ligados.size() == 2:
+			_confirmar()
+	if esfera:
+		_carregar(delta, cmd.ultimate_segura)
+		return
+	if sol > 0:
+		if direito and _pulso <= 0:
+			bomba = minf(1, bomba + delta / tempo_bomba)
+			_visual.orbe(jogador, bomba, LUZ)
+			return
+		if bomba > 0:
+			_disparar_bomba()
+			return
+	if _pulso > 0:
+		return
+	if direito and sol <= 0:
+		_doar()
+	elif cmd.atirar:
+		_sugar()
+
+
 func tem_recurso(habilidade: int) -> bool:
-	return habilidade != 0 or jogador.vida > pacto_custo
-
-
-func pode_ultimate() -> bool:
-	return jogador.vida > ritual_custo
-
-
-func _usar_melee() -> void:
-	jogador.golpear("lanca")
+	if habilidade == 0:
+		return not tecendo and not is_instance_valid(jogador.cadeia)
+	if habilidade == 1:
+		return sol > 0 or jogador.vida > custo_cura
+	return true
 
 
 func _usar_habilidade_1() -> void:
-	jogador.golpear("pacto:%d" % (aliado_mirado.id() if aliado_mirado else 0))
+	if is_instance_valid(jogador.cadeia):
+		return
+	tecendo = true
+	jogador.gesticular("pacto", 0.4)
+
+
+func _conectar(j: Jogador) -> void:
+	if not j or j.morto or j == jogador or j in ligados or ligados.size() >= 2:
+		return
+	if not _jogo.aliados(jogador, j) or is_instance_valid(j.cadeia):
+		return
+	ligados.append(j)
+
+
+func _confirmar() -> void:
+	tecendo = false
+	if ligados.is_empty():
+		espera_1 = 0
+		return
+	elo = duracao_elo
+	espera_1 = recarga_1
+	jogador.cadeia = self
+	for j in ligados:
+		j.cadeia = self
+	Sons.no_mapa(_jogo, "sombria", jogador.global_position)
+
+
+func membros() -> Array[Jogador]:
+	var lista: Array[Jogador] = []
+	if elo > 0 and not jogador.morto:
+		lista.append(jogador)
+		for j in ligados:
+			if is_instance_valid(j) and not j.morto and j.cadeia == self:
+				lista.append(j)
+	return lista
+
+
+func _atualizar_elo(delta: float) -> void:
+	if not tecendo and elo <= 0:
+		return
+	elo = maxf(0, elo - delta)
+	for i in range(ligados.size() - 1, -1, -1):
+		var j := ligados[i]
+		if not is_instance_valid(j) or j.morto or jogador.global_position.distance_to(j.global_position) > distancia_elo or (is_instance_valid(j.cadeia) and j.cadeia != self):
+			if is_instance_valid(j) and j.cadeia == self:
+				j.cadeia = null
+			ligados.remove_at(i)
+	if not tecendo and (elo <= 0 or ligados.is_empty()):
+		_desligar()
+	else:
+		_visual.elos(jogador, ligados, LUZ if sol > 0 else SANGUE, tecendo)
+
+
+func _desligar() -> void:
+	if jogador.cadeia == self:
+		jogador.cadeia = null
+	for j in ligados:
+		if is_instance_valid(j) and j.cadeia == self:
+			j.cadeia = null
+	ligados.clear()
+	tecendo = false
+	elo = 0
+	_visual.limpar_elos()
+
+
+func _doar() -> void:
+	var alvo := jogador.aliado_na_mira(alcance)
+	if not alvo or alvo.vida >= alvo.heroi.vida_maxima or jogador.vida <= custo_cura:
+		return
+	_pulso = 0.5
+	espera_melee = 0.5
+	jogador.doar_vida(custo_cura)
+	var ganho := _curar(alvo, cura)
+	ganhar_carga(ganho * 50.0 / dano_para_ultimate)
+	jogador.gesticular("pacto", 0.45)
+	_visual.fluxo(jogador, alvo.global_position + Vector3.UP, VEU, true)
+
+
+func _curar(j: Jogador, valor: int) -> int:
+	if j.morto or valor <= 0:
+		return 0
+	var antes := j.vida
+	j.vida = mini(j.heroi.vida_maxima, antes + valor)
+	return j.vida - antes
+
+
+func _atingir(alvo: Node3D, ponto: Vector3, valor: int, golpe: String, amigos := false) -> int:
+	var resultado := {"dano": 0}
+	_jogo.aplicar_dano(jogador.id(), alvo, valor, ponto, false, golpe, true, amigos, resultado)
+	return resultado.get("dano", 0)
+
+
+func _sugar() -> void:
+	_pulso = 0.2
+	var olho := jogador.camera.global_position
+	var dir := -jogador.camera.global_basis.z
+	var solar := sol > 0
+	var dados := {"forma": "linha" if solar else "frente", "largura": 0.6, "alcance": 22.0 if solar else alcance}
+	var alvos := _jogo.alvos_do_golpe(jogador, olho, dir, dados)
+	if solar:
+		var fim: Vector3 = jogador.parede_na_mira(22).get("position", olho + dir * 22)
+		_visual.fluxo(jogador, fim, LUZ, false, true)
+	for a in alvos:
+		if not solar and a.alvo is Jogador and a.alvo.oculto:
+			continue
+		var feito := _atingir(a.alvo, a.ponto, dano_feixe if solar else sucao, "Feixe solar" if solar else "Sifão")
+		if not solar and feito > 0:
+			_curar(jogador, mini(roubo, feito))
+			_visual.fluxo(jogador, a.ponto, SANGUE, false)
+	if solar or not alvos.is_empty():
+		jogador.gesticular("basico", 0.2)
 
 
 func _usar_habilidade_2() -> void:
-	jogador.golpear("algemas")
+	jogador.gesticular("lanca", 0.5)
+	var cor := LUZ if sol > 0 else SANGUE
+	_lancar("lanca", melee_alcance, 35.0, cor, dano_lanca, 0.0)
+
+
+func _disparar_bomba() -> void:
+	_visual.limpar_orbe()
+	_lancar("bomba", 24, 24, LUZ, roundi(dano_bomba * lerpf(0.25, 1, bomba)), 2.0 + bomba * 2)
+	bomba = 0
+	_pulso = 0.3
+	jogador.gesticular("basico", 0.3)
+
+
+func _lancar(tipo: String, distancia: float, rapidez: float, cor: Color, valor: int, raio: float) -> void:
+	var origem := jogador.camera.global_position
+	var dir := -jogador.camera.global_basis.z
+	var destino := _destino(distancia, 0.85 if tipo == "lanca" else 0.45)
+	var tempo := maxf(0.04, origem.distance_to(destino) / rapidez)
+	_visual.projetil(jogador, destino, tempo, cor, tipo == "lanca")
+	get_tree().create_timer(tempo, false, true).timeout.connect(_impacto.bind(tipo, destino, dir, valor, raio, cor))
+
+
+func _destino(distancia: float, largura: float) -> Vector3:
+	var origem := jogador.camera.global_position
+	var dir := -jogador.camera.global_basis.z
+	var fim: Vector3 = jogador.parede_na_mira(distancia).get("position", origem + dir * distancia)
+	var alvos := _jogo.alvos_do_golpe(jogador, origem, dir, {"forma":"linha", "largura":largura, "alcance":distancia})
+	if not alvos.is_empty():
+		return alvos[0].ponto
+	return fim - dir * 0.12
+
+
+func _impacto(tipo: String, centro: Vector3, dir: Vector3, valor: int, raio: float, cor: Color) -> void:
+	if not is_inside_tree() or jogador.morto:
+		return
+	if tipo == "lanca":
+		var dano := 0
+		for a in _jogo.alvos_do_golpe(jogador, centro, dir, {"forma":"area", "alcance":1.8}):
+			var feito := _atingir(a.alvo, a.ponto, valor, "Lança glacial")
+			dano += feito
+			if feito > 0 and a.alvo is Jogador:
+				_jogo.mover_atingido(jogador, a.alvo, {"empurrao":impulso, "subida":4.5}, dir)
+		_curar(jogador, roundi(dano * 0.6))
+		_visual.estouro(_jogo, centro, 1.8, cor)
+	else:
+		_explodir(centro, raio, valor, cor, false, "Bomba solar")
 
 
 func _usar_ultimate() -> void:
+	ultimate_restante = 0
+	if sol > 0:
+		_visual.limpar_orbe()
+		bomba = 0
+		_explodir(jogador.global_position + Vector3.UP, raio_nova, dano_nova, LUZ, true, "Supernova")
+		return
+	if tecendo:
+		_confirmar()
+	esfera = true
+	energia = 0
+	_dreno = 0
+	jogador.gesticular("escarlate", 0.7)
+
+
+func _carregar(delta: float, segurando: bool) -> void:
+	var grupo: Array[Jogador] = []
+	if is_instance_valid(jogador.cadeia):
+		grupo = jogador.cadeia.membros()
+	if grupo.is_empty():
+		grupo.append(jogador)
+	var taxa := 1.0 + 0.5 * (grupo.size() - 1)
+	energia = minf(1.0, energia + delta * taxa / maxf(tempo_esfera, 0.01))
+	_dreno += delta * custo_por_segundo * taxa
+	var custo := floori(_dreno + 0.00001)
+	if custo > 0:
+		for j in grupo:
+			j.doar_vida(custo)
+		_dreno -= custo
+	var centro := _destino(28, 0.6)
+	_visual.orbe(jogador, energia, SANGUE)
+	_visual.mirar(jogador, centro, raio_esfera)
+	if segurando and jogador.vida > 1:
+		return
+	esfera = false
+	_visual.limpar_orbe()
+	var dano := _explodir(centro, raio_esfera, maxi(1, roundi(energia * dano_esfera)), SANGUE, false, "Eclipse")
+	for j in grupo:
+		_curar(j, roundi(dano * 0.5))
+	energia = 0
+	jogador.gesticular("escarlate", 0.6)
+
+
+func _explodir(centro: Vector3, raio: float, valor: int, cor: Color, amigos: bool, golpe: String) -> int:
+	var total := 0
+	_em_impacto = true
+	for a in _jogo.alvos_do_golpe(jogador, centro, Vector3.UP, {"forma":"area", "alcance":raio}):
+		if centro.distance_to(a.ponto) <= raio:
+			total += _atingir(a.alvo, a.ponto, valor, golpe)
+	if amigos:
+		for j: Jogador in _jogo.jogadores.get_children():
+			if j == jogador or j.morto or not _jogo.aliados(jogador, j):
+				continue
+			var ponto := j.global_position + Vector3.UP
+			if centro.distance_to(ponto) <= raio and _jogo.linha_livre(centro, ponto):
+				_atingir(j, ponto, valor, golpe, true)
+	_em_impacto = false
+	_visual.estouro(_jogo, centro, raio, cor)
+	return total
+
+
+func ao_causar_dano(dano: int) -> void:
+	if not _em_impacto and not esfera:
+		super(dano)
+
+
+func sobreviver() -> bool:
+	if espera_sol > 0:
+		return false
+	_jogo = jogador._jogo
+	espera_sol = recarga_sol
+	sol = duracao_sol
+	teto_voo = jogador.position.y + 12
+	jogador.vida = 1
+	jogador.limpar_prisoes()
+	if esfera:
+		carga = 100
+		esfera = false
+		energia = 0
+		_visual.limpar_orbe()
+	_visual.transformar(jogador, LUZ)
+	_explodir.call_deferred(jogador.global_position + Vector3.UP, raio_renascer, dano_renascer, LUZ, true, "Primeira luz")
+	return true
+
+
+func _fim_sol() -> void:
+	sol = 0
+	bomba = 0
+	jogador.velocity.y = 0
+	_visual.restaurar(jogador)
+
+
+func reiniciar() -> void:
 	super()
-	jogador.golpear("escarlate")
+	_desligar()
+	_fim_sol()
+	esfera = false
+	energia = 0
+	_pulso = 0
 
 
-func ajustar_dano_causado(dano: int, _alvo: Node3D) -> int:
-	return roundi(dano * fervente_dano) if jogador.vida < vida_maxima * 0.5 else dano
-
-
-func atacar_sem_arma(delta: float, atacando: bool) -> void:
-	_espera = maxf(_espera - delta, 0.0)
-	if atacando and _espera <= 0.0 and not jogador.golpeando():
-		_espera = dardo_intervalo
-		jogador.golpear("basico")
-
-
-func dados_golpe(tipo: String, em_ultimate: bool) -> Dictionary:
-	match tipo.get_slice(":", 0):
-		"basico":
-			return {
-				"forma": "linha", "largura": 0.55, "momento": 0.25, "cura": dardo_roubo_ritual if em_ultimate else dardo_roubo,
-				"dano": dardo_dano, "alcance": dardo_alcance, "recarga": dardo_intervalo,
-				"duracao": dardo_intervalo * 0.9, "arma": "dardo de sangue"}
-		"lanca":
-			return {
-				"forma": "linha", "largura": 0.7, "todos": true, "momento": 0.35, "cura": lanca_roubo,
-				"dano": melee_dano, "alcance": melee_alcance, "recarga": melee_recarga, "duracao": 0.5, "arma": "lança rubra"}
-		"pacto":
-			return {
-				"aliado": tipo.get_slice(":", 1).to_int(), "momento": 0.2,
-				"fortalece": {
-					"aliado": {"custo": pacto_custo, "escudo": pacto_escudo, "furia": pacto_dano, "embalo": pacto_velocidade, "tempo": pacto_tempo},
-					"eu": {"custo": pacto_custo_proprio, "furia": pacto_dano_proprio, "tempo": pacto_tempo}},
-				"dano": 0, "alcance": pacto_alcance, "recarga": recarga_1, "duracao": 0.5, "arma": "pacto"}
-		"algemas":
-			return {
-				"forma": "linha", "largura": 0.8, "momento": 0.3, "lentidao": 1.0, "tempo_lentidao": algemas_tempo, "cura": algemas_roubo,
-				"dano": algemas_dano, "alcance": algemas_alcance, "recarga": recarga_2, "duracao": 0.5, "arma": "algemas de sangue"}
-		"escarlate":
-			return {
-				"momento": 0.35, "escudo": ritual_escudo, "tempo_escudo": duracao_ultimate,
-				"apoio": {"raio": ritual_raio, "tempo": duracao_ultimate, "furia": ritual_dano, "embalo": ritual_velocidade},
-				"fortalece": {"aliado": {}, "eu": {"custo": ritual_custo, "tempo": 0.0}},
-				"dano": 0, "alcance": ritual_raio, "recarga": 10.0, "duracao": 0.9, "arma": "ritual escarlate"}
-	return {}
-
-
-func mostrar_efeito(jogo: Jogo, tipo: String, fim: Vector3, alcance: float) -> void:
-	var pe := jogador.global_position
-	var mao := pe + Vector3.UP * 1.25 - jogador.global_basis.z * 0.5 + jogador.global_basis.x * 0.25
-	match tipo.get_slice(":", 0):
-		"basico", "lanca":
-			var parede := jogo.primeiro_bloco(mao, fim)
-			var ate: Vector3 = parede.position if not parede.is_empty() else fim
-			var forte := tipo == "lanca"
-			Efeitos.raio(jogo, mao, ate, SANGUE, 0.09 if forte else 0.035, 0.05 if forte else 0.15)
-			Efeitos.clarao(jogo, ate, 0.7 if forte else 0.3, SANGUE)
-		"pacto":
-			var quem := jogo.jogadores.get_node_or_null(tipo.get_slice(":", 1)) as Jogador
-			var onde := quem.global_position if quem else pe
-			if quem:
-				for i in 3:
-					Efeitos.raio(jogo, mao, onde + Vector3.UP, SANGUE, 0.04, 0.35)
-			Efeitos.onda_no_chao(jogo, onde, 1.6, SANGUE)
-			Efeitos.clarao(jogo, onde + Vector3.UP, 1.1, SANGUE)
-		"algemas":
-			Efeitos.raio(jogo, mao, fim, SANGUE, 0.05, 0.4)
-			Efeitos.onda_no_chao(jogo, fim - Vector3.UP, 1.2, SANGUE)
-		"escarlate":
-			Efeitos.onda_no_chao(jogo, pe, alcance, SANGUE)
-			Efeitos.clarao(jogo, pe + Vector3.UP, 2.5, SANGUE)
-			for j: Jogador in jogo.jogadores.get_children():
-				if j != jogador and not j.morto and jogo.aliados(j, jogador) and j.global_position.distance_to(pe) <= alcance:
-					Efeitos.raio(jogo, mao, j.global_position + Vector3.UP, SANGUE, 0.05, 0.35)
+func aviso() -> String:
+	if esfera:
+		return "ECLIPSE   %d%%   ·   Solte Q" % roundi(energia * 100)
+	if bomba > 0:
+		return "LUZ   %d%%" % roundi(bomba * 100)
+	if tecendo:
+		return "CADEIA   %d/2   ·   Solte E" % ligados.size()
+	if elo > 0:
+		return "CADEIA   %d   ·   %.1fs" % [ligados.size() + 1, elo]
+	return ""
 
 
 func pose_das_maos(tipo: String, t: float, lado: float) -> Array[Vector3]:
@@ -168,35 +408,24 @@ func segue_aliados() -> bool:
 	return true
 
 
-## Aliado mais próximo que está lutando e ainda não foi fortalecido.
 func aliado_do_bot() -> Jogador:
-	if espera_1 > 0.0 or jogador.vida < vida_maxima * 0.55:
+	if sol > 0 or esfera or jogador.vida < 60:
 		return null
-	var melhor: Jogador = null
-	var menor := pacto_alcance - 1.0
-	for j: Jogador in jogador.get_parent().get_children():
-		if j == jogador or j.morto or j.time == 0 or j.time != jogador.time or j.furia > 1.0 or j.tempo_sem_dano > 1.5:
-			continue
-		var d := j.global_position.distance_to(jogador.global_position)
-		if d < menor:
-			menor = d
-			melhor = j
-	return melhor
+	return jogador.aliado_ferido(alcance, 0.75)
 
 
 func apoiar_bot(bot: Bot, aliado: Jogador) -> void:
-	aliado_mirado = jogador.aliado_na_mira(alcance_aliado)
-	bot.cmd.habilidade_1 = aliado_mirado == aliado
+	aliado_mirado = jogador.aliado_na_mira(alcance)
+	bot.cmd.melee_seguro = aliado_mirado == aliado
+	bot.cmd.habilidade_1 = bot.cmd.melee_seguro and espera_1 <= 0
 
 
 func pensar_bot(bot: Bot, _alvo: Jogador, distancia: float, vendo: bool) -> void:
 	aliado_mirado = null
-	bot.cmd.atirar = vendo and distancia < dardo_alcance - 1.0 and bot.mira_boa(3.0)
-	bot.cmd.melee = vendo and distancia < melee_alcance - 1.0 and bot.mira_boa(3.0) and bot.chance_por_segundo(1.0)
-	if vendo and distancia < algemas_alcance - 2.0 and bot.mira_boa(4.0) and bot.chance_por_segundo(0.8 if distancia > 6.0 else 2.0):
-		bot.cmd.habilidade_2 = true
-		bot.cmd.habilidade_2_agora = true
-	# Sozinho, só gasta vida quando está inteiro.
-	if vendo and jogador.time == 0 and jogador.vida > vida_maxima * 0.8 and bot.chance_por_segundo(0.8):
-		bot.cmd.habilidade_1 = true
-	bot.cmd.ultimate = carga >= 100.0 and vendo and jogador.vida > vida_maxima * 0.4
+	bot.cmd.atirar = vendo and distancia < alcance
+	bot.cmd.habilidade_2_agora = vendo and distancia < 7 and bot.mira_boa(12)
+	bot.cmd.ultimate = vendo and carga >= 100 and (distancia < raio_nova if sol > 0 else jogador.vida > 95)
+	bot.cmd.ultimate_segura = vendo and energia < 0.98 and jogador.vida > 25
+	if sol > 0:
+		bot.cmd.subir = sol > duracao_sol - 0.5
+		bot.cmd.melee_seguro = vendo and bomba < 0.9 and distancia > 8

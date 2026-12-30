@@ -69,7 +69,7 @@ Cada herói tem duas cenas: `cenas/jogador_<chave>.tscn` (jogador, mãos e núme
 - O jogo estava rápido demais e parecia *death match*. Por isso existem os objetivos e o `ritmo.gd`. Não volte a acelerar as lutas nem deixe os personagens amontoados.
 - Não existe corrida. O dash fica, em geral, no **Shift**, e várias habilidades ficam no **botão direito**.
 - As passivas são fracas de propósito, e nem todo herói tem habilidade de movimento.
-- **Só o Taehl cura aliados.** O Alwin fortalece aliados gastando a própria vida e rouba vida nos ataques.
+- **Taehl e Alwin curam aliados.** Alwin sacrifica HP no Véu vital e no Eclipse. A cadeia divide dano recebido depois de reduzir 15%. As duas explosões solares atingem aliados por decisão do Hemil.
 - Inimigos ficam levemente avermelhados.
 - A caixinha de som com a música dele deve existir em qualquer mapa novo.
 - Modo PVE: 4 heróis contra o Lázaro chefe, com mais vida e muitos mini-Lázaros. Nesse modo, ninguém joga de Lázaro.
@@ -91,6 +91,8 @@ Podem mudar à vontade, se ele pedir:
 - na arena: os lugares das bases, o trajeto da carga e as luzes.
 
 ## Pendências
+
+- Ajustar com Hemil o equilíbrio do Alwin de sangue e luz. Revisar principalmente a drenagem do Eclipse, o risco do fogo amigo e o retorno da forma solar. Validado em partida local na Godot 4.8. O kit executa a lógica no controlador local e não foi adaptado para clientes remotos. Hemil pediu que o multiplayer fique de fora por enquanto.
 
 - Conferir o contraste das barras no Porto e na arena. Os dez blocos separados usam azul-petróleo e gelo para aliados, vinho e pêssego para adversários. Facetas de gelo e veios de brasa diferenciam os blocos cheios. O escudo mantém cor lisa.
 

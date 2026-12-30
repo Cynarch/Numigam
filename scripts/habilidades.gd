@@ -102,12 +102,12 @@ const TEXTOS := {
 		["Passiva", "Pés leves", "Sillus sempre cai devagar."],
 	],
 	"alwin": [
-		["Mouse", "Dardo de sangue", "Ataque de longe. Cada acerto devolve 6 de vida a Alwin."],
-		["Direito", "Lança rubra", "Uma lança que atravessa todos em linha reta. Se acertar alguém, devolve 18 de vida."],
-		["E", "Pacto de sangue", "Gasta 30 de vida para fortalecer o aliado na mira por 5 segundos: mais dano, mais velocidade e um escudo. Sem aliado na mira, gasta 15 e aumenta o seu dano."],
-		["Shift", "Algemas de sangue", "Prende o inimigo no chão por um instante e rouba um pouco de vida."],
-		["Q", "Ritual Escarlate", "Gasta 40 de vida. Você e os aliados em volta ganham dano, velocidade e escudo por alguns segundos, e seus dardos roubam mais vida."],
-		["Passiva", "Sangue fervente", "Com menos da metade da vida, Alwin causa 8% mais dano."],
+		["Mouse", "Sifão", "Segure para drenar inimigos à frente automaticamente. No Sol, mire um feixe de luz que atravessa os inimigos."],
+		["Direito", "Véu vital", "Segure sobre um aliado ferido. A cada 0,5 s você gasta 5 HP e cura 10. No Sol, segure e solte para lançar uma bomba de luz."],
+		["E", "Cadeia de sangue", "Segure e passe a mira por até dois aliados. Solte para reduzir o dano em 15% e dividi-lo entre os ligados por 8 s."],
+		["Shift", "Lança glacial", "Lança gelo de sangue, empurra inimigos e recupera 60% do dano causado."],
+		["Q", "Eclipse", "Segure para drenar vida e mirar. A cadeia acelera a carga e paga junto. Solte para causar até 300 de dano e curar cada ligado em 50% do dano. No Sol, explode inclusive em aliados."],
+		["Passiva", "Primeira luz", "Ao sofrer dano fatal, explode inclusive em aliados e voa imortal por 7 s. Espaço sobe e Ctrl desce. Supernova exige Q cheio. Recarga de 240 s."],
 	],
 	"brasa": [
 		["Mouse", "Punho de lava", "Arco curto que atinge todos à frente."],

@@ -49,8 +49,8 @@ var vida := 200:
 		var perdeu := vida - valor
 		vida = valor
 		if is_node_ready():
-			_mostrar_vida(perdeu > 0)
-			if perdeu > 0 and is_multiplayer_authority():
+			_mostrar_vida(perdeu > 0 and not _pagando_vida)
+			if perdeu > 0 and not _pagando_vida and is_multiplayer_authority():
 				heroi.ao_sofrer_dano(perdeu)
 var morto := false:
 	set(valor):
@@ -127,6 +127,8 @@ var _ritmo := 0.0
 var _queda := 0.0
 var _impacto_chao := 0.0
 var _inclinacao_maos := 0.0
+var _pagando_vida := false
+var cadeia: Alwin
 var _jogo: Jogo
 var _mira_granada: MiraGranada
 var _granada_mao: Node3D
@@ -357,6 +359,16 @@ func _tocar_passos(delta: float, v: Vector3, no_chao: bool) -> void:
 func _mover(delta: float) -> void:
 	if _intangivel():
 		velocity = Vector3.ZERO
+		return
+	if heroi is Alwin and heroi.sol > 0.0:
+		var voo := camera.global_basis * Vector3(cmd.mover.x, 0, cmd.mover.y)
+		voo.y += float(cmd.subir) - float(cmd.descer)
+		velocity = voo.limit_length() * VELOCIDADE if _livre() else Vector3.ZERO
+		if position.y >= heroi.teto_voo:
+			velocity.y = minf(velocity.y, 0.0)
+		move_and_slide()
+		if position.y < -15.0:
+			position = _nascimento
 		return
 	if gravidade < 0.0 and not morto:
 		_flutuar(delta)
@@ -768,6 +780,15 @@ func tremer(forca: float) -> void:
 # -------------------------------------------------------- corpo a corpo
 
 ## Só a animação, sem golpe: aparece nos outros PCs.
+func gesticular(tipo: String, duracao: float) -> void:
+	_golpe = 1.0
+	_golpe_tipo = tipo
+	_golpe_duracao = duracao
+	_lado_golpe = -_lado_golpe
+	_golpe_enviado = true
+	mostrar_pose(tipo, duracao)
+
+
 func mostrar_pose(tipo: String, duracao: float) -> void:
 	_mostrar_golpe.rpc(tipo, duracao)
 	if bot:
@@ -852,8 +873,21 @@ func _mostrar_golpe(tipo: String, duracao: float) -> void:
 
 # ------------------------------------------------------- vida e placar
 
+## Drenar sangue não reproduz a reação de um golpe recebido.
+func doar_vida(custo: int) -> void:
+	if morto or vida < 2:
+		return
+	_pagando_vida = true
+	vida = maxi(1, vida - custo)
+	_pagando_vida = false
+	tempo_sem_dano = 0
+	_cura = 0
+
+
 ## Executada só no host. Devolve o dano realmente sofrido (0 = nenhum).
 func receber_dano(dano: int) -> int:
+	if heroi is Alwin and heroi.sol > 0.0:
+		return 0
 	if morto or protecao > 0.0:
 		return 0
 	tempo_sem_dano = 0.0
