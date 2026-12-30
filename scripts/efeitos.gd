@@ -282,6 +282,17 @@ static func pedras_flutuando(pai: Node3D, centro: Vector3, raio_max: float, quan
 		t.chain().tween_callback(p.queue_free)
 
 
+## Resolve os símbolos e a fonte alternativa antes do primeiro combate.
+static func preparar_notas(pai: Node) -> void:
+	var amostra := Label3D.new()
+	amostra.text = "♪♫"
+	amostra.font_size = 96
+	amostra.outline_size = 14
+	amostra.visible = false
+	pai.add_child(amostra)
+	pai.get_tree().process_frame.connect(amostra.queue_free, CONNECT_ONE_SHOT)
+
+
 ## Notas musicais que sobem em volta de um ponto.
 static func notas(pai: Node3D, centro: Vector3, raio_max: float, quantas: int, cor: Color) -> void:
 	for i in quantas:

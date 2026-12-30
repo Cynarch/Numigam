@@ -75,6 +75,7 @@ func _notification(oque: int) -> void:
 
 
 func _ready() -> void:
+	Efeitos.preparar_notas(self)
 	gerador.spawn_function = _montar_jogador
 	jogadores.child_entered_tree.connect(func(_j: Node) -> void: _mostrar_lados.call_deferred())
 	multiplayer.peer_disconnected.connect(_ao_desconectar)
