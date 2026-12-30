@@ -17,6 +17,7 @@ var _clarao: ColorRect
 var _metronomo: Metronomo
 
 
+var placas := preload("res://scripts/placas.gd").new()
 var _fps := Label.new()
 var _inicio_amostra: int
 var _quadros := 0
@@ -91,7 +92,6 @@ func _exit_tree() -> void:
 
 
 func _ready() -> void:
-	var placas := preload("res://scripts/placas.gd").new()
 	add_child(placas)
 	move_child(placas, 0)
 	_preparar_fps()
@@ -350,10 +350,9 @@ func atualizar_heroi(h: Heroi) -> void:
 	%Icone2.bloquear(not h.tem_recurso(2))
 	%Recurso.value = h.recurso
 	var aviso := "\n".join([h.aviso(), _estados(h.jogador)].filter(func(t: String) -> bool: return t != ""))
-	%AliadoMirado.visible = h.aliado_mirado != null or aviso != ""
+	placas.aliado_mirado = h.aliado_mirado
+	%AliadoMirado.visible = aviso != ""
 	%AliadoMirado.text = aviso
-	if h.aliado_mirado:
-		%AliadoMirado.text = "Aliado na mira: %s\n%s" % [h.aliado_mirado.nome_exibido(), aviso]
 	%Forca.visible = h.carregando
 	%Forca.value = minf(h.forca, 1.0)
 	%Forca.self_modulate = Color("ffd23c") if h.forca >= 1.0 else Color.WHITE

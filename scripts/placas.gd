@@ -5,6 +5,7 @@ const FUNDO := Color("071429ee")
 const VERDE := Color("40ffb5")
 const CORAL := Color("ff5364")
 
+var aliado_mirado: Jogador
 @onready var jogo := get_parent().get_parent() as Jogo
 
 
@@ -31,7 +32,12 @@ func _draw() -> void:
 	if not camera or not jogo:
 		return
 	var time := jogo.meu_time()
-	var ocupadas: Array[Rect2] = []
+	var centro := get_viewport_rect().get_center()
+	var ocupadas: Array[Rect2] = [Rect2(centro - Vector2(17, 17), Vector2(34, 34))]
+	var foco: Jogador
+	var origem := Vector2.ZERO
+	var menor := 105.0 * 105.0
+	var visiveis: Array[Jogador] = []
 	for j: Jogador in jogo.jogadores.get_children():
 		var amigo := time != 0 and j.time == time
 		if not j.marca_vida.visible or (not amigo and not j.placa_livre):
@@ -39,45 +45,55 @@ func _draw() -> void:
 		var mundo := j.marca_vida.global_position
 		if not camera.is_position_in_frustum(mundo):
 			continue
+		visiveis.append(j)
+		var peito := mundo.lerp(j.global_position, 0.45)
+		var distancia := camera.unproject_position(peito).distance_squared_to(centro)
+		if distancia < menor:
+			menor = distancia
+			foco = j
+
+	# O alvo tem prioridade quando dois personagens se cruzam.
+	if is_instance_valid(aliado_mirado) and visiveis.has(aliado_mirado):
+		foco = aliado_mirado
+	if foco:
+		visiveis.erase(foco)
+		visiveis.push_front(foco)
+	for j in visiveis:
+		var mundo := j.marca_vida.global_position
 		var ponto := camera.unproject_position(mundo).round()
+		var amigo := time != 0 and j.time == time
 		var longe := camera.global_position.distance_squared_to(mundo) > 225.0
-		var largura := 88 if longe else 106
-		var caixa := Rect2(ponto.x - largura / 2.0, ponto.y - 32, largura, 29)
-		# Tenta primeiro o lugar mais próximo da cabeça, sem cobrir outro nome.
-		var livre := false
-		for nivel in range(3):
-			caixa.position.y = ponto.y - 32 - nivel * 31
-			livre = true
-			for outra in ocupadas:
-				if caixa.intersects(outra):
-					livre = false
-					break
-			if livre:
-				break
-		if not livre:
+		var largura := 72 if j == foco else (44 if longe else 58)
+		var altura := 5 if j == foco else 3
+		var barra := Rect2(ponto.x - largura * 0.5, ponto.y - altura - 4, largura, altura)
+		if barra.grow(2).intersects(ocupadas[0]):
+			barra.position.y = centro.y - 21 - altura
+		if _sobrepoe(barra.grow(2), ocupadas):
 			continue
-		ocupadas.append(caixa)
-		var cor := VERDE if amigo else CORAL
-		var p := caixa.position
-		var nome := j.nome_exibido().to_upper()
-		var fonte := 15 if longe else 17
-		if FONTE.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, fonte).x > largura - 10:
-			nome = nome.trim_prefix("BOT ")
-			fonte = 13
-			if FONTE.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, fonte).x > largura - 10:
-				nome = nome.left(12)
-				while FONTE.get_string_size(nome + "…", HORIZONTAL_ALIGNMENT_LEFT, -1, fonte).x > largura - 10:
-					nome = nome.left(-1)
-				nome += "…"
-		draw_rect(caixa, FUNDO)
-		draw_rect(Rect2(p, Vector2(3, 19)), cor)
-		draw_string(FONTE, p + Vector2(5, 16), nome, HORIZONTAL_ALIGNMENT_CENTER, largura - 10, fonte, Color.WHITE)
-		var barra := Rect2(p + Vector2(2, 20), Vector2(largura - 4, 7))
-		draw_rect(barra, Color("414b62"))
+		ocupadas.append(barra.grow(2))
+		if j == foco:
+			origem = Vector2(ponto.x, barra.position.y - 5)
 		var total := float(maxi(j.heroi.vida_maxima, j.vida + j.escudo))
-		var vida := roundf(barra.size.x * maxi(0, j.vida) / total)
-		draw_rect(Rect2(barra.position, Vector2(vida, 7)), cor)
+		var vida := roundf(largura * maxi(0, j.vida) / total)
+		draw_rect(barra.grow(1), FUNDO)
+		draw_rect(Rect2(barra.position, Vector2(vida, altura)), VERDE if amigo else CORAL)
 		if j.escudo > 0:
-			draw_rect(Rect2(barra.position + Vector2(vida, 0), Vector2(roundf(barra.size.x * j.escudo / total), 7)), Color("61caff") if amigo else Color("ffd259"))
-		for i in range(1, 4):
-			draw_rect(Rect2(barra.position + Vector2(roundf(barra.size.x * i / 4), 0), Vector2(1, 7)), Color("06142799"))
+			var extra := roundf(largura * j.escudo / total)
+			draw_rect(Rect2(barra.position + Vector2(vida, 0), Vector2(extra, altura)), Color("61caff") if amigo else Color("ffd259"))
+
+	if origem != Vector2.ZERO:
+		var nome := foco.nome_exibido().trim_prefix("Bot ").to_upper()
+		if nome.length() > 15:
+			nome = nome.left(14) + "…"
+		var largura := ceilf(FONTE.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x)
+		origem.x -= roundf(largura * 0.5)
+		if not _sobrepoe(Rect2(origem - Vector2(2, 15), Vector2(largura + 4, 17)), ocupadas):
+			draw_string_outline(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, FUNDO)
+			draw_string(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, VERDE if foco == aliado_mirado else Color.WHITE)
+
+
+func _sobrepoe(area: Rect2, ocupadas: Array[Rect2]) -> bool:
+	for outra in ocupadas:
+		if area.intersects(outra):
+			return true
+	return false
