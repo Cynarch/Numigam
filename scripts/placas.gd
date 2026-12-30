@@ -2,8 +2,15 @@ extends Node2D
 ## A camada 2D mantém as letras nítidas mesmo com resolução 3D reduzida.
 const FONTE := preload("res://fontes/BarlowCondensed-BlackItalic.ttf")
 const FUNDO := Color("060e20")
-const VERDE := Color("23ffad")
-const CORAL := Color("ff3857")
+# Base, início e fim da sequência, reflexo e nome.
+const GELO := {
+	"base": Color("09293f"), "inicio": Color("2998bf"), "fim": Color("94ecff"),
+	"luz": Color("dafaff"), "nome": Color("afeaff")
+}
+const BRASA := {
+	"base": Color("3c132c"), "inicio": Color("cc4365"), "fim": Color("ffa066"),
+	"luz": Color("ffe1ac"), "nome": Color("ffbc99")
+}
 
 var aliado_mirado: Jogador
 @onready var jogo := get_parent().get_parent() as Jogo
@@ -71,29 +78,31 @@ func _draw() -> void:
 		if _sobrepoe(barra.grow(2), ocupadas):
 			continue
 		ocupadas.append(barra.grow(2))
-		var cor := VERDE if amigo else CORAL
+		var paleta := GELO if amigo else BRASA
 		var total := float(maxi(j.heroi.vida_maxima, j.vida + j.escudo))
 		var vida := 10.0 * maxi(0, j.vida) / total
 		var protegido := vida + 10.0 * j.escudo / total
-		var escudo := Color("61caff") if amigo else Color("ffd259")
+		var escudo := Color("c5baff") if amigo else Color("ffe571")
 		# Cada bloco tem fundo próprio, com dois pixels livres até o próximo.
 		var bloco := passo - 2
-		# Inclinação de dois pixels, alinhada ao itálico do nome.
-		var eixo := Vector2(-2.0 / (altura + 2), 1)
-		draw_set_transform_matrix(Transform2D(Vector2.RIGHT, eixo, barra.position + Vector2.RIGHT))
+		# Inclinações opostas distinguem as equipes mesmo sem a cor.
+		var lado := 1.0 if amigo else -1.0
+		var eixo := Vector2(-2.0 * lado / (altura + 2), 1)
+		draw_set_transform_matrix(Transform2D(Vector2.RIGHT, eixo, barra.position + Vector2(lado, 0)))
 		for i in range(10):
 			var p := Vector2(i * passo, 0)
 			var hp := roundf(bloco * clampf(vida - i, 0.0, 1.0))
 			var fim := roundf(bloco * clampf(protegido - i, 0.0, 1.0))
-			draw_rect(Rect2(p - Vector2.DOWN, Vector2(bloco, altura + 2)), FUNDO)
+			draw_rect(Rect2(p - Vector2.DOWN, Vector2(bloco, altura + 2)), paleta.base)
 			if hp > 0:
+				var cor: Color = paleta.inicio.lerp(paleta.fim, i / 9.0)
 				draw_rect(Rect2(p, Vector2(hp, altura)), cor)
 			if fim > hp:
 				draw_rect(Rect2(p + Vector2(hp, 0), Vector2(fim - hp, altura)), escudo)
 
 			if fim > 0:
-				draw_rect(Rect2(p, Vector2(fim, 1)), Color("ffffffaa"))
-				draw_rect(Rect2(p + Vector2(0, altura - 1), Vector2(fim, 1)), Color("00142f55"))
+				draw_rect(Rect2(p, Vector2(fim, 1)), paleta.luz)
+				draw_rect(Rect2(p + Vector2(0, altura - 1), Vector2(fim, 1)), Color(paleta.base, 0.42))
 		draw_set_transform_matrix(Transform2D.IDENTITY)
 
 		var tamanho := 14 if j == foco else 13
@@ -106,7 +115,7 @@ func _draw() -> void:
 		if not _sobrepoe(area, ocupadas):
 			ocupadas.append(area)
 			draw_string_outline(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, 4, FUNDO)
-			draw_string(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, cor.lightened(0.36))
+			draw_string(FONTE, origem, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho, paleta.nome)
 
 
 func _sobrepoe(area: Rect2, ocupadas: Array[Rect2]) -> bool:
