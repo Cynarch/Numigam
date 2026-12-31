@@ -249,7 +249,7 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		gesto = "M2"
 		var abertura := smoothstep(0.0, 1.0, _cura_visual)
 		fase = abertura * (0.48 + 0.035 * sin(_pulso_visual * 2.0))
-		esquerda.position += Vector3(0.054, 0.055, -0.084) * abertura
+		esquerda.position += Vector3(0.084, 0.074, -0.064) * abertura
 		esquerda.rotate_object_local(Vector3.BACK, -0.26 * abertura)
 	for i in _animadores.size():
 		var animador := _animadores[i]
@@ -289,8 +289,8 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		var repouso := 1.0 - _postura[indice]
 		var recuo := outra * repouso
 		var descanso := Vector3(0.003 * lado, -0.052 + lado * 0.012, 0.113 + lado * 0.014)
-		mao.position += descanso * repouso + Vector3(0, -0.033, 0.012) * recuo
-		mao.rotate_object_local(Vector3.RIGHT, (0.31 + onda * 0.028) * repouso)
+		mao.position += descanso * repouso + Vector3(0, -0.049, 0.012) * recuo
+		mao.rotate_object_local(Vector3.RIGHT, (0.24 + onda * 0.028) * repouso)
 		mao.rotate_object_local(Vector3.UP, lado * 0.24 * repouso)
 		mao.get_node("Luva").relaxar(_pulso_visual + lado, repouso)
 		var virar := dreno if mao == direita else elo_visual
@@ -323,15 +323,11 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		apoio += Vector3(lado * 0.045 * arco, 0.048 * sin(ciclo + 0.65), 0.04 * torcao) * carga_visual
 		apoio += Vector3(lado * 0.11, -0.10, 0.0) * repouso
 		var ombro := _busto.transform * _busto.get_bone_global_pose(indice + 1).origin
-		var primeira_pessoa := base.get_parent() is Camera3D
-		if primeira_pessoa:
-			mao.position += Vector3(-lado * 0.023, 0.034, -0.085) * repouso
-			# A dobra fica dentro do quadro, com a manga saindo pelo canto inferior.
-			apoio = Vector3(lado * (0.422 + 0.009 * onda), -0.262, -0.38)
-			apoio += Vector3(-lado * 0.04, 0.03 * arco, -0.022) * carga_visual
-			apoio.z -= 0.045 * avancar
-			ombro = Vector3(lado * 0.36, -0.47, -0.08)
-		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(ombro), primeira_pessoa)
+		if base.get_parent() is Camera3D:
+			# O polo guia a flexão sem prender o cotovelo a um ponto da tela.
+			apoio += Vector3(lado * 0.16, -0.02, -0.04)
+			mao.position += Vector3(-lado * 0.014, 0.004, -0.031) * repouso
+		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(ombro))
 
 
 func _doar() -> void:

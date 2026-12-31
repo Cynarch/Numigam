@@ -57,7 +57,7 @@ func ondular(tempo: float, ativos: int, intensidade: float) -> void:
 
 # Os dois segmentos medem 25 unidades no espaço do esqueleto.
 # O polo escolhe para onde o cotovelo abre na circunferência de soluções.
-func dobrar_braco(polo: Vector3, ombro: Vector3, primeira_pessoa: bool) -> void:
+func dobrar_braco(polo: Vector3, ombro: Vector3) -> void:
 	var palma := ossos.get_bone_parent(antebraco)
 	var mao := ossos.get_bone_global_pose(palma)
 	var pulso := mao * ossos.get_bone_rest(antebraco)
@@ -68,8 +68,6 @@ func dobrar_braco(polo: Vector3, ombro: Vector3, primeira_pessoa: bool) -> void:
 	var abertura := sqrt(maxf(0.0, comprimento * comprimento - metade * metade))
 	var lateral := (ossos.to_local(polo) - pulso.origin).slide(eixo).normalized()
 	var dobra := pulso.origin + eixo * metade + lateral * abertura
-	if primeira_pessoa:
-		dobra = ossos.to_local(polo)
 	var direcao := pulso.origin.direction_to(dobra)
 
 	# Limita a flexão da mão ao redor do pulso, mantendo a rotação da palma.
@@ -81,11 +79,8 @@ func dobrar_braco(polo: Vector3, ombro: Vector3, primeira_pessoa: bool) -> void:
 		mao.basis = correcao * mao.basis
 		ossos.set_bone_global_pose(palma, mao)
 	pulso.basis = Basis(ajuste) * pulso.basis
-	if primeira_pessoa:
-		pulso.basis.y *= pulso.origin.distance_to(dobra) / comprimento
 	ossos.set_bone_global_pose(antebraco, pulso)
 	var junta := pulso * ossos.get_bone_rest(cotovelo)
-	junta.basis = junta.basis.orthonormalized()
 	var retorno := junta.origin.direction_to(ossos.to_local(ombro))
 	junta.basis = Basis(Quaternion(junta.basis.y.normalized(), retorno)) * junta.basis
 	ossos.set_bone_global_pose(cotovelo, junta)
