@@ -183,7 +183,7 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		for pulso in [esquerda, direita]:
 			_animadores.append(pulso.get_node("Luva/AnimationPlayer"))
 	var gesto := "M1"
-	var fase := canal * 0.52
+	var fase := smoothstep(0.0, 1.0, canal) * (0.354 + 0.023 * sin(_pulso_visual * 2.0))
 	if esfera:
 		gesto = "Q"
 		fase = 0.52
@@ -201,11 +201,17 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 			"escarlate":
 				gesto = "Q"
 				fase = lerpf(0.52, 1.0, 1.0 - restante)
-	for animador in _animadores:
-		if animador.assigned_animation != gesto:
-			animador.play(gesto)
+	for i in _animadores.size():
+		var animador := _animadores[i]
+		var ativa := gesto == "Q" or (i == 0 and gesto == "M2") or (i == 1 and gesto != "M2")
+		var clipe := gesto if ativa else "M1"
+		var progresso := fase if ativa else 0.09
+		if animador.assigned_animation != clipe:
+			animador.play(clipe)
 			animador.pause()
-		animador.seek(fase * animador.get_animation(gesto).length, true)
+		var tempo := progresso * animador.get_animation(clipe).length
+		if not is_equal_approx(animador.current_animation_position, tempo):
+			animador.seek(tempo, true)
 	_pulso_visual = fmod(_pulso_visual + delta * 2.4, TAU)
 	_erguer = lerpf(_erguer, 1.0 if esfera or tecendo else 0.0, 1.0 - exp(-12 * delta))
 	for mao: Node3D in [esquerda, direita]:
@@ -213,7 +219,7 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		var onda := sin(_pulso_visual + lado)
 		mao.position += Vector3(-0.043 * lado * _erguer, 0.007 * onda + _erguer * 0.085, -0.06 * _erguer)
 		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + _erguer * 0.24))
-		mao.get_node("Luva").alinhar(mao.get_parent().to_global(Vector3(lado * 0.51, -0.47, 0.12)))
+		mao.get_node("Luva").ajustar_manga()
 
 
 func _doar() -> void:
@@ -426,21 +432,18 @@ func aviso() -> String:
 	return ""
 
 
-func pose_das_maos(tipo: String, t: float, lado: float) -> Array[Vector3]:
+func pose_das_maos(tipo: String, t: float, _lado: float) -> Array[Vector3]:
 	var p: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]
 	var ativo := smoothstep(0.0, 0.15, t) * (1.0 - smoothstep(0.55, 1.0, t))
 	match tipo.get_slice(":", 0):
-		"basico":
-			p[2 if lado > 0.0 else 0] = Vector3(-0.08 * lado, 0.08, -0.22) * ativo
 		"lanca":
-			p[2] = Vector3(-0.12, 0.14, lerpf(0.18, -0.32, smoothstep(0.2, 0.4, t))) * ativo
+			p[2] = Vector3(-0.12, 0.14, lerpf(0.075, -0.19, smoothstep(0.2, 0.4, t))) * ativo
 		"pacto":
-			p[0] = Vector3(0.12, 0.2, -0.12) * ativo
-			p[1] = Vector3(0.7, 0, 0.4) * ativo
-			p[2] = Vector3(-0.14, 0.06, 0.05) * ativo
+			p[0] = Vector3(0.075, 0.096, -0.067) * ativo
+			p[1] = Vector3(0.22, 0, 0.18) * ativo
 		"algemas", "escarlate":
 			for i in [0, 2]:
-				p[i] = Vector3(0.08 if i == 0 else -0.08, lerpf(-0.05, 0.3, smoothstep(0.15, 0.45, t)), -0.12) * ativo
+				p[i] = Vector3(0.08 if i == 0 else -0.08, lerpf(-0.025, 0.165, smoothstep(0.15, 0.45, t)), -0.12) * ativo
 	return p
 
 

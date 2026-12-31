@@ -502,8 +502,8 @@ func _animar_primeira_pessoa(delta: float) -> void:
 		elif _golpe > 0.0:
 			pose = heroi.pose_das_maos(_golpe_tipo, 1.0 - _golpe, _lado_golpe)
 		if heroi is Alwin and heroi.canal > 0 and (_golpe <= 0 or _golpe_tipo == "basico"):
-			pose[2] = Vector3(-0.073, 0.074, -0.14) * heroi.canal
-			pose[3] = Vector3(0.22, -0.18, -0.33) * heroi.canal
+			pose[2] = Vector3(-0.068, 0.085, -0.065) * smoothstep(0.0, 1.0, heroi.canal)
+			pose[3] = Vector3(0.14, -0.12, -0.24) * smoothstep(0.0, 1.0, heroi.canal)
 		mao_e.position = _repouso_e.origin + pose[0]
 		mao_e.basis = _repouso_e.basis * Basis.from_euler(pose[1])
 		mao_d.position = _repouso_d.origin + pose[2]
