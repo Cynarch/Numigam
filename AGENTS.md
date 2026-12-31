@@ -103,7 +103,7 @@ Podem mudar à vontade, se ele pedir:
 - Conferir no Windows o FPS nas lutas de 6x6, a nitidez da escala automática, o HUD e a leitura das barras de aliados. A medição da nuvem usa renderização por software.
 - Avaliar equilíbrio dos 11 novos heróis, rotas da IA na prorrogação e os flancos do Porto do Sol. Hemil pediu uma atualização integrada, testes locais na Godot 4.8 e envio ao GitHub. Deixar o multiplayer fora dos testes até novo pedido.
 
-- Conferir no Windows a leitura do novo Alwin em combate e o custo de desenhar vários em 6x6. O rosto tem uma textura com sardas e cicatrizes. O restante usa cor de vértice e as articulações do ModeloDuelista. Os valores das habilidades continuam iguais.
+- Conferir no Windows a leitura do novo Alwin em combate e o custo de desenhar vários em 6x6. Os olhos e as pálpebras têm geometria própria. A textura mantém sardas e cicatrizes. Com as palmas para cima, os polegares devem ficar nas bordas externas da tela. O restante usa cor de vértice e as articulações do ModeloDuelista. Os valores das habilidades continuam iguais.
 
 ### 1. Desempenho da arena — confirmar no PC do Hemil
 

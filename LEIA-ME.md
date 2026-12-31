@@ -74,7 +74,7 @@ Ajuste o nó Heroi em `cenas/jogador_alwin.tscn`. A lógica está em `scripts/he
 O arquivo `modelos/Fontes_Blender.zip` contém as peças editáveis de Alwin e do novo elenco. Extraia fora do projeto. Em `Indiganium.blend`, cada coleção corresponde ao ID de um personagem. Na coleção Raiz, exiba Besta, Peitoral, GarraE e GarraD para editar a transformação de Elloel e oculte a cabeça de elfo. O nó Espada fica na mão e controla a rotação do equipamento. O jogo carrega as malhas .res e anima as articulações por código.
 
 
-O Alwin usa a cena `cenas/herois/alwin.tscn`, com malhas em `modelos/alwin/` e movimento da capa em `scripts/herois/modelo_alwin.gd`. As mãos e as gotas em primeira pessoa ficam em `cenas/jogador_alwin.tscn`. Para editar o visual, abra `Alwin-Eclipse.blend` no arquivo de fontes. Os objetos VistaE, VistaD e OrbeD ficam ocultos na cena de corpo inteiro. A textura do rosto está incorporada ao Blender e o jogo lê `modelos/alwin/pele.png`.
+O Alwin usa a cena `cenas/herois/alwin.tscn`, com malhas em `modelos/alwin/` e movimento da capa em `scripts/herois/modelo_alwin.gd`. As mãos e as gotas em primeira pessoa ficam em `cenas/jogador_alwin.tscn`. Para editar o visual, abra `Alwin-Eclipse.blend` no arquivo de fontes. Os objetos VistaE, VistaD e OrbeD ficam ocultos na cena de corpo inteiro. A cabeça e os ombros usam os pivôs ajustados na cena do Alwin. Os olhos e as sobrancelhas fazem parte de `Tronco_CabecaVisual.res`. A textura do rosto está incorporada ao Blender e o jogo lê `modelos/alwin/pele.png`.
 
 - Coloque os arquivos na pasta `modelos/`. O formato ideal é `.glb`.
 - Personagem: cerca de 1,8 m de altura, origem nos pés, olhando para -Z.
