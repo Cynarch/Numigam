@@ -10,6 +10,15 @@ var falanges: Array[int] = []
 
 
 func _ready() -> void:
+	var esquerda := transform.basis.determinant() < 0.0
+	var unha := find_child("*Polegar" if esquerda else "*Mínimo", true, false) as MeshInstance3D
+	if unha:
+		var queratina := unha.get_active_material(0).duplicate() as StandardMaterial3D
+		queratina.albedo_texture = preload("res://modelos/alwin/polegar_fissura.png") if esquerda else preload("res://modelos/alwin/minimo_necrose.png")
+		queratina.roughness = 0.35 if esquerda else 0.84
+		unha.set_surface_override_material(0, queratina)
+	else:
+		push_warning("Unha de Alwin ausente na malha")
 	for nome in ["Indicador", "Médio", "Anelar", "Mínimo", "Polegar"]:
 		for junta in range(1, 4):
 			falanges.append(ossos.find_bone(nome + "." + str(junta)))
