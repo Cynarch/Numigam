@@ -304,8 +304,9 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		_giros[indice] = giro
 		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + giro))
 		mao.position.y += 0.006 * onda
+		var puxada := sin(_pulso_visual * 2.0)
 		if mao == esquerda:
-			mao.position += Vector3(0.027, 0.061, -0.074) * elo_visual
+			mao.position += Vector3(0.074, 0.065 + 0.014 * puxada, 0.028 + 0.024 * puxada) * elo_visual
 			if elo_visual > 0.0:
 				mao.get_node("Luva").ondular(_pulso_visual * 3, 3 if ligados.size() == 2 else 2, elo_visual)
 		if carga_visual > 0.0:
@@ -327,6 +328,9 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 			# O polo guia a flexão sem prender o cotovelo a um ponto da tela.
 			apoio += Vector3(lado * 0.16, -0.02, -0.04)
 			mao.position += Vector3(-lado * 0.014, 0.004, -0.031) * repouso
+		if mao == esquerda:
+			# Abre o cotovelo antes de recolher a palma, mantendo os ossos rígidos.
+			apoio += Vector3(-0.065, -0.095 + 0.055 * cos(_pulso_visual * 2.0), -0.09) * elo_visual
 		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(ombro))
 
 
