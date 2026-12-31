@@ -1,6 +1,9 @@
 extends Node3D
 
 var emissao := Marker3D.new()
+var escala_palma := 1.0
+var _pose_original := Transform3D.IDENTITY
+var _reduzida := false
 
 var falanges: Array[int] = []
 @onready var ossos := find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
@@ -78,9 +81,20 @@ func dobrar_braco(polo: Vector3, ombro: Vector3) -> void:
 		mao.origin = pulso.origin + correcao * (mao.origin - pulso.origin)
 		mao.basis = correcao * mao.basis
 		ossos.set_bone_global_pose(palma, mao)
+	if escala_palma != 1.0:
+		_pose_original = mao
+		_reduzida = true
+		# Reduz palma e dedos em torno do pulso, preservando a manga.
+		mao.origin = pulso.origin.lerp(mao.origin, escala_palma)
+		mao.basis = mao.basis.scaled(Vector3.ONE * escala_palma)
+		ossos.set_bone_global_pose(palma, mao)
 	pulso.basis = Basis(ajuste) * pulso.basis
 	ossos.set_bone_global_pose(antebraco, pulso)
 	var junta := pulso * ossos.get_bone_rest(cotovelo)
 	var retorno := junta.origin.direction_to(ossos.to_local(ombro))
 	junta.basis = Basis(Quaternion(junta.basis.y.normalized(), retorno)) * junta.basis
 	ossos.set_bone_global_pose(cotovelo, junta)
+
+func restaurar_palma() -> void:
+	if _reduzida:
+		ossos.set_bone_global_pose(ossos.get_bone_parent(antebraco), _pose_original)

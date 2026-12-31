@@ -222,6 +222,8 @@ func montar_bracos(arma: Node3D, corpo: ModeloHeroi) -> void:
 	suporte.position = ombros.position
 	suporte.scale = Vector3.ONE * absf(ombros.get_node("BracoD").position.x) / MEIA_LARGURA
 	arma.reparent(suporte, false)
+	for lado in ["MaoE", "MaoD"]:
+		arma.get_node(lado + "/Luva").escala_palma = 0.78
 	arma.position = -CENTRO_OMBROS
 
 
@@ -253,6 +255,7 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		esquerda.rotate_object_local(Vector3.BACK, -0.26 * abertura)
 	for i in _animadores.size():
 		var animador := _animadores[i]
+		animador.get_parent().restaurar_palma()
 		var ativa := gesto == "Q" or (i == 0 and gesto == "M2") or (i == 1 and gesto != "M2")
 		var clipe := gesto if ativa else "M1"
 		var progresso := fase if ativa else 0.0
