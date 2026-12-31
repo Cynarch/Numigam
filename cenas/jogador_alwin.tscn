@@ -4,11 +4,10 @@
 [ext_resource type="PackedScene" path="res://cenas/herois/alwin.tscn" id="2_brron"]
 [ext_resource type="Script" path="res://scripts/herois/alwin.gd" id="3_xw25t"]
 
-[ext_resource type="ArrayMesh" path="res://modelos/alwin/VistaE.res" id="VistaE"]
+[ext_resource type="PackedScene" path="res://modelos/alwin/mao_articulada.glb" id="MaoArticulada"]
 
 [ext_resource type="ArrayMesh" path="res://modelos/alwin/OrbeD.res" id="OrbeD"]
 
-[ext_resource type="ArrayMesh" path="res://modelos/alwin/VistaD.res" id="VistaD"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3gvua"]
 radius = 0.38
@@ -26,9 +25,9 @@ shape = SubResource("CapsuleShape3D_3gvua")
 [node name="MaoE" type="Node3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa" parent_id_path=PackedInt32Array(702400133) index="0" unique_id=1897008692]
 transform = Transform3D(0.9800666, -0.029688776, -0.19643849, 0, 0.9887711, -0.14943814, 0.19866933, 0.14645933, 0.9690615, -0.3, -0.29, -0.56)
 
-[node name="Luva" type="MeshInstance3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoE" index="0"]
-cast_shadow = 0
-mesh = ExtResource("VistaE")
+[node name="Luva" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoE" index="0" instance=ExtResource("MaoArticulada")]
+rotation = Vector3(-0.52, 0, 0)
+scale = Vector3(-0.0125, 0.0125, 0.0125)
 
 [node name="Gota" type="MeshInstance3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoE" index="1"]
 position = Vector3(0, 0.117, -0.044)
@@ -38,9 +37,9 @@ mesh = ExtResource("OrbeD")
 [node name="MaoD" type="Node3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa" parent_id_path=PackedInt32Array(702400133) index="1" unique_id=1119268763]
 transform = Transform3D(0.9800666, 0.029688776, 0.19643849, 0, 0.9887711, -0.14943814, -0.19866933, 0.14645933, 0.9690615, 0.3, -0.29, -0.56)
 
-[node name="Luva" type="MeshInstance3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoD" index="0"]
-cast_shadow = 0
-mesh = ExtResource("VistaD")
+[node name="Luva" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoD" index="0" instance=ExtResource("MaoArticulada")]
+rotation = Vector3(-0.52, 0, 0)
+scale = Vector3(0.0125, 0.0125, 0.0125)
 
 [node name="Gota" type="MeshInstance3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoD" index="1"]
 position = Vector3(0, 0.117, -0.044)

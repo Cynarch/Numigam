@@ -176,7 +176,36 @@ func _desligar() -> void:
 	_visual.limpar_elos()
 
 
-func animar_maos(delta: float, esquerda: Node3D, direita: Node3D) -> void:
+var _animadores: Array[AnimationPlayer] = []
+
+func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String, restante: float) -> void:
+	if _animadores.is_empty():
+		for pulso in [esquerda, direita]:
+			_animadores.append(pulso.get_node("Luva/AnimationPlayer"))
+	var gesto := "M1"
+	var fase := canal * 0.52
+	if esfera:
+		gesto = "Q"
+		fase = 0.52
+	elif tecendo:
+		gesto = "E"
+		fase = 0.52
+	elif restante > 0.0:
+		match golpe.get_slice(":", 0):
+			"lanca":
+				gesto = "Shift"
+				fase = 1.0 - restante
+			"pacto":
+				gesto = "M2"
+				fase = 1.0 - restante
+			"escarlate":
+				gesto = "Q"
+				fase = lerpf(0.52, 1.0, 1.0 - restante)
+	for animador in _animadores:
+		if animador.assigned_animation != gesto:
+			animador.play(gesto)
+			animador.pause()
+		animador.seek(fase * animador.get_animation(gesto).length, true)
 	_pulso_visual = fmod(_pulso_visual + delta * 2.4, TAU)
 	_erguer = lerpf(_erguer, 1.0 if esfera or tecendo else 0.0, 1.0 - exp(-12 * delta))
 	for mao: Node3D in [esquerda, direita]:
