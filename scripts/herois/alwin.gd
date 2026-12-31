@@ -48,6 +48,8 @@ var _pulso_visual := 0.0
 var _cadeia_visual := 0.0
 var _giros := [0.0, 0.0]
 var _preparo_lanca := 0.0
+var _ritmo_eclipse := 0.0
+var _forca_visual := 0.0
 var _erguer := 0.0
 var canal := 0.0
 var _pulso := 0.0
@@ -224,7 +226,12 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		var tempo := progresso * animador.get_animation(clipe).length
 		animador.seek(tempo, true)
 	_pulso_visual = fmod(_pulso_visual + delta * 2.4, TAU)
-	_erguer = move_toward(_erguer, 1.0 if esfera else 0.0, delta * 5.0)
+	if esfera:
+		_forca_visual = energia
+		_ritmo_eclipse = fmod(_ritmo_eclipse + delta * (3.3 + 2.1 * energia), TAU)
+	elif _erguer <= 0.0:
+		_ritmo_eclipse = 0.0
+	_erguer = move_toward(_erguer, 1.0 if esfera else 0.0, delta * 3.5)
 	var cadeia := (tecendo or not ligados.is_empty()) and not esfera and gesto != "M2"
 	_cadeia_visual = move_toward(_cadeia_visual, 1.0 if cadeia else 0.0, delta * 5.0)
 	var elo_visual := smoothstep(0.0, 1.0, _cadeia_visual)
@@ -235,7 +242,10 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		var onda := sin(_pulso_visual + lado)
 		var virar := dreno if mao == direita else elo_visual
 		var indice := 1 if mao == direita else 0
-		var alvo_giro := -1.84 if esfera else (2.51 if mao == direita else 3.04) * virar
+		var ciclo := _ritmo_eclipse + lado * PI * 0.5
+		var arco := sin(ciclo)
+		var torcao := cos(ciclo)
+		var alvo_giro := -1.84 + 0.49 * torcao if esfera else (2.51 if mao == direita else 3.04) * virar
 		var giro := rotate_toward(_giros[indice], alvo_giro, 10.0 * delta)
 		_giros[indice] = giro
 		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + giro))
@@ -245,14 +255,21 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 			if elo_visual > 0.0:
 				mao.get_node("Luva").ondular(_pulso_visual * 3, 3 if ligados.size() == 2 else 2, elo_visual)
 		if carga_visual > 0.0:
-			mao.position += Vector3(-lado * (0.092 - energia * 0.043), 0.16, -0.075) * carga_visual
-			mao.get_node("Luva").ondular(_pulso_visual * 4.0 + lado, 5, carga_visual)
+			var raio := 0.085 - 0.055 * _forca_visual + 0.036 * torcao
+			mao.position += Vector3(-lado * raio, 0.18 + 0.094 * arco, -0.058 + 0.049 * torcao) * carga_visual
+			mao.rotate_object_local(Vector3.RIGHT, 0.24 * torcao * carga_visual)
+			mao.rotate_object_local(Vector3.UP, lado * (0.17 - 0.19 * arco) * carga_visual)
+			mao.get_node("Luva").ondular(2.0 * ciclo + lado, 5, carga_visual)
 		var base := mao.get_parent() as Node3D
 		var avancar := sin(PI * fase) if gesto == "Shift" and mao == direita else 0.0
 		var apoio := Vector3(lado * (0.425 - 0.065 * carga_visual), -0.385, -0.175)
 		apoio.y += 0.047 * virar + 0.028 * carga_visual * onda + 0.065 * avancar
 		apoio.z -= 0.14 * avancar + 0.042 * carga_visual
-		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(Vector3(lado * 0.23, -0.195, 0.055)))
+		# O cotovelo conduz o arco e o ombro acompanha com amplitude menor.
+		apoio += Vector3(lado * 0.095 * arco, 0.105 * sin(ciclo + 0.65), 0.04 * torcao) * carga_visual
+		var ombro := Vector3(lado * 0.23, -0.195, 0.055)
+		ombro += Vector3(lado * 0.028 * arco, 0.04 * arco, -0.043 * torcao) * carga_visual
+		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(ombro))
 
 
 func _doar() -> void:
@@ -472,7 +489,11 @@ func pose_das_maos(tipo: String, t: float, _lado: float) -> Array[Vector3]:
 	match tipo.get_slice(":", 0):
 		"lanca":
 			p[2] = Vector3(-0.085, 0.095, lerpf(0.045, -0.14, smoothstep(0.2, 0.4, t))) * ativo
-		"algemas", "escarlate":
+		"escarlate":
+			var impulso := smoothstep(0.0, 0.23, t) * (1.0 - smoothstep(0.28, 1.0, t))
+			p[2] = Vector3(0.06, 0.125, -0.15) * impulso
+			p[0] = Vector3(-p[2].x, p[2].y, p[2].z)
+		"algemas":
 			for i in [0, 2]:
 				p[i] = Vector3(0.08 if i == 0 else -0.08, lerpf(-0.025, 0.165, smoothstep(0.15, 0.45, t)), -0.12) * ativo
 	return p
