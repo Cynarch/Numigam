@@ -213,11 +213,7 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		var onda := sin(_pulso_visual + lado)
 		mao.position += Vector3(-0.043 * lado * _erguer, 0.007 * onda + _erguer * 0.085, -0.06 * _erguer)
 		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + _erguer * 0.24))
-		var gota := mao.get_node("Gota") as Node3D
-		gota.visible = not esfera
-		gota.position.y = 0.12 + 0.013 * onda
-		gota.rotation.y = lado * _pulso_visual
-		gota.scale = Vector3.ONE * (0.91 + onda * 0.055 + canal * 0.16)
+		mao.get_node("Luva").alinhar(mao.get_parent().to_global(Vector3(lado * 0.51, -0.47, 0.12)))
 
 
 func _doar() -> void:

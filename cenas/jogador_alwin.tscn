@@ -6,7 +6,8 @@
 
 [ext_resource type="PackedScene" path="res://modelos/alwin/mao_articulada.glb" id="MaoArticulada"]
 
-[ext_resource type="ArrayMesh" path="res://modelos/alwin/OrbeD.res" id="OrbeD"]
+[ext_resource type="PackedScene" path="res://modelos/alwin/antebraco.glb" id="Manga"]
+[ext_resource type="Script" path="res://scripts/herois/mao_alwin.gd" id="MaoScript"]
 
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3gvua"]
@@ -23,28 +24,26 @@ shape = SubResource("CapsuleShape3D_3gvua")
 [node name="Alwin" parent="Modelo" parent_id_path=PackedInt32Array(999508582) index="0" unique_id=1077561073 instance=ExtResource("2_brron")]
 
 [node name="MaoE" type="Node3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa" parent_id_path=PackedInt32Array(702400133) index="0" unique_id=1897008692]
-transform = Transform3D(0.9800666, -0.029688776, -0.19643849, 0, 0.9887711, -0.14943814, 0.19866933, 0.14645933, 0.9690615, -0.3, -0.29, -0.56)
+transform = Transform3D(0.9800666, -0.029688776, -0.19643849, 0, 0.9887711, -0.14943814, 0.19866933, 0.14645933, 0.9690615, -0.3, -0.241, -0.49)
 
 [node name="Luva" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoE" index="0" instance=ExtResource("MaoArticulada")]
 rotation = Vector3(-0.52, 0, 0)
-scale = Vector3(-0.0125, 0.0125, 0.0125)
+scale = Vector3(-0.015, 0.015, 0.015)
 
-[node name="Gota" type="MeshInstance3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoE" index="1"]
-position = Vector3(0, 0.117, -0.044)
-cast_shadow = 0
-mesh = ExtResource("OrbeD")
+script = ExtResource("MaoScript")
+
+[node name="Antebraco" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoE" index="1" instance=ExtResource("Manga")]
 
 [node name="MaoD" type="Node3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa" parent_id_path=PackedInt32Array(702400133) index="1" unique_id=1119268763]
-transform = Transform3D(0.9800666, 0.029688776, 0.19643849, 0, 0.9887711, -0.14943814, -0.19866933, 0.14645933, 0.9690615, 0.3, -0.29, -0.56)
+transform = Transform3D(0.9800666, 0.029688776, 0.19643849, 0, 0.9887711, -0.14943814, -0.19866933, 0.14645933, 0.9690615, 0.3, -0.241, -0.49)
 
 [node name="Luva" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoD" index="0" instance=ExtResource("MaoArticulada")]
 rotation = Vector3(-0.52, 0, 0)
-scale = Vector3(0.0125, 0.0125, 0.0125)
+scale = Vector3(0.015, 0.015, 0.015)
 
-[node name="Gota" type="MeshInstance3D" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoD" index="1"]
-position = Vector3(0, 0.117, -0.044)
-cast_shadow = 0
-mesh = ExtResource("OrbeD")
+script = ExtResource("MaoScript")
+
+[node name="Antebraco" parent="Cabeca/Camera/ArmaPrimeiraPessoa/MaoD" index="1" instance=ExtResource("Manga")]
 
 [node name="Nome" parent="." index="3" unique_id=1298409622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
