@@ -22,30 +22,48 @@ func ondular(tempo: float, ativos: int, intensidade: float) -> void:
 	for dedo in 5:
 		var flexao := 56.0 if dedo < 4 else 24.0
 		if dedo < ativos:
-			flexao = 14.0 + 10.0 * sin(tempo - dedo * 1.16)
+			flexao = 8.0 + 7.0 * sin(tempo - dedo * 1.16)
 			if ativos == 5:
-				flexao += 11.0
+				flexao += 17.0
 		for junta in 3:
 			var indice := falanges[dedo * 3 + junta]
 			var angulo := -deg_to_rad(flexao * [0.62, 1.0, 0.57][junta])
 			var base := ossos.get_bone_rest(indice).basis.get_rotation_quaternion()
 			var alvo := base * Quaternion(Vector3.RIGHT, angulo)
 			if junta == 0 and ativos < 5 and dedo < ativos:
-				alvo *= Quaternion(Vector3.BACK, (1.0 - dedo) * 0.11)
+				alvo *= Quaternion(Vector3.BACK, (1.0 - dedo) * 0.17)
 			ossos.set_bone_pose_rotation(indice, ossos.get_bone_pose_rotation(indice).slerp(alvo, intensidade))
 
 
 @onready var antebraco := ossos.find_bone("Antebraco")
 @onready var cotovelo := ossos.find_bone("Cotovelo")
 
-# Trabalha no espaço do esqueleto para preservar o espelhamento da mão esquerda.
-func dobrar_braco(alvo: Vector3, ombro: Vector3) -> void:
-	var pulso := ossos.get_bone_global_pose(ossos.get_bone_parent(antebraco))
-	var base := pulso * ossos.get_bone_rest(antebraco)
-	var direcao := base.origin.direction_to(ossos.to_local(alvo))
-	base.basis = Basis(Quaternion(base.basis.y.normalized(), direcao)) * base.basis
-	ossos.set_bone_global_pose(antebraco, base)
-	var junta := base * ossos.get_bone_rest(cotovelo)
+# Os dois segmentos medem 25 unidades no espaço do esqueleto.
+# O polo escolhe para onde o cotovelo abre na circunferência de soluções.
+func dobrar_braco(polo: Vector3, ombro: Vector3) -> void:
+	var palma := ossos.get_bone_parent(antebraco)
+	var mao := ossos.get_bone_global_pose(palma)
+	var pulso := mao * ossos.get_bone_rest(antebraco)
+	var comprimento := ossos.get_bone_rest(cotovelo).origin.length()
+	var alcance := ossos.to_local(ombro) - pulso.origin
+	var eixo := alcance.normalized()
+	var metade := minf(alcance.length() * 0.5, comprimento)
+	var abertura := sqrt(maxf(0.0, comprimento * comprimento - metade * metade))
+	var lateral := (ossos.to_local(polo) - pulso.origin).slide(eixo).normalized()
+	var dobra := pulso.origin + eixo * metade + lateral * abertura
+	var direcao := pulso.origin.direction_to(dobra)
+
+	# Limita a flexão da mão ao redor do pulso, mantendo a rotação da palma.
+	var ajuste := Quaternion(pulso.basis.y.normalized(), direcao)
+	var angulo := ajuste.get_angle()
+	if angulo > deg_to_rad(22.0):
+		var correcao := Basis(Quaternion.IDENTITY.slerp(ajuste, 1.0 - deg_to_rad(22.0) / angulo))
+		mao.origin = pulso.origin + correcao * (mao.origin - pulso.origin)
+		mao.basis = correcao * mao.basis
+		ossos.set_bone_global_pose(palma, mao)
+	pulso.basis = Basis(ajuste) * pulso.basis
+	ossos.set_bone_global_pose(antebraco, pulso)
+	var junta := pulso * ossos.get_bone_rest(cotovelo)
 	var retorno := junta.origin.direction_to(ossos.to_local(ombro))
 	junta.basis = Basis(Quaternion(junta.basis.y.normalized(), retorno)) * junta.basis
 	ossos.set_bone_global_pose(cotovelo, junta)

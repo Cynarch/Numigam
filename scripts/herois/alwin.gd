@@ -46,7 +46,7 @@ var bomba := 0.0
 var _cura_visual := 0.0
 var _pulso_visual := 0.0
 var _cadeia_visual := 0.0
-var _giro_direito := 0.0
+var _giros := [0.0, 0.0]
 var _preparo_lanca := 0.0
 var _erguer := 0.0
 var canal := 0.0
@@ -222,8 +222,7 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 			animador.play(clipe)
 			animador.pause()
 		var tempo := progresso * animador.get_animation(clipe).length
-		if _erguer > 0.001 or _cadeia_visual > 0.001 or not is_equal_approx(animador.current_animation_position, tempo):
-			animador.seek(tempo, true)
+		animador.seek(tempo, true)
 	_pulso_visual = fmod(_pulso_visual + delta * 2.4, TAU)
 	_erguer = move_toward(_erguer, 1.0 if esfera else 0.0, delta * 5.0)
 	var cadeia := (tecendo or not ligados.is_empty()) and not esfera and gesto != "M2"
@@ -231,27 +230,29 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 	var elo_visual := smoothstep(0.0, 1.0, _cadeia_visual)
 	var carga_visual := smoothstep(0.0, 1.0, _erguer)
 	var dreno := smoothstep(0.0, 1.0, canal) if gesto == "M1" else 0.0
-	_giro_direito = move_toward(_giro_direito, dreno, delta * 4.5)
 	for mao: Node3D in [esquerda, direita]:
 		var lado := 1.0 if mao == direita else -1.0
 		var onda := sin(_pulso_visual + lado)
-		var virar := _giro_direito if mao == direita else elo_visual
-		var giro := lerpf(2.94 * virar, -1.84, carga_visual)
+		var virar := dreno if mao == direita else elo_visual
+		var indice := 1 if mao == direita else 0
+		var alvo_giro := -1.84 if esfera else (2.51 if mao == direita else 3.04) * virar
+		var giro := rotate_toward(_giros[indice], alvo_giro, 10.0 * delta)
+		_giros[indice] = giro
 		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + giro))
 		mao.position.y += 0.006 * onda
 		if mao == esquerda:
-			mao.position += Vector3(0.045, 0.073, -0.05) * elo_visual
+			mao.position += Vector3(0.027, 0.061, -0.074) * elo_visual
 			if elo_visual > 0.0:
 				mao.get_node("Luva").ondular(_pulso_visual * 3, 3 if ligados.size() == 2 else 2, elo_visual)
 		if carga_visual > 0.0:
-			mao.position += Vector3(-lado * (0.092 - energia * 0.043), 0.185, -0.055) * carga_visual
+			mao.position += Vector3(-lado * (0.092 - energia * 0.043), 0.16, -0.075) * carga_visual
 			mao.get_node("Luva").ondular(_pulso_visual * 4.0 + lado, 5, carga_visual)
 		var base := mao.get_parent() as Node3D
 		var avancar := sin(PI * fase) if gesto == "Shift" and mao == direita else 0.0
 		var apoio := Vector3(lado * (0.425 - 0.065 * carga_visual), -0.385, -0.175)
 		apoio.y += 0.047 * virar + 0.028 * carga_visual * onda + 0.065 * avancar
 		apoio.z -= 0.14 * avancar + 0.042 * carga_visual
-		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(Vector3(lado * 0.26, -0.25, 0.18)))
+		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(Vector3(lado * 0.23, -0.195, 0.055)))
 
 
 func _doar() -> void:
