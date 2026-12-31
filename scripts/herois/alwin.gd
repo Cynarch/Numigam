@@ -43,6 +43,8 @@ var ligados: Array[Jogador] = []
 var esfera := false
 var energia := 0.0
 var bomba := 0.0
+var _pulso_visual := 0.0
+var _erguer := 0.0
 var canal := 0.0
 var _pulso := 0.0
 var _dreno := 0.0
@@ -172,6 +174,21 @@ func _desligar() -> void:
 	tecendo = false
 	elo = 0
 	_visual.limpar_elos()
+
+
+func animar_maos(delta: float, esquerda: Node3D, direita: Node3D) -> void:
+	_pulso_visual = fmod(_pulso_visual + delta * 2.4, TAU)
+	_erguer = lerpf(_erguer, 1.0 if esfera or tecendo else 0.0, 1.0 - exp(-12 * delta))
+	for mao: Node3D in [esquerda, direita]:
+		var lado := 1.0 if mao == direita else -1.0
+		var onda := sin(_pulso_visual + lado)
+		mao.position += Vector3(-0.043 * lado * _erguer, 0.007 * onda + _erguer * 0.085, -0.06 * _erguer)
+		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + _erguer * 0.24))
+		var gota := mao.get_node("Gota") as Node3D
+		gota.visible = not esfera
+		gota.position.y = 0.12 + 0.013 * onda
+		gota.rotation.y = lado * _pulso_visual
+		gota.scale = Vector3.ONE * (0.91 + onda * 0.055 + canal * 0.16)
 
 
 func _doar() -> void:

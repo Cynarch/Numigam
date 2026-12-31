@@ -34,6 +34,8 @@ func _anel(pai: Node3D, cor: Color, raio: float) -> MeshInstance3D:
 
 
 func _mao(j: Jogador) -> Vector3:
+	if j.local() and j.arma.visible:
+		return j.mao_d.get_node("Gota").global_position
 	return j.camera.to_global(Vector3(0.22, -0.21, -0.55))
 
 
@@ -63,15 +65,18 @@ func limpar_elos() -> void:
 
 func fluxo(j: Jogador, destino: Vector3, cor: Color, cura: bool, feixe := false) -> void:
 	var mao := _mao(j)
+	if cura and j.local():
+		mao = j.mao_e.get_node("Gota").global_position
 	var jogo := j._jogo
 	var fluxo_fx := preload("res://scripts/herois/efeitos_lendas.gd").new()
 	fluxo_fx.iniciar(cor, mao)
 	var curva := Vector3.ZERO if feixe else Vector3.UP * (0.28 if cura else -0.19)
 	fluxo_fx.fio_curvo(mao, destino, Vector3.UP, curva, 0.092 if feixe else 0.058)
 	fluxo_fx.fio_curvo(mao, destino, j.global_basis.x, curva, 0.043)
-	fluxo_fx.finalizar(jogo, 0.23 if feixe else (0.46 if cura else 0.24))
-	if feixe:
-		return
+	var gota: Node3D
+	if j.local() and not feixe:
+		gota = (j.mao_e if cura else j.mao_d).get_node("Gota")
+	fluxo_fx.finalizar(jogo, 0.23 if feixe else (0.46 if cura else 0.24), 1.0, 0.0, gota, destino)
 
 
 func orbe(j: Jogador, carga: float, cor: Color) -> void:

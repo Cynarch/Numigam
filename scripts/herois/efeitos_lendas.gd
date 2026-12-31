@@ -37,7 +37,7 @@ func faixa(a: Vector3, b: Vector3, u: Vector3, v: Vector3) -> void:
 		vertice(a, fio)
 
 
-func finalizar(jogo: Node3D, tempo: float, expansao := 1.0, giro := 0.0) -> void:
+func finalizar(jogo: Node3D, tempo: float, expansao := 1.0, giro := 0.0, origem: Node3D = null, fim := Vector3.ZERO) -> void:
 	malha.surface_end()
 	var n := MeshInstance3D.new()
 	n.mesh = malha
@@ -48,8 +48,23 @@ func finalizar(jogo: Node3D, tempo: float, expansao := 1.0, giro := 0.0) -> void
 	n.global_position = centro
 	n.scale = Vector3.ONE / expansao
 	var anim := n.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	anim.tween_property(n, "scale", Vector3.ONE, tempo * 0.68)
-	anim.tween_property(n, "rotation:y", giro, tempo)
+	if origem and centro.distance_squared_to(fim) > 0.001:
+		var inicial := fim - centro
+		# O pulso acompanha a mão sem refazer a malha a cada quadro.
+		var acompanhar := func(_t: float) -> void:
+			if not is_instance_valid(origem) or not origem.is_inside_tree():
+				n.visible = false
+				return
+			var atual := fim - origem.global_position
+			if atual.length_squared() < 0.001:
+				n.visible = false
+				return
+			var rotacao := Quaternion(inicial.normalized(), atual.normalized())
+			n.global_transform = Transform3D(Basis(rotacao).scaled(Vector3.ONE * atual.length() / inicial.length()), origem.global_position)
+		anim.tween_method(acompanhar, 0.0, 1.0, tempo)
+	else:
+		anim.tween_property(n, "scale", Vector3.ONE, tempo * 0.68)
+		anim.tween_property(n, "rotation:y", giro, tempo)
 	anim.tween_property(brilho, "albedo_color:a", 0.0, tempo * 0.79).set_delay(tempo * 0.21).set_ease(Tween.EASE_IN)
 	anim.chain().tween_callback(n.queue_free)
 

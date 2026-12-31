@@ -78,7 +78,7 @@ Cada herói tem duas cenas: `cenas/jogador_<chave>.tscn` (jogador, mãos e núme
 
 - **Tanks:** Sebastião (ogro de pijama, soco-foguete reto), Rebite (troll), Pebe (golem com um gnomo no ombro, que sobrevive à queda e constrói outro) e Khirgakk (anão paladino de armadura dourada), Rasvan, Sentinela Azul, Elloel Turi e Naarfin.
 - **DPS:** Esfaki Ador (goblin, com bomba detonada de longe), Arc Predonius (Logidis, feiticeiro de raio; a ultimate é uma espada roxa que o deixa corpo a corpo), Mergold (Lenqno, povo leonino, espadachim e pirata), Gel Azemn (Obstectis, elfo loiro de pele bem preta, ladino de luz) e Lázaro (invisível, mini-Lázaros e tambor; a ultimate é automática e o revive), Xhwel Vkyz, Nerumiel e Erulietta.
-- **Suportes:** Taehl Indiganium (elfo), Jekel Fusion (orc músico, martelo no ritmo), Sillus (gnomo da gravidade) e Alwin (mago de sangue, cabelo vermelho curto e capa preta), Aleria Junesar, Golvan, Adratina e Petr Goyasho.
+- **Suportes:** Taehl Indiganium (elfo), Jekel Fusion (orc músico, martelo no ritmo), Sillus (gnomo da gravidade) e Alwin (mago de sangue, cabelo vinho, olho esquerdo marcado e manto bordô), Aleria Junesar, Golvan, Adratina e Petr Goyasho.
 
 ### Escolhas do Claude que o Hemil ainda não aprovou
 
@@ -103,7 +103,7 @@ Podem mudar à vontade, se ele pedir:
 - Conferir no Windows o FPS nas lutas de 6x6, a nitidez da escala automática, o HUD e a leitura das barras de aliados. A medição da nuvem usa renderização por software.
 - Avaliar equilíbrio dos 11 novos heróis, rotas da IA na prorrogação e os flancos do Porto do Sol. Hemil pediu uma atualização integrada, testes locais na Godot 4.8 e envio ao GitHub. Deixar o multiplayer fora dos testes até novo pedido.
 
-- Confirmar com Hemil o novo visual de Alwin, a capa em movimento e as luvas em primeira pessoa. O modelo de 11 peças usa as articulações do ModeloDuelista e malhas com cores de vértice. A troca preserva os valores das habilidades.
+- Conferir no Windows a leitura do novo Alwin em combate e o custo de desenhar vários em 6x6. O rosto tem uma textura com sardas e cicatrizes. O restante usa cor de vértice e as articulações do ModeloDuelista. Os valores das habilidades continuam iguais.
 
 ### 1. Desempenho da arena — confirmar no PC do Hemil
 

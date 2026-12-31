@@ -508,7 +508,9 @@ func _animar_primeira_pessoa(delta: float) -> void:
 		mao_e.basis = _repouso_e.basis * Basis.from_euler(pose[1])
 		mao_d.position = _repouso_d.origin + pose[2]
 		mao_d.basis = _repouso_d.basis * Basis.from_euler(pose[3])
-		if heroi.has_method("alinhar_mangas"):
+		if heroi is Alwin:
+			heroi.animar_maos(delta, mao_e, mao_d)
+		elif heroi.has_method("alinhar_mangas"):
 			heroi.alinhar_mangas()
 	camera.rotation.z = lerpf(camera.rotation.z, 0.9 if morto else (sin(_jogo.agora() * 0.007) * 0.35 if dancando else 0.0), 1.0 - exp(-7.0 * delta))
 	var fov_alvo := 80.0

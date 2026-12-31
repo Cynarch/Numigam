@@ -37,6 +37,12 @@ func animar(velocidade: Vector3, no_chao: bool, mira: float, em_ultimate: bool, 
 	var alvo := -tronco.rotation.x - vento - 0.035 * sin(_tempo * 2.1)
 	capa.rotation.x = lerpf(inclinacao, alvo, 1.0 - exp(-8.0 * delta))
 	if identidade.is_empty():
+		# Alwin mantém a mão de conjuração aberta, com o ombro relaxado.
+		var repouso := (1.0 - _forca) * (1.0 - smoothstep(0.0, 0.25, _soco))
+		braco_d.rotation.x += (0.48 + sin(_tempo * 2.1) * 0.048) * repouso
+		braco_d.rotation.z += 0.16 * repouso
+		braco_e.rotation.z -= 0.09 * repouso
+		capa.rotation.y = 0.045 * sin(_tempo * 1.7) + 0.12 * apoio
 		return
 	var fase := 1.0 - _soco
 	var gestual := smoothstep(0, 0.18, fase) * (1.0 - smoothstep(0.48, 1, fase))

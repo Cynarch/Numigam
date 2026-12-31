@@ -12,6 +12,8 @@
 [ext_resource type="ArrayMesh" path="res://modelos/alwin/Tronco_Bracos_BracoD.res" id="m7"]
 [ext_resource type="ArrayMesh" path="res://modelos/alwin/PernaD_Joelho.res" id="m8"]
 
+[ext_resource type="ArrayMesh" path="res://modelos/alwin/Face.res" id="face"]
+
 [sub_resource type="StandardMaterial3D" id="sangue"]
 albedo_color = Color(1.0, 0.1843, 0.2706, 1)
 emission_enabled = true
@@ -88,11 +90,10 @@ mesh = ExtResource("m7")
 [node name="Visual" type="MeshInstance3D" parent="PernaD/Joelho"]
 mesh = ExtResource("m8")
 
-[node name="LuzRubi" type="MeshInstance3D" parent="Tronco"]
-position = Vector3(0, 0.423, -0.219)
-mesh = SubResource("gema")
+[node name="Rosto" type="MeshInstance3D" parent="Tronco/CabecaVisual"]
+mesh = ExtResource("face")
 
 [node name="CorInsignia" type="MeshInstance3D" parent="Tronco/Capa"]
-position = Vector3(0, -0.18, 0.143)
-scale = Vector3(1.6, 2, 0.6)
+position = Vector3(0, -0.196, 0.112)
+scale = Vector3(0.54, 0.49, 0.7)
 mesh = SubResource("gema")
