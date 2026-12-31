@@ -33,3 +33,19 @@ func ondular(tempo: float, ativos: int, intensidade: float) -> void:
 			if junta == 0 and ativos < 5 and dedo < ativos:
 				alvo *= Quaternion(Vector3.BACK, (1.0 - dedo) * 0.11)
 			ossos.set_bone_pose_rotation(indice, ossos.get_bone_pose_rotation(indice).slerp(alvo, intensidade))
+
+
+@onready var antebraco := ossos.find_bone("Antebraco")
+@onready var cotovelo := ossos.find_bone("Cotovelo")
+
+# Trabalha no espaço do esqueleto para preservar o espelhamento da mão esquerda.
+func dobrar_braco(alvo: Vector3, ombro: Vector3) -> void:
+	var pulso := ossos.get_bone_global_pose(ossos.get_bone_parent(antebraco))
+	var base := pulso * ossos.get_bone_rest(antebraco)
+	var direcao := base.origin.direction_to(ossos.to_local(alvo))
+	base.basis = Basis(Quaternion(base.basis.y.normalized(), direcao)) * base.basis
+	ossos.set_bone_global_pose(antebraco, base)
+	var junta := base * ossos.get_bone_rest(cotovelo)
+	var retorno := junta.origin.direction_to(ossos.to_local(ombro))
+	junta.basis = Basis(Quaternion(junta.basis.y.normalized(), retorno)) * junta.basis
+	ossos.set_bone_global_pose(cotovelo, junta)

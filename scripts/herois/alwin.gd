@@ -46,6 +46,7 @@ var bomba := 0.0
 var _cura_visual := 0.0
 var _pulso_visual := 0.0
 var _cadeia_visual := 0.0
+var _giro_direito := 0.0
 var _preparo_lanca := 0.0
 var _erguer := 0.0
 var canal := 0.0
@@ -230,10 +231,11 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 	var elo_visual := smoothstep(0.0, 1.0, _cadeia_visual)
 	var carga_visual := smoothstep(0.0, 1.0, _erguer)
 	var dreno := smoothstep(0.0, 1.0, canal) if gesto == "M1" else 0.0
+	_giro_direito = move_toward(_giro_direito, dreno, delta * 4.5)
 	for mao: Node3D in [esquerda, direita]:
 		var lado := 1.0 if mao == direita else -1.0
 		var onda := sin(_pulso_visual + lado)
-		var virar := dreno if mao == direita else elo_visual
+		var virar := _giro_direito if mao == direita else elo_visual
 		var giro := lerpf(2.94 * virar, -1.84, carga_visual)
 		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + giro))
 		mao.position.y += 0.006 * onda
@@ -244,6 +246,12 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		if carga_visual > 0.0:
 			mao.position += Vector3(-lado * (0.092 - energia * 0.043), 0.185, -0.055) * carga_visual
 			mao.get_node("Luva").ondular(_pulso_visual * 4.0 + lado, 5, carga_visual)
+		var base := mao.get_parent() as Node3D
+		var avancar := sin(PI * fase) if gesto == "Shift" and mao == direita else 0.0
+		var apoio := Vector3(lado * (0.425 - 0.065 * carga_visual), -0.385, -0.175)
+		apoio.y += 0.047 * virar + 0.028 * carga_visual * onda + 0.065 * avancar
+		apoio.z -= 0.14 * avancar + 0.042 * carga_visual
+		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(Vector3(lado * 0.26, -0.25, 0.18)))
 
 
 func _doar() -> void:
@@ -462,7 +470,7 @@ func pose_das_maos(tipo: String, t: float, _lado: float) -> Array[Vector3]:
 	var ativo := smoothstep(0.0, 0.15, t) * (1.0 - smoothstep(0.55, 1.0, t))
 	match tipo.get_slice(":", 0):
 		"lanca":
-			p[2] = Vector3(-0.12, 0.14, lerpf(0.075, -0.19, smoothstep(0.2, 0.4, t))) * ativo
+			p[2] = Vector3(-0.085, 0.095, lerpf(0.045, -0.14, smoothstep(0.2, 0.4, t))) * ativo
 		"algemas", "escarlate":
 			for i in [0, 2]:
 				p[i] = Vector3(0.08 if i == 0 else -0.08, lerpf(-0.025, 0.165, smoothstep(0.15, 0.45, t)), -0.12) * ativo
