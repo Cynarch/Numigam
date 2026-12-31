@@ -323,7 +323,15 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		apoio += Vector3(lado * 0.045 * arco, 0.048 * sin(ciclo + 0.65), 0.04 * torcao) * carga_visual
 		apoio += Vector3(lado * 0.11, -0.10, 0.0) * repouso
 		var ombro := _busto.transform * _busto.get_bone_global_pose(indice + 1).origin
-		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(ombro))
+		var primeira_pessoa := base.get_parent() is Camera3D
+		if primeira_pessoa:
+			mao.position += Vector3(-lado * 0.023, 0.034, -0.085) * repouso
+			# A dobra fica dentro do quadro, com a manga saindo pelo canto inferior.
+			apoio = Vector3(lado * (0.422 + 0.009 * onda), -0.262, -0.38)
+			apoio += Vector3(-lado * 0.04, 0.03 * arco, -0.022) * carga_visual
+			apoio.z -= 0.045 * avancar
+			ombro = Vector3(lado * 0.36, -0.47, -0.08)
+		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(ombro), primeira_pessoa)
 
 
 func _doar() -> void:
