@@ -18,6 +18,23 @@ func _ready() -> void:
 	emissao.position = repouso * Vector3(0, -1.25, -6.1)
 
 
+# Indicador solto, anelar e mínimo mais fechados. A ponta acompanha a base.
+func relaxar(tempo: float, peso: float) -> void:
+	if peso < 0.001:
+		return
+	for dedo in 5:
+		var curva: float = [32, 44, 56, 61, 21][dedo]
+		for junta in 3:
+			var indice := falanges[dedo * 3 + junta]
+			var flexao := curva + 3.0 * sin(tempo - dedo * 0.55 - junta * 0.28)
+			var angulo := -deg_to_rad(flexao * [0.35, 1.0, 0.5][junta])
+			var alvo := ossos.get_bone_rest(indice).basis.get_rotation_quaternion() * Quaternion(Vector3.RIGHT, angulo)
+			if junta == 0 and dedo < 4:
+				alvo *= Quaternion(Vector3.BACK, (1.5 - dedo) * 0.076)
+			var mistura := smoothstep(0.09 * junta, 1.0, peso)
+			ossos.set_bone_pose_rotation(indice, ossos.get_bone_pose_rotation(indice).slerp(alvo, mistura))
+
+
 func ondular(tempo: float, ativos: int, intensidade: float) -> void:
 	for dedo in 5:
 		var flexao := 56.0 if dedo < 4 else 24.0
