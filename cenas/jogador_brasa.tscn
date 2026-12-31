@@ -10,7 +10,7 @@
 
 [node name="Heroi" type="Node" parent="." index="7"]
 script = ExtResource("3_heroi")
-nome = "Brasa"
+nome = "Rasvan"
 vida_maxima = 435
 velocidade = 0.93
 usa_arma = false
@@ -18,7 +18,7 @@ recarga_1 = 11.0
 recarga_2 = 8.0
 habilidade_2_mira = false
 dano_para_ultimate = 740
-cor_ultimate = Color(1.0, 0.4431, 0.2196, 1)
+cor_ultimate = Color(1.0, 0.4627, 0.1843, 1)
 tecla_melee = 3
 melee_dano = 48
 melee_alcance = 12.0

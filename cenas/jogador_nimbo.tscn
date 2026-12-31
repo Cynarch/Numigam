@@ -10,7 +10,7 @@
 
 [node name="Heroi" type="Node" parent="." index="7"]
 script = ExtResource("3_heroi")
-nome = "Nimbo"
+nome = "Nerumiel"
 vida_maxima = 200
 velocidade = 1.0
 usa_arma = false
@@ -18,7 +18,7 @@ recarga_1 = 10.0
 recarga_2 = 7.0
 habilidade_2_mira = false
 dano_para_ultimate = 700
-cor_ultimate = Color(0.3294, 0.7294, 1.0, 1)
+cor_ultimate = Color(0.3922, 0.8039, 1.0, 1)
 tecla_melee = 3
 melee_dano = 39
 melee_alcance = 25.0

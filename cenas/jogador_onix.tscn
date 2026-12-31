@@ -10,7 +10,7 @@
 
 [node name="Heroi" type="Node" parent="." index="7"]
 script = ExtResource("3_heroi")
-nome = "Ônix"
+nome = "Naarfin"
 vida_maxima = 415
 velocidade = 0.97
 usa_arma = false
@@ -18,7 +18,7 @@ recarga_1 = 10.0
 recarga_2 = 9.0
 habilidade_2_mira = false
 dano_para_ultimate = 750
-cor_ultimate = Color(0.7216, 0.5451, 1.0, 1)
+cor_ultimate = Color(0.749, 0.5412, 1.0, 1)
 tecla_melee = 3
 melee_dano = 40
 melee_alcance = 13.0

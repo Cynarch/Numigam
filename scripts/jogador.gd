@@ -501,10 +501,15 @@ func _animar_primeira_pessoa(delta: float) -> void:
 			pose = heroi.pose_das_maos("carregar", minf(heroi.forca, 1.0), 1.0)
 		elif _golpe > 0.0:
 			pose = heroi.pose_das_maos(_golpe_tipo, 1.0 - _golpe, _lado_golpe)
+		if heroi is Alwin and heroi.canal > 0 and (_golpe <= 0 or _golpe_tipo == "basico"):
+			pose[2] = Vector3(-0.073, 0.074, -0.14) * heroi.canal
+			pose[3] = Vector3(0.22, -0.18, -0.33) * heroi.canal
 		mao_e.position = _repouso_e.origin + pose[0]
 		mao_e.basis = _repouso_e.basis * Basis.from_euler(pose[1])
 		mao_d.position = _repouso_d.origin + pose[2]
 		mao_d.basis = _repouso_d.basis * Basis.from_euler(pose[3])
+		if heroi.has_method("alinhar_mangas"):
+			heroi.alinhar_mangas()
 	camera.rotation.z = lerpf(camera.rotation.z, 0.9 if morto else (sin(_jogo.agora() * 0.007) * 0.35 if dancando else 0.0), 1.0 - exp(-7.0 * delta))
 	var fov_alvo := 80.0
 	if _arrancada > 0.0:
@@ -851,7 +856,7 @@ func fazendo(tipo: String) -> bool:
 
 ## Há uma habilidade já paga que ainda não acertou? (O ataque básico não conta.)
 func preparando_habilidade() -> bool:
-	return _golpe > 0.0 and not _golpe_enviado and _golpe_tipo != "basico"
+	return _golpe > 0.0 and not _golpe_enviado and _golpe_tipo.get_slice(":", 0) != "basico"
 
 
 ## O dano é pedido no meio do movimento.

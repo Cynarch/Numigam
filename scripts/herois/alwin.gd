@@ -43,6 +43,7 @@ var ligados: Array[Jogador] = []
 var esfera := false
 var energia := 0.0
 var bomba := 0.0
+var canal := 0.0
 var _pulso := 0.0
 var _dreno := 0.0
 var _visual := Visual.new()
@@ -69,6 +70,7 @@ func atualizar(delta: float, livre: bool, cmd: Comandos) -> void:
 	_atualizar_elo(delta)
 	# M2 é contínuo. A leitura do botão é feita abaixo.
 	var direito := cmd.melee or cmd.melee_seguro
+	canal = move_toward(canal, 1.0 if livre and cmd.atirar and not direito and not esfera else 0.0, delta * 7.0)
 	var toque := cmd.melee
 	cmd.melee = false
 	super(delta, livre and not esfera, cmd)

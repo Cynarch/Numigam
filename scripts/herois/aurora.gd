@@ -1,11 +1,34 @@
 extends "res://scripts/herois/conjurador.gd"
 
+var nota := 0
+
 
 func configurar() -> void:
-	carga_por_segundo *= 1.3
-	golpes.basico = ataque(23, 21, 0.49)
-	golpes.lanca = secundario({"cega": 0.7})
-	golpes.pacto = protecao(20, {"escudo": 90, "tempo": 3.8}, {"escudo": 58, "tempo": 3.8})
-	golpes.algemas = ataque(0, 8.0, recarga_2, {"apoio": {"raio": 8.0, "tempo": 3.0, "furia": 1.17}})
-	golpes.escarlate = ataque(0, 11, 10.0, {"escudo": 80, "tempo_escudo": 6.0,
-		"limpa": true, "apoio": {"raio": 11.0, "tempo": 6.0, "furia": 1.27}})
+	golpes.basico = ataque(22,20,0.5,{"todos":true})
+	golpes.lanca = secundario({"todos":true,"largura":0.86,"rompe":true})
+	golpes.pacto = protecao(20,{"tempo":3,"embalo":1.25},{"tempo":2,"embalo":1.3})
+	golpes.pacto.cura_aliado = 65
+	golpes.algemas = ataque(8,6,recarga_2,{"forma":"area","danca":1.2})
+	golpes.escarlate = ataque(0,11,10,{"limpa":true,"cura_area":65,"apoio":{"raio":11,"tempo":6,"furia":1.27}})
+
+
+func reiniciar() -> void:
+	super()
+	nota = 0
+
+
+func iniciar_basico() -> String:
+	nota = (nota + 1) % 3
+	return "basico:coro" if nota == 0 else "basico"
+
+
+func dados_golpe(tipo: String, em_ultimate: bool) -> Dictionary:
+	var g := super(tipo,em_ultimate)
+	if tipo == "basico:coro":
+		g.cura_area = 22
+		g.raio_cura = 7
+	return g
+
+
+func aviso() -> String:
+	return "NOTA  %d / 3" % (nota + 1)

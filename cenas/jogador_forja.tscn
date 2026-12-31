@@ -10,7 +10,7 @@
 
 [node name="Heroi" type="Node" parent="." index="7"]
 script = ExtResource("3_heroi")
-nome = "Forja"
+nome = "Petr Goyasho"
 vida_maxima = 250
 velocidade = 0.98
 usa_arma = false
@@ -18,7 +18,7 @@ recarga_1 = 11.0
 recarga_2 = 9.0
 habilidade_2_mira = false
 dano_para_ultimate = 620
-cor_ultimate = Color(1.0, 0.5725, 0.3765, 1)
+cor_ultimate = Color(1.0, 0.6, 0.3216, 1)
 tecla_melee = 3
 melee_dano = 32
 melee_alcance = 18.0

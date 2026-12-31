@@ -10,7 +10,7 @@
 
 [node name="Heroi" type="Node" parent="." index="7"]
 script = ExtResource("3_heroi")
-nome = "Vespa"
+nome = "Xhwel Vkyz"
 vida_maxima = 185
 velocidade = 1.08
 usa_arma = false
@@ -18,7 +18,7 @@ recarga_1 = 9.0
 recarga_2 = 6.0
 habilidade_2_mira = false
 dano_para_ultimate = 650
-cor_ultimate = Color(1.0, 0.8039, 0.2039, 1)
+cor_ultimate = Color(0.2824, 0.8941, 0.7922, 1)
 tecla_melee = 3
 melee_dano = 47
 melee_alcance = 12.0

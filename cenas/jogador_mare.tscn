@@ -10,7 +10,7 @@
 
 [node name="Heroi" type="Node" parent="." index="7"]
 script = ExtResource("3_heroi")
-nome = "Maré"
+nome = "Golvan"
 vida_maxima = 235
 velocidade = 1.0
 usa_arma = false
@@ -18,7 +18,7 @@ recarga_1 = 10.0
 recarga_2 = 7.0
 habilidade_2_mira = false
 dano_para_ultimate = 610
-cor_ultimate = Color(0.2588, 0.9176, 0.8157, 1)
+cor_ultimate = Color(0.651, 1.0, 0.5804, 1)
 tecla_melee = 3
 melee_dano = 35
 melee_alcance = 12.0

@@ -833,10 +833,15 @@ func _processar_golpe(quem: Jogador, olho: Vector3, direcao: Vector3, tipo: Stri
 			dano = roundi(dano * golpe.costas)
 		if emboscada:
 			dano += int(golpe.get("emboscada", 0))
+		if golpe.get("rompe", false) and alvo is Jogador and alvo.protecao <= 0:
+			alvo.escudo = 0
 		if not aplicar_dano(quem.id(), alvo, dano + marcas * int(golpe.get("detona", 0)), a.ponto, marcas >= MARCAS_MAXIMAS, golpe.arma):
 			continue
 		acertou = true
-		_mostrar_impacto.rpc(a.ponto - direcao * 0.35)
+		if quem.heroi.has_method("apos_acerto"):
+			quem.heroi.apos_acerto(tipo.get_slice(":", 0), alvo)
+		else:
+			_mostrar_impacto.rpc(a.ponto - direcao * 0.35)
 		if marcas > 0:
 			_definir_marcas(quem, alvo, 0)
 			if quem.bot:
@@ -1074,6 +1079,22 @@ func _ajudar_com_golpe(quem: Jogador, golpe: Dictionary) -> void:
 		if aliado and (aliado == quem or aliado.morto or not aliados(aliado, quem) \
 				or aliado.global_position.distance_to(quem.global_position) > golpe.alcance + 2.0):
 			aliado = null
+	if golpe.has("reparar"):
+		quem.heroi.reparar(golpe.reparar)
+	if golpe.has("voltar") or golpe.has("adiantar") or golpe.has("disfarce"):
+		for j: Jogador in jogadores.get_children():
+			if j.morto or (j != quem and not aliados(quem, j)):
+				continue
+			if j.global_position.distance_to(quem.global_position) > golpe.alcance:
+				continue
+			if golpe.has("voltar") and (not golpe.has("aliado") or j == (aliado if aliado else quem)):
+				quem.heroi.reverter(j)
+			if golpe.has("adiantar"):
+				j.heroi.espera_1 = maxf(0, j.heroi.espera_1 - golpe.adiantar)
+				j.heroi.espera_2 = maxf(0, j.heroi.espera_2 - golpe.adiantar)
+				j.heroi.espera_melee = maxf(0, j.heroi.espera_melee - golpe.adiantar)
+			if golpe.has("disfarce"):
+				j.ocultar(golpe.disfarce)
 	if golpe.has("casca"):
 		var alvo := aliado if aliado else quem
 		alvo.dar_escudo(golpe.casca.escudo, golpe.casca.tempo)
@@ -1308,6 +1329,14 @@ func _mostrar_casca(id: int, ligada: bool) -> void:
 	var quem := jogadores.get_node_or_null(str(id)) as Jogador
 	if quem == null:
 		return
+	if quem.tipo == "vespa":
+		if not ligada:
+			var pele := preload("res://scripts/herois/efeitos_lendas.gd").new()
+			var base := quem.global_position + Vector3.UP * 0.15
+			pele.iniciar(quem.heroi.cor_ultimate, base)
+			pele.selo(base, 4, "vespa")
+			pele.finalizar(self, 0.32, 3.0, 0.35)
+		return
 	if quem.has_node("CascaPedra"):
 		quem.get_node("CascaPedra").free()
 	if ligada:
@@ -1331,11 +1360,11 @@ func _vencer_cascas() -> void:
 			continue
 		_mostrar_casca.rpc(id, false)
 		var autor := jogadores.get_node_or_null(str(casca.autor)) as Jogador
-		if autor == null or not autor.heroi is Pebe:
+		if autor == null or (not autor.heroi is Pebe and autor.tipo != "vespa"):
 			continue
-		var golpe := {"forma": "area", "alcance": autor.heroi.estilhaco_raio}
+		var golpe := {"forma": "area", "alcance": 4.0 if autor.tipo == "vespa" else autor.heroi.estilhaco_raio}
 		for a in alvos_do_golpe(dono, dono.global_position + Vector3.UP * 1.2, Vector3.FORWARD, golpe):
-			if aplicar_dano(autor.id(), a.alvo, autor.heroi.estilhaco_dano, a.ponto, false, "estilhaços") and a.alvo is Jogador:
+			if aplicar_dano(autor.id(), a.alvo, 40 if autor.tipo == "vespa" else autor.heroi.estilhaco_dano, a.ponto, false, "estilhaços") and a.alvo is Jogador:
 				a.alvo.deixar_lento(0.3, 1.5)
 
 

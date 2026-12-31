@@ -70,6 +70,8 @@ func aparou(alvo: Jogador, quem: Jogador, arma: String) -> bool:
 	ate.y = 0.0
 	if ate.length() > 0.8 and (-alvo.global_basis.z).dot(ate.normalized()) < 0.0:
 		return false
+	if alvo.tipo in ["boreal", "brasa"]:
+		_aparando.erase(alvo.id())
 	_mostrar_apara.rpc(alvo.id())
 	if ate.length() < ALCANCE_DO_CONTRA_GOLPE:
 		_devolver.call_deferred(alvo, quem, a)
@@ -125,7 +127,7 @@ func _ponto_mirado(quem: Jogador, golpe: Dictionary, olho: Vector3, direcao: Vec
 
 func _cair(q: Dictionary) -> void:
 	var autor := _autor(q.autor)
-	_mostrar_queda.rpc(q.ponto, q.dados.raio, q.dados.cor)
+	_mostrar_queda.rpc(q.ponto, q.dados.raio, q.dados.cor, autor != null and autor.tipo == "nimbo")
 	if autor == null:
 		return
 	for a in jogo.alvos_do_golpe(autor, q.ponto + Vector3.UP * 1.2, Vector3.FORWARD, {"forma": "area", "alcance": q.dados.raio}):
@@ -139,7 +141,18 @@ func _mostrar_aviso(ponto: Vector3, raio: float, tempo: float, cor: Color) -> vo
 
 
 @rpc("authority", "call_local", "reliable")
-func _mostrar_queda(ponto: Vector3, raio: float, cor: Color) -> void:
+func _mostrar_queda(ponto: Vector3, raio: float, cor: Color, orbital: bool) -> void:
+	if orbital:
+		var impacto := preload("res://scripts/herois/efeitos_lendas.gd").new()
+		var base := ponto + Vector3.UP * 0.09
+		impacto.iniciar(cor, base)
+		impacto.selo(base, raio, "nimbo")
+		for i in 6:
+			var dir := Vector3.RIGHT.rotated(Vector3.UP, TAU * i / 6.0)
+			impacto.faixa(base, base + Vector3.UP * 22, dir * 0.85, dir * 0.24)
+		impacto.finalizar(jogo, 0.48, 1.12)
+		Sons.no_mapa(jogo, "raio_forte", ponto, 2.0)
+		return
 	for i in 4:
 		var topo := ponto + Vector3(randf_range(-2.0, 2.0), 16.0, randf_range(-2.0, 2.0))
 		Efeitos.raio(jogo, topo, ponto + Vector3(randf_range(-0.4, 0.4), 0, randf_range(-0.4, 0.4)), cor.lightened(0.15 * i), 0.09, 0.9)
@@ -357,7 +370,7 @@ func apoiar(quem: Jogador, golpe: Dictionary, aliado: Jogador) -> void:
 	if not (golpe.has("cura_area") or golpe.has("apoio")):
 		return
 	for j: Jogador in jogo.jogadores.get_children():
-		var raio: float = golpe.apoio.raio if golpe.has("apoio") else golpe.alcance
+		var raio: float = golpe.apoio.raio if golpe.has("apoio") else golpe.get("raio_cura", golpe.alcance)
 		if j.morto or j != quem and not jogo.aliados(j, quem) or j.global_position.distance_to(quem.global_position) > raio:
 			continue
 		if golpe.has("cura_area"):

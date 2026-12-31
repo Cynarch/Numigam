@@ -50,7 +50,11 @@ Para mudar uma tecla, abra a cena do herói, clique no nó `Heroi` e use o grupo
 
 Em uma partida com bots, escolha 3x3 ou 6x6 e Carga para jogar no Porto do Sol (`cenas/porto_sol.tscn`). Escolha Ponto para voltar à arena. A carga é um cofre que atravessa o porto por duas etapas.
 
-São oito personagens por função. Os novos tanks são Brasa, Boreal, Raiz e Ônix. Vespa, Nimbo e Mirra entram como DPS. Aurora, Maré, Tempo e Forja são suportes. Passe o mouse sobre as habilidades na seleção para consultar efeitos e comandos. Os 11 compartilham `scripts/herois/conjurador.gd` e cada kit fica no script do personagem.
+São oito personagens por função. Os novos tanks são Rasvan, Sentinela Azul, Elloel Turi e Naarfin. Xhwel Vkyz, Nerumiel e Erulietta entram como DPS. Aleria Junesar, Golvan, Adratina e Petr Goyasho são suportes. Passe o mouse sobre as habilidades na seleção para consultar efeitos e comandos. Os 11 compartilham `scripts/herois/conjurador.gd` e cada kit fica no script do personagem.
+
+Para testar os combos, acerte três disparos de Nerumiel e use o botão direito para detonar as marcas e recuperar o salto. Com Aleria, toque a terceira nota a até 7 m de um aliado ferido. Com Adratina, mire em um aliado e aperte E em até 3 s após o dano.
+
+As trilhas das armas e os selos no chão ficam em `scripts/herois/efeitos_lendas.gd`. Os modelos usam as peças de `modelos/<id>/`, inclusive a arma exibida em primeira pessoa. Os IDs antigos foram mantidos para preservar as referências das cenas.
 
 O contador de FPS aparece no canto superior direito. Após três amostras abaixo de 48 FPS, o jogo reduz o custo do cenário e a resolução 3D, primeiro para 80% e depois para 62% se a lentidão continuar. A resolução do HUD é preservada. Após 24 amostras acima de 58 FPS, recupera um nível de qualidade.
 

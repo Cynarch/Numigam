@@ -10,7 +10,7 @@
 
 [node name="Heroi" type="Node" parent="." index="7"]
 script = ExtResource("3_heroi")
-nome = "Tempo"
+nome = "Adratina"
 vida_maxima = 210
 velocidade = 1.0
 usa_arma = false
@@ -18,7 +18,7 @@ recarga_1 = 9.0
 recarga_2 = 10.0
 habilidade_2_mira = false
 dano_para_ultimate = 580
-cor_ultimate = Color(0.5804, 0.6353, 1.0, 1)
+cor_ultimate = Color(0.7216, 0.6745, 1.0, 1)
 tecla_melee = 3
 melee_dano = 31
 melee_alcance = 17.0

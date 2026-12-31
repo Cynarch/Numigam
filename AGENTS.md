@@ -76,9 +76,9 @@ Cada herói tem duas cenas: `cenas/jogador_<chave>.tscn` (jogador, mãos e núme
 
 ### Os 24 heróis
 
-- **Tanks:** Sebastião (ogro de pijama, soco-foguete reto), Rebite (troll), Pebe (golem com um gnomo no ombro, que sobrevive à queda e constrói outro) e Khirgakk (anão paladino de armadura dourada), Brasa, Boreal, Raiz e Ônix.
-- **DPS:** Esfaki Ador (goblin, com bomba detonada de longe), Arc Predonius (Logidis, feiticeiro de raio; a ultimate é uma espada roxa que o deixa corpo a corpo), Mergold (Lenqno, povo leonino, espadachim e pirata), Gel Azemn (Obstectis, elfo loiro de pele bem preta, ladino de luz) e Lázaro (invisível, mini-Lázaros e tambor; a ultimate é automática e o revive), Vespa, Nimbo e Mirra.
-- **Suportes:** Taehl Indiganium (elfo), Jekel Fusion (orc músico, martelo no ritmo), Sillus (gnomo da gravidade) e Alwin (mago de sangue, cabelo vermelho curto e capa preta), Aurora, Maré, Tempo e Forja.
+- **Tanks:** Sebastião (ogro de pijama, soco-foguete reto), Rebite (troll), Pebe (golem com um gnomo no ombro, que sobrevive à queda e constrói outro) e Khirgakk (anão paladino de armadura dourada), Rasvan, Sentinela Azul, Elloel Turi e Naarfin.
+- **DPS:** Esfaki Ador (goblin, com bomba detonada de longe), Arc Predonius (Logidis, feiticeiro de raio; a ultimate é uma espada roxa que o deixa corpo a corpo), Mergold (Lenqno, povo leonino, espadachim e pirata), Gel Azemn (Obstectis, elfo loiro de pele bem preta, ladino de luz) e Lázaro (invisível, mini-Lázaros e tambor; a ultimate é automática e o revive), Xhwel Vkyz, Nerumiel e Erulietta.
+- **Suportes:** Taehl Indiganium (elfo), Jekel Fusion (orc músico, martelo no ritmo), Sillus (gnomo da gravidade) e Alwin (mago de sangue, cabelo vermelho curto e capa preta), Aleria Junesar, Golvan, Adratina e Petr Goyasho.
 
 ### Escolhas do Claude que o Hemil ainda não aprovou
 
@@ -91,6 +91,8 @@ Podem mudar à vontade, se ele pedir:
 - na arena: os lugares das bases, o trajeto da carga e as luzes.
 
 ## Pendências
+
+- Testar o equilíbrio dos 11 heróis de Indiganium em partidas locais, em especial a cura da terceira nota, a janela de Adratina e as emboscadas de Xhwel. Os nomes internos dos arquivos e IDs anteriores foram preservados.
 
 - Ajustar com Hemil o equilíbrio do Alwin de sangue e luz. Revisar principalmente a drenagem do Eclipse, o risco do fogo amigo e o retorno da forma solar. Validado em partida local na Godot 4.8. O kit executa a lógica no controlador local e não foi adaptado para clientes remotos. Hemil pediu que o multiplayer fique de fora por enquanto.
 

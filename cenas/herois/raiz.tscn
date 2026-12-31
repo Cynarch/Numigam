@@ -12,6 +12,8 @@
 [ext_resource type="ArrayMesh" path="res://modelos/raiz/Tronco_Bracos_BracoD.res" id="m7"]
 [ext_resource type="ArrayMesh" path="res://modelos/raiz/PernaD_Joelho.res" id="m8"]
 
+[ext_resource type="ArrayMesh" path="res://modelos/raiz/Arma.res" id="arma"]
+
 [sub_resource type="StandardMaterial3D" id="sangue"]
 albedo_color = Color(0.5804, 0.8392, 0.3961, 1)
 emission_enabled = true
@@ -26,6 +28,7 @@ rings = 5
 
 [node name="Raiz" type="Node3D" unique_id=1077561073]
 script = ExtResource("1_14h4r")
+identidade = "raiz"
 curvado = 0.0
 cor_raios = Color(0.5804, 0.8392, 0.3961, 1)
 
@@ -96,3 +99,8 @@ mesh = SubResource("gema")
 position = Vector3(0, -0.18, 0.218)
 scale = Vector3(1.6, 2, 0.6)
 mesh = SubResource("gema")
+
+[node name="Instrumento" type="MeshInstance3D" parent="Tronco/Bracos/BracoD/Espada"]
+position = Vector3(0.168, -0.58, -0.214)
+rotation = Vector3(0, 0, -0.26)
+mesh = ExtResource("arma")

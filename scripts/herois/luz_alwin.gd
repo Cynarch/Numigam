@@ -64,17 +64,14 @@ func limpar_elos() -> void:
 func fluxo(j: Jogador, destino: Vector3, cor: Color, cura: bool, feixe := false) -> void:
 	var mao := _mao(j)
 	var jogo := j._jogo
-	Efeitos.raio(jogo, mao, destino, cor, 0.065 if feixe else 0.025, 0.0 if feixe else 0.065)
+	var fluxo_fx := preload("res://scripts/herois/efeitos_lendas.gd").new()
+	fluxo_fx.iniciar(cor, mao)
+	var curva := Vector3.ZERO if feixe else Vector3.UP * (0.28 if cura else -0.19)
+	fluxo_fx.fio_curvo(mao, destino, Vector3.UP, curva, 0.092 if feixe else 0.058)
+	fluxo_fx.fio_curvo(mao, destino, j.global_basis.x, curva, 0.043)
+	fluxo_fx.finalizar(jogo, 0.23 if feixe else (0.46 if cura else 0.24))
 	if feixe:
-		Efeitos.raio(jogo, mao, destino, Color.WHITE, 0.025, 0)
 		return
-	var gota := _bola_de(jogo, cor, 0.11)
-	gota.global_position = mao if cura else destino
-	var t := gota.create_tween()
-	t.tween_property(gota, "global_position", destino if cura else mao, 0.32 if cura else 0.18)
-	t.tween_callback(gota.queue_free)
-	if cura:
-		Efeitos.onda_no_chao(jogo, destino - Vector3.UP * 0.9, 0.8, cor)
 
 
 func orbe(j: Jogador, carga: float, cor: Color) -> void:
@@ -139,11 +136,11 @@ func projetil(j: Jogador, fim: Vector3, tempo: float, cor: Color, lanca: bool) -
 
 
 func estouro(jogo: Jogo, ponto: Vector3, raio: float, cor: Color) -> void:
-	Efeitos.clarao(jogo, ponto, raio, cor)
+	Efeitos.clarao(jogo, ponto, minf(raio * 0.35, 1.4), cor)
 	Efeitos.onda_no_chao(jogo, ponto, raio, cor)
 	jogo.tremer_perto(ponto, raio)
 	Sons.no_mapa(jogo, "sombria", ponto)
-	for i in 3:
+	for i in 1:
 		var arco := _anel(jogo, Color(cor, 0.78), raio)
 		arco.global_position = ponto
 		arco.rotation = Vector3(PI * 0.5, i * PI / 3, 0)
