@@ -43,6 +43,7 @@ var ligados: Array[Jogador] = []
 var esfera := false
 var energia := 0.0
 var bomba := 0.0
+var _cura_visual := 0.0
 var _pulso_visual := 0.0
 var _erguer := 0.0
 var canal := 0.0
@@ -182,6 +183,8 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 	if _animadores.is_empty():
 		for pulso in [esquerda, direita]:
 			_animadores.append(pulso.get_node("Luva/AnimationPlayer"))
+	var curando := golpe == "pacto" and restante > 0.0 and not tecendo and not esfera
+	_cura_visual = move_toward(_cura_visual, 1.0 if curando else 0.0, delta * (5.5 if curando else 3.0))
 	var gesto := "M1"
 	var fase := smoothstep(0.0, 1.0, canal) * (0.354 + 0.023 * sin(_pulso_visual * 2.0))
 	if esfera:
@@ -195,12 +198,15 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 			"lanca":
 				gesto = "Shift"
 				fase = 1.0 - restante
-			"pacto":
-				gesto = "M2"
-				fase = 1.0 - restante
 			"escarlate":
 				gesto = "Q"
 				fase = lerpf(0.52, 1.0, 1.0 - restante)
+	if _cura_visual > 0.0 and gesto == "M1" and canal == 0.0:
+		gesto = "M2"
+		var abertura := smoothstep(0.0, 1.0, _cura_visual)
+		fase = abertura * (0.48 + 0.035 * sin(_pulso_visual * 2.0))
+		esquerda.position += Vector3(0.067, 0.065, -0.062) * abertura
+		esquerda.rotate_object_local(Vector3.UP, -0.09 * abertura)
 	for i in _animadores.size():
 		var animador := _animadores[i]
 		var ativa := gesto == "Q" or (i == 0 and gesto == "M2") or (i == 1 and gesto != "M2")
@@ -219,7 +225,6 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		var onda := sin(_pulso_visual + lado)
 		mao.position += Vector3(-0.043 * lado * _erguer, 0.007 * onda + _erguer * 0.085, -0.06 * _erguer)
 		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + _erguer * 0.24))
-		mao.get_node("Luva").ajustar_manga()
 
 
 func _doar() -> void:
@@ -438,9 +443,6 @@ func pose_das_maos(tipo: String, t: float, _lado: float) -> Array[Vector3]:
 	match tipo.get_slice(":", 0):
 		"lanca":
 			p[2] = Vector3(-0.12, 0.14, lerpf(0.075, -0.19, smoothstep(0.2, 0.4, t))) * ativo
-		"pacto":
-			p[0] = Vector3(0.075, 0.096, -0.067) * ativo
-			p[1] = Vector3(0.22, 0, 0.18) * ativo
 		"algemas", "escarlate":
 			for i in [0, 2]:
 				p[i] = Vector3(0.08 if i == 0 else -0.08, lerpf(-0.025, 0.165, smoothstep(0.15, 0.45, t)), -0.12) * ativo
