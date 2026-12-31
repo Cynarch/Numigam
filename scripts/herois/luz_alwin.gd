@@ -81,7 +81,7 @@ func fluxo(j: Jogador, destino: Vector3, cor: Color, cura: bool, feixe := false)
 
 func orbe(j: Jogador, carga: float, cor: Color, eclipse := false) -> void:
 	if not is_instance_valid(_bola):
-		_bola = _bola_de(j.camera, cor, 0.1)
+		_bola = _bola_de(j.arma if j.arma and j.arma.get_parent() != j.camera else j.camera, cor, 0.1)
 		var mat := ShaderMaterial.new()
 		mat.shader = preload("res://materiais/eclipse.gdshader")
 		mat.set_shader_parameter("tinta", cor)

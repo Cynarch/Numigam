@@ -50,6 +50,7 @@ var _giros := [0.0, 0.0]
 var _preparo_lanca := 0.0
 var _ritmo_eclipse := 0.0
 var _forca_visual := 0.0
+var _postura := 0.0
 var _erguer := 0.0
 var canal := 0.0
 var _pulso := 0.0
@@ -190,8 +191,43 @@ func _desligar() -> void:
 
 var _animadores: Array[AnimationPlayer] = []
 
+# Referencial dos ombros atrás da câmera. A escala externa encaixa os
+# mesmos pivôs nas articulações do tronco de Alwin.
+const CENTRO_OMBROS := Vector3(0, -0.195, 0.055)
+const MEIA_LARGURA := 0.23
+
+var _busto: Skeleton3D
+
+func _criar_busto(base: Node3D) -> void:
+	_busto = Skeleton3D.new()
+	_busto.name = "BustoAlwin"
+	base.add_child(_busto)
+	_busto.position = CENTRO_OMBROS
+	_busto.add_bone("Torax")
+	for lado in [-1, 1]:
+		var indice := _busto.add_bone("OmbroE" if lado < 0 else "OmbroD")
+		_busto.set_bone_parent(indice, 0)
+		_busto.set_bone_rest(indice, Transform3D(Basis.IDENTITY, Vector3.RIGHT * lado * MEIA_LARGURA))
+	_busto.reset_bone_poses()
+
+
+func montar_bracos(arma: Node3D, corpo: ModeloHeroi) -> void:
+	var tronco := corpo.get_node("Tronco") as Node3D
+	var ombros := tronco.get_node("Bracos") as Node3D
+	ombros.get_node("BracoE/Visual").hide()
+	ombros.get_node("BracoD/Visual").hide()
+	var suporte := Node3D.new()
+	suporte.name = "OmbrosAlwin"
+	tronco.add_child(suporte)
+	suporte.position = ombros.position
+	suporte.scale = Vector3.ONE * absf(ombros.get_node("BracoD").position.x) / MEIA_LARGURA
+	arma.reparent(suporte, false)
+	arma.position = -CENTRO_OMBROS
+
+
 func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String, restante: float) -> void:
 	if _animadores.is_empty():
+		_criar_busto(esquerda.get_parent_node_3d())
 		for pulso in [esquerda, direita]:
 			_animadores.append(pulso.get_node("Luva/AnimationPlayer"))
 	var curando := golpe == "pacto" and restante > 0.0 and not tecendo and not esfera
@@ -219,7 +255,7 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		var animador := _animadores[i]
 		var ativa := gesto == "Q" or (i == 0 and gesto == "M2") or (i == 1 and gesto != "M2")
 		var clipe := gesto if ativa else "M1"
-		var progresso := fase if ativa else 0.09
+		var progresso := maxf(fase, 0.19 * (1.0 - _postura)) if ativa else 0.19
 		if animador.assigned_animation != clipe:
 			animador.play(clipe)
 			animador.pause()
@@ -228,7 +264,7 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 	_pulso_visual = fmod(_pulso_visual + delta * 2.4, TAU)
 	if esfera:
 		_forca_visual = energia
-		_ritmo_eclipse = fmod(_ritmo_eclipse + delta * (3.3 + 2.1 * energia), TAU)
+		_ritmo_eclipse = fmod(_ritmo_eclipse + delta * (2.1 + 0.9 * energia), TAU)
 	elif _erguer <= 0.0:
 		_ritmo_eclipse = 0.0
 	_erguer = move_toward(_erguer, 1.0 if esfera else 0.0, delta * 3.5)
@@ -237,15 +273,25 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 	var elo_visual := smoothstep(0.0, 1.0, _cadeia_visual)
 	var carga_visual := smoothstep(0.0, 1.0, _erguer)
 	var dreno := smoothstep(0.0, 1.0, canal) if gesto == "M1" else 0.0
+	var acao := maxf(maxf(dreno, elo_visual), maxf(_cura_visual, carga_visual))
+	if gesto in ["Shift", "Q"]:
+		acao = 1.0
+	_postura = lerpf(_postura, acao, 1.0 - exp(-9.0 * delta))
+	var inclinacao := 0.055 * sin(_ritmo_eclipse) * carga_visual + 0.065 * (dreno - _cura_visual)
+	_busto.set_bone_pose_rotation(0, Quaternion(Vector3.UP, inclinacao))
 	for mao: Node3D in [esquerda, direita]:
 		var lado := 1.0 if mao == direita else -1.0
 		var onda := sin(_pulso_visual + lado)
+		var repouso := 1.0 - _postura
+		mao.position += Vector3(lado * 0.022, -0.038, 0.062) * repouso
+		mao.rotate_object_local(Vector3.RIGHT, 0.21 * repouso)
+		mao.rotate_object_local(Vector3.UP, lado * 0.24 * repouso)
 		var virar := dreno if mao == direita else elo_visual
 		var indice := 1 if mao == direita else 0
 		var ciclo := _ritmo_eclipse + lado * PI * 0.5
 		var arco := sin(ciclo)
 		var torcao := cos(ciclo)
-		var alvo_giro := -1.84 + 0.49 * torcao if esfera else (2.51 if mao == direita else 3.04) * virar
+		var alvo_giro := -1.84 + 0.25 * torcao if esfera else (2.51 if mao == direita else 3.04) * virar
 		var giro := rotate_toward(_giros[indice], alvo_giro, 10.0 * delta)
 		_giros[indice] = giro
 		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + giro))
@@ -256,7 +302,7 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 				mao.get_node("Luva").ondular(_pulso_visual * 3, 3 if ligados.size() == 2 else 2, elo_visual)
 		if carga_visual > 0.0:
 			var raio := 0.085 - 0.055 * _forca_visual + 0.036 * torcao
-			mao.position += Vector3(-lado * raio, 0.18 + 0.094 * arco, -0.058 + 0.049 * torcao) * carga_visual
+			mao.position += Vector3(-lado * raio, 0.18 + 0.047 * arco, -0.058 + 0.026 * torcao) * carga_visual
 			mao.rotate_object_local(Vector3.RIGHT, 0.24 * torcao * carga_visual)
 			mao.rotate_object_local(Vector3.UP, lado * (0.17 - 0.19 * arco) * carga_visual)
 			mao.get_node("Luva").ondular(2.0 * ciclo + lado, 5, carga_visual)
@@ -266,9 +312,9 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		apoio.y += 0.047 * virar + 0.028 * carga_visual * onda + 0.065 * avancar
 		apoio.z -= 0.14 * avancar + 0.042 * carga_visual
 		# O cotovelo conduz o arco e o ombro acompanha com amplitude menor.
-		apoio += Vector3(lado * 0.095 * arco, 0.105 * sin(ciclo + 0.65), 0.04 * torcao) * carga_visual
-		var ombro := Vector3(lado * 0.23, -0.195, 0.055)
-		ombro += Vector3(lado * 0.028 * arco, 0.04 * arco, -0.043 * torcao) * carga_visual
+		apoio += Vector3(lado * 0.045 * arco, 0.048 * sin(ciclo + 0.65), 0.04 * torcao) * carga_visual
+		apoio += Vector3(lado * 0.055, -0.13, 0.0) * repouso
+		var ombro := _busto.transform * _busto.get_bone_global_pose(indice + 1).origin
 		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(ombro))
 
 

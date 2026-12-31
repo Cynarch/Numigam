@@ -220,6 +220,8 @@ func _ready() -> void:
 	if mao_e:
 		_repouso_e = mao_e.transform
 		_repouso_d = mao_d.transform
+	if heroi is Alwin and not meu:
+		heroi.montar_bracos(arma, corpo)
 	if forma != 0:
 		heroi.mudar_forma(forma)
 	_mostrar_vida(false)
@@ -326,6 +328,9 @@ func _animar_corpo(delta: float, v: Vector3, no_chao: bool) -> void:
 	delta = _tempo_visual
 	_tempo_visual = 0.0
 	corpo.animar(global_basis.inverse() * (Vector3.ZERO if morto else v), no_chao or morto, cabeca.rotation.x, rede_ultimate, delta)
+	if heroi is Alwin and not morto:
+		arma.get_parent_node_3d().rotation.x = clampf(cabeca.rotation.x, -0.8, 0.8)
+		_animar_maos(delta)
 	if dancando and not morto:
 		corpo.dancar()
 	corpo.mostrar_estado(escudo > 0, lentidao > 0.0, oculto, amaldicoado)
@@ -495,6 +500,15 @@ func _animar_primeira_pessoa(delta: float) -> void:
 	camera.v_offset = randf_range(-1, 1) * 0.06 * _tremor
 	arma.position = _arma_repouso + balanco + Vector3(0, -0.14 * baixa, 0.05 * _recuo)
 	arma.rotation = _giro_repouso + Vector3(0.03 * _recuo - 0.7 * baixa, 0, 0.35 * sin(_arremesso * PI) + _inclinacao_maos * (0.2 if heroi.mirando else 1.0))
+	_animar_maos(delta)
+	camera.rotation.z = lerpf(camera.rotation.z, 0.9 if morto else (sin(_jogo.agora() * 0.007) * 0.35 if dancando else 0.0), 1.0 - exp(-7.0 * delta))
+	var fov_alvo := 80.0
+	if _arrancada > 0.0:
+		fov_alvo = 98.0
+	camera.fov = lerpf(camera.fov, fov_alvo, 1.0 - exp(-10.0 * delta))
+
+
+func _animar_maos(delta: float) -> void:
 	if mao_e:
 		var pose: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]
 		if heroi.carregando:
@@ -512,11 +526,6 @@ func _animar_primeira_pessoa(delta: float) -> void:
 			heroi.animar_maos(delta, mao_e, mao_d, _golpe_tipo, _golpe)
 		elif heroi.has_method("alinhar_mangas"):
 			heroi.alinhar_mangas()
-	camera.rotation.z = lerpf(camera.rotation.z, 0.9 if morto else (sin(_jogo.agora() * 0.007) * 0.35 if dancando else 0.0), 1.0 - exp(-7.0 * delta))
-	var fov_alvo := 80.0
-	if _arrancada > 0.0:
-		fov_alvo = 98.0
-	camera.fov = lerpf(camera.fov, fov_alvo, 1.0 - exp(-10.0 * delta))
 
 
 func _usar_arma(delta: float) -> void:
@@ -1109,7 +1118,7 @@ func vestir(novo: ModeloHeroi, nova_mao_e: Node3D, nova_mao_d: Node3D, olhos: fl
 func _atualizar_visibilidade() -> void:
 	var meu := local()
 	var some := oculto and not meu and (time == 0 or _jogo.meu_time() != time)
-	arma.visible = meu and not morto
+	arma.visible = (meu and not morto) or (heroi is Alwin and not meu and not some)
 	modelo.visible = not meu and not some
 	$Nome.visible = not meu and not morto and not some
 	$BarraVida.visible = not meu and not morto and not some
