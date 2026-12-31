@@ -45,6 +45,8 @@ var energia := 0.0
 var bomba := 0.0
 var _cura_visual := 0.0
 var _pulso_visual := 0.0
+var _cadeia_visual := 0.0
+var _preparo_lanca := 0.0
 var _erguer := 0.0
 var canal := 0.0
 var _pulso := 0.0
@@ -70,6 +72,12 @@ func atualizar(delta: float, livre: bool, cmd: Comandos) -> void:
 			_fim_sol()
 	if espera_sol < 0.00001:
 		espera_sol = 0
+	if _preparo_lanca > 0.0:
+		_preparo_lanca = maxf(0.0, _preparo_lanca - delta)
+		if jogador.morto:
+			_preparo_lanca = 0.0
+		elif _preparo_lanca == 0.0:
+			_lancar("lanca", melee_alcance, 26.0, LUZ if sol > 0 else SANGUE, dano_lanca, 0.0)
 	_atualizar_elo(delta)
 	# M2 é contínuo. A leitura do botão é feita abaixo.
 	var direito := cmd.melee or cmd.melee_seguro
@@ -115,7 +123,7 @@ func _usar_habilidade_1() -> void:
 	if is_instance_valid(jogador.cadeia):
 		return
 	tecendo = true
-	jogador.gesticular("pacto", 0.4)
+	jogador.gesticular("cadeia", 0.4)
 
 
 func _conectar(j: Jogador) -> void:
@@ -190,9 +198,6 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 	if esfera:
 		gesto = "Q"
 		fase = 0.52
-	elif tecendo:
-		gesto = "E"
-		fase = 0.52
 	elif restante > 0.0:
 		match golpe.get_slice(":", 0):
 			"lanca":
@@ -205,8 +210,8 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		gesto = "M2"
 		var abertura := smoothstep(0.0, 1.0, _cura_visual)
 		fase = abertura * (0.48 + 0.035 * sin(_pulso_visual * 2.0))
-		esquerda.position += Vector3(0.067, 0.065, -0.062) * abertura
-		esquerda.rotate_object_local(Vector3.UP, -0.09 * abertura)
+		esquerda.position += Vector3(0.065, -0.026, -0.078) * abertura
+		esquerda.rotate_object_local(Vector3.BACK, -0.57 * abertura)
 	for i in _animadores.size():
 		var animador := _animadores[i]
 		var ativa := gesto == "Q" or (i == 0 and gesto == "M2") or (i == 1 and gesto != "M2")
@@ -216,15 +221,29 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 			animador.play(clipe)
 			animador.pause()
 		var tempo := progresso * animador.get_animation(clipe).length
-		if not is_equal_approx(animador.current_animation_position, tempo):
+		if _erguer > 0.001 or _cadeia_visual > 0.001 or not is_equal_approx(animador.current_animation_position, tempo):
 			animador.seek(tempo, true)
 	_pulso_visual = fmod(_pulso_visual + delta * 2.4, TAU)
-	_erguer = lerpf(_erguer, 1.0 if esfera or tecendo else 0.0, 1.0 - exp(-12 * delta))
+	_erguer = move_toward(_erguer, 1.0 if esfera else 0.0, delta * 5.0)
+	var cadeia := (tecendo or not ligados.is_empty()) and not esfera and gesto != "M2"
+	_cadeia_visual = move_toward(_cadeia_visual, 1.0 if cadeia else 0.0, delta * 5.0)
+	var elo_visual := smoothstep(0.0, 1.0, _cadeia_visual)
+	var carga_visual := smoothstep(0.0, 1.0, _erguer)
+	var dreno := smoothstep(0.0, 1.0, canal) if gesto == "M1" else 0.0
 	for mao: Node3D in [esquerda, direita]:
 		var lado := 1.0 if mao == direita else -1.0
 		var onda := sin(_pulso_visual + lado)
-		mao.position += Vector3(-0.043 * lado * _erguer, 0.007 * onda + _erguer * 0.085, -0.06 * _erguer)
-		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + _erguer * 0.24))
+		var virar := dreno if mao == direita else elo_visual
+		var giro := lerpf(2.94 * virar, -1.84, carga_visual)
+		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + giro))
+		mao.position.y += 0.006 * onda
+		if mao == esquerda:
+			mao.position += Vector3(0.045, 0.073, -0.05) * elo_visual
+			if elo_visual > 0.0:
+				mao.get_node("Luva").ondular(_pulso_visual * 3, 3 if ligados.size() == 2 else 2, elo_visual)
+		if carga_visual > 0.0:
+			mao.position += Vector3(-lado * (0.092 - energia * 0.043), 0.185, -0.055) * carga_visual
+			mao.get_node("Luva").ondular(_pulso_visual * 4.0 + lado, 5, carga_visual)
 
 
 func _doar() -> void:
@@ -276,9 +295,9 @@ func _sugar() -> void:
 
 
 func _usar_habilidade_2() -> void:
-	jogador.gesticular("lanca", 0.5)
-	var cor := LUZ if sol > 0 else SANGUE
-	_lancar("lanca", melee_alcance, 35.0, cor, dano_lanca, 0.0)
+	jogador.gesticular("lanca", 0.85)
+	_preparo_lanca = 0.24
+	_pulso = 0.55
 
 
 func _disparar_bomba() -> void:
@@ -354,7 +373,7 @@ func _carregar(delta: float, segurando: bool) -> void:
 			j.doar_vida(custo)
 		_dreno -= custo
 	var centro := _destino(28, 0.6)
-	_visual.orbe(jogador, energia, SANGUE)
+	_visual.orbe(jogador, energia, SANGUE, true)
 	_visual.mirar(jogador, centro, raio_esfera)
 	if segurando and jogador.vida > 1:
 		return
@@ -417,6 +436,7 @@ func _fim_sol() -> void:
 
 
 func reiniciar() -> void:
+	_preparo_lanca = 0.0
 	super()
 	_desligar()
 	_fim_sol()

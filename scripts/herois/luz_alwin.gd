@@ -45,7 +45,7 @@ func elos(j: Jogador, aliados: Array[Jogador], cor: Color, selecionando: bool) -
 	while _elos.size() > aliados.size():
 		_elos.pop_back().queue_free()
 	for i in aliados.size():
-		var de := _mao(j) if j.local() else j.global_position + Vector3.UP
+		var de: Vector3 = j.mao_e.get_node("Luva").emissao.global_position if j.local() else j.global_position + Vector3.UP
 		var ate := aliados[i].global_position + Vector3.UP
 		var fio := _elos[i]
 		fio.material_override.albedo_color = Color(cor, 0.55 if selecionando else 0.92)
@@ -79,7 +79,7 @@ func fluxo(j: Jogador, destino: Vector3, cor: Color, cura: bool, feixe := false)
 	fluxo_fx.finalizar(jogo, 0.23 if feixe else (0.46 if cura else 0.24), 1.0, 0.0, emissor, destino)
 
 
-func orbe(j: Jogador, carga: float, cor: Color) -> void:
+func orbe(j: Jogador, carga: float, cor: Color, eclipse := false) -> void:
 	if not is_instance_valid(_bola):
 		_bola = _bola_de(j.camera, cor, 0.1)
 		var mat := ShaderMaterial.new()
@@ -89,8 +89,11 @@ func orbe(j: Jogador, carga: float, cor: Color) -> void:
 		_bola.position = Vector3(0.23, -0.21, -0.68)
 		_anel(_bola, Color("ffdfac"), 0.63).rotation.z = 0.6
 		_bola_de(_bola, Color(cor, 0.22), 1.35)
-	_bola.global_position = _mao(j)
-	_bola.scale = Vector3.ONE * lerpf(0.065, 0.21, carga)
+	if eclipse:
+		_bola.position = Vector3(0, 0, -0.68)
+	else:
+		_bola.global_position = _mao(j)
+	_bola.scale = Vector3.ONE * lerpf(0.025 if eclipse else 0.065, 0.21, carga)
 	_bola.rotation.y = Time.get_ticks_msec() * 0.004
 
 
