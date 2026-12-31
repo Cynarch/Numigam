@@ -71,7 +71,7 @@ Ajuste o nó Heroi em `cenas/jogador_alwin.tscn`. A lógica está em `scripts/he
 
 ## Modelos 3D
 
-O arquivo `modelos/Fontes_Blender.zip` contém as peças editáveis de Alwin e do novo elenco. Extraia fora do projeto. O jogo carrega as malhas .res e anima as articulações por código.
+O arquivo `modelos/Fontes_Blender.zip` contém as peças editáveis de Alwin e do novo elenco. Extraia fora do projeto. Em `Indiganium.blend`, cada coleção corresponde ao ID de um personagem. Na coleção Raiz, exiba Besta, Peitoral, GarraE e GarraD para editar a transformação de Elloel e oculte a cabeça de elfo. O nó Espada fica na mão e controla a rotação do equipamento. O jogo carrega as malhas .res e anima as articulações por código.
 
 
 O Alwin usa a cena `cenas/herois/alwin.tscn`, com malhas em `modelos/alwin/` e movimento da capa em `scripts/herois/modelo_alwin.gd`. As luvas em primeira pessoa ficam em `cenas/jogador_alwin.tscn`.

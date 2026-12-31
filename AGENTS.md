@@ -92,6 +92,8 @@ Podem mudar à vontade, se ele pedir:
 
 ## Pendências
 
+- Conferir com Hemil os rostos, trajes e proporções dos 11 heróis. O visual interpreta descrições parciais de Indiganium. Petr é mais baixo e Elloel ganha uma forma alternativa durante a ultimate. As colisões continuam as mesmas.
+
 - Testar o equilíbrio dos 11 heróis de Indiganium em partidas locais, em especial a cura da terceira nota, a janela de Adratina e as emboscadas de Xhwel. Os nomes internos dos arquivos e IDs anteriores foram preservados.
 
 - Ajustar com Hemil o equilíbrio do Alwin de sangue e luz. Revisar principalmente a drenagem do Eclipse, o risco do fogo amigo e o retorno da forma solar. Validado em partida local na Godot 4.8. O kit executa a lógica no controlador local e não foi adaptado para clientes remotos. Hemil pediu que o multiplayer fique de fora por enquanto.

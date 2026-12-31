@@ -51,6 +51,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 0, 0)
 
 [node name="Espada" type="Node3D" parent="Tronco/Bracos/BracoD" unique_id=1531901778]
+position = Vector3(0.168, -0.58, -0.214)
 
 [node name="PernaE" type="Node3D" parent="." unique_id=762933059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.86, 0)
@@ -91,16 +92,11 @@ mesh = ExtResource("m7")
 [node name="Visual" type="MeshInstance3D" parent="PernaD/Joelho"]
 mesh = ExtResource("m8")
 
-[node name="LuzRubi" type="MeshInstance3D" parent="Tronco"]
-position = Vector3(0, 0.423, -0.256)
-mesh = SubResource("gema")
-
 [node name="CorInsignia" type="MeshInstance3D" parent="Tronco/Capa"]
-position = Vector3(0, -0.18, 0.218)
+position = Vector3(0, -0.1, 0.065)
 scale = Vector3(1.6, 2, 0.6)
 mesh = SubResource("gema")
 
 [node name="Instrumento" type="MeshInstance3D" parent="Tronco/Bracos/BracoD/Espada"]
-position = Vector3(0.168, -0.58, -0.214)
 rotation = Vector3(0, 0, -0.26)
 mesh = ExtResource("arma")

@@ -45,24 +45,51 @@ func animar(velocidade: Vector3, no_chao: bool, mira: float, em_ultimate: bool, 
 	var corte := (smoothstep(0.21, 0.53, fase) * 2 - 1) * amplitude
 	match identidade:
 		"nimbo", "forja":
-			braco_d.rotation = Vector3(1.32 + mira * 0.6 + 0.19 * amplitude, 0.21, 0)
-			braco_e.rotation.x += 0.85
-			braco_e.rotation.z += 0.46
-			espada.rotation.x = -1.32
+			braco_d.rotation = Vector3(1.09 + 0.16 * amplitude, 0.22, 0)
+			braco_e.rotation = Vector3(1.06, -0.76, 0.12)
+			espada.rotation = Vector3(-1.09, -0.12, 0)
 		"brasa", "boreal", "onix", "raiz", "vespa":
 			braco_d.rotation.x += amplitude * 1.25
 			braco_d.rotation.y += corte * _lado * 1.15
 			tronco.rotation.y += corte * _lado * 0.42
-			espada.rotation.x = -0.46 - amplitude * 0.85
+			espada.rotation.x = -0.23 - amplitude * 0.85
+			if identidade == "vespa":
+				tronco.rotation.x -= 0.22
+				braco_d.rotation.x += 0.49
+				espada.rotation.x -= 1.3
+				braco_e.rotation.z -= 0.31
+			if identidade == "brasa":
+				braco_e.rotation.z -= 0.24
+				braco_d.rotation.z += 0.21
+			if identidade == "onix":
+				braco_d.rotation.x += 0.42
+				espada.rotation.x -= 0.39
 			if identidade == "boreal":
 				braco_e.rotation.x += 0.52 + gestual * 0.35
 			if identidade == "raiz":
-				tronco.scale = tronco.scale.lerp(Vector3.ONE * (1.24 if em_ultimate else 1.0), 1.0 - exp(-9 * delta))
+				_forma_de_elloel(em_ultimate, delta)
 		"aurora":
-			braco_d.rotation = Vector3(0.91, 0.42, -0.25)
-			espada.rotation.x = -0.91
-			braco_e.rotation = Vector3(0.94, -0.65 + corte * 0.47, 0.28)
+			braco_d.rotation = Vector3(0.49, 0.16, 0.09)
+			espada.rotation = Vector3(-0.49, -0.29, -0.17)
+			braco_e.rotation = Vector3(0.93, -0.77 + corte * 0.34, 0.31)
 		_:
 			braco_d.rotation.x += 0.56 + amplitude * 0.75
 			espada.rotation.x = -0.73 - corte * 0.76
-			espada.rotation.z = 0.24 * sin(_tempo * 1.7) + corte * 0.68
+			espada.rotation.z = -0.12 + 0.09 * sin(_tempo * 1.7) + corte * 0.55
+
+
+func _forma_de_elloel(ativa: bool, delta: float) -> void:
+	var fator := 1.0 - exp(-10.0 * delta)
+	tronco.scale = tronco.scale.lerp(Vector3(1.24, 1.18, 1.24) if ativa else Vector3.ONE, fator)
+	var peso := clampf((tronco.scale.y - 1.0) / 0.18, 0, 1)
+	$Tronco/CabecaVisual/Visual.visible = peso < 0.35
+	$Tronco/CabecaVisual/Besta.visible = peso >= 0.35
+	$Tronco/Peitoral.visible = peso >= 0.35
+	$Tronco/Bracos/BracoD/GarraD.visible = peso >= 0.35
+	$Tronco/Bracos/BracoE/GarraE.visible = peso >= 0.35
+	tronco.rotation.x -= 0.27 * peso
+	cabeca.rotation.x += 0.19 * peso
+	braco_d.rotation.z += 0.33 * peso
+	braco_e.rotation.z -= 0.33 * peso
+	braco_e.rotation.x += 0.44 * peso
+	espada.scale = Vector3.ONE * (1.0 + 0.28 * peso)
