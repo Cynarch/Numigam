@@ -43,6 +43,7 @@ var ligados: Array[Jogador] = []
 var esfera := false
 var energia := 0.0
 var bomba := 0.0
+var _segurando_cura := false
 var _cura_visual := 0.0
 var _pulso_visual := 0.0
 var _cadeia_visual := 0.0
@@ -85,6 +86,7 @@ func atualizar(delta: float, livre: bool, cmd: Comandos) -> void:
 	_atualizar_elo(delta)
 	# M2 é contínuo. A leitura do botão é feita abaixo.
 	var direito := cmd.melee or cmd.melee_seguro
+	_segurando_cura = livre and direito and sol <= 0.0 and not jogador.morto
 	canal = move_toward(canal, 1.0 if livre and cmd.atirar and not direito and not esfera else 0.0, delta * 7.0)
 	var toque := cmd.melee
 	cmd.melee = false
@@ -232,7 +234,7 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		_criar_busto(esquerda.get_parent_node_3d())
 		for pulso in [esquerda, direita]:
 			_animadores.append(pulso.get_node("Luva/AnimationPlayer"))
-	var curando := golpe == "pacto" and restante > 0.0 and not tecendo and not esfera
+	var curando := (_segurando_cura or (golpe == "pacto" and restante > 0.0)) and not tecendo and not esfera
 	_cura_visual = move_toward(_cura_visual, 1.0 if curando else 0.0, delta * (5.5 if curando else 3.0))
 	var gesto := "M1"
 	var fase := smoothstep(0.0, 1.0, canal) * (0.354 + 0.023 * sin(_pulso_visual * 2.0))
@@ -250,9 +252,10 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 	if _cura_visual > 0.0 and gesto == "M1" and canal == 0.0:
 		gesto = "M2"
 		var abertura := smoothstep(0.0, 1.0, _cura_visual)
-		fase = abertura * (0.48 + 0.035 * sin(_pulso_visual * 2.0))
-		esquerda.position += Vector3(0.084, 0.074, -0.064) * abertura
-		esquerda.rotate_object_local(Vector3.BACK, -0.26 * abertura)
+		fase = abertura * (0.42 + 0.055 * sin(_pulso_visual * 2.0))
+		esquerda.position += Vector3(0.025, 0.026, 0.059) * abertura
+		esquerda.rotate_object_local(Vector3.BACK, -0.18 * abertura)
+		esquerda.rotate_object_local(Vector3.RIGHT, 0.13 * abertura)
 	for i in _animadores.size():
 		var animador := _animadores[i]
 		animador.get_parent().restaurar_palma()
@@ -332,6 +335,7 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 			apoio += Vector3(lado * 0.16, -0.02, -0.04)
 			mao.position += Vector3(-lado * 0.014, 0.004, -0.031) * repouso
 		if mao == esquerda:
+			apoio += Vector3(-0.065, -0.12, -0.025) * _cura_visual
 			# Abre o cotovelo antes de recolher a palma, mantendo os ossos rígidos.
 			apoio += Vector3(-0.065, -0.095 + 0.055 * cos(_pulso_visual * 2.0), -0.09) * elo_visual
 		mao.get_node("Luva").dobrar_braco(base.to_global(apoio), base.to_global(ombro))
@@ -527,6 +531,9 @@ func _fim_sol() -> void:
 
 
 func reiniciar() -> void:
+	_segurando_cura = false
+	_cura_visual = 0.0
+	canal = 0.0
 	_preparo_lanca = 0.0
 	super()
 	_desligar()

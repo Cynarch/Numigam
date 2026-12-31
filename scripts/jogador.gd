@@ -516,7 +516,7 @@ func _animar_maos(delta: float) -> void:
 		elif _golpe > 0.0:
 			pose = heroi.pose_das_maos(_golpe_tipo, 1.0 - _golpe, _lado_golpe)
 		if heroi is Alwin and heroi.canal > 0 and (_golpe <= 0 or _golpe_tipo == "basico"):
-			pose[2] = Vector3(-0.055, 0.103, -0.058) * smoothstep(0.0, 1.0, heroi.canal)
+			pose[2] = Vector3(-0.026, 0.068, 0.04) * smoothstep(0.0, 1.0, heroi.canal)
 			pose[3] = Vector3(0.06, -0.12, 0.0) * smoothstep(0.0, 1.0, heroi.canal)
 		mao_e.position = _repouso_e.origin + pose[0]
 		mao_e.basis = _repouso_e.basis * Basis.from_euler(pose[1])
