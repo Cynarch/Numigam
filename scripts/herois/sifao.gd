@@ -13,12 +13,18 @@ var gotas: Array[Gota] = []
 var palma: Node3D
 var luva: Node3D
 var caminhos: Array[PackedVector3Array] = []
+var pele: MeshInstance3D
+var filme := ShaderMaterial.new()
+var frente := -Vector4.ONE
+var cauda := -Vector4.ONE
 var volume := 0.0
 var indice := 0
 var sorte := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	pele = luva.find_child("Alwin*direita", true, false) as MeshInstance3D
+	filme.shader = preload("res://materiais/sifao_pele.gdshader")
 	top_level = true
 	caminhos.resize(4)
 	global_transform = Transform3D.IDENTITY
@@ -33,12 +39,13 @@ func _ready() -> void:
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.mesh = esfera
-	multimesh.instance_count = LIMITE * 6 + 3
+	multimesh.instance_count = LIMITE * 4 + 3
 	multimesh.visible_instance_count = 0
 
 
 func extrair(ponto: Vector3) -> void:
 	set_process(true)
+	pele.material_overlay = filme
 	for i in mini(2 if gotas.size() > 22 else 5, LIMITE - gotas.size()):
 		var g := Gota.new()
 		g.origem = ponto + Vector3(sorte.randf_range(-0.14, 0.14), sorte.randf_range(-0.23, 0.09), 0)
@@ -95,6 +102,8 @@ func _process(delta: float) -> void:
 	var base := palma.global_basis
 	var centro := palma.global_position
 	_mapear_dedos()
+	var pulso := -Vector4.ONE
+	var ultimo := Vector4.ONE * 2.0
 	for i in range(gotas.size() - 1, -1, -1):
 		var g := gotas[i]
 		var antes := g.tempo
@@ -114,24 +123,49 @@ func _process(delta: float) -> void:
 				_trecho(q, p, d * (0.74 - k * 0.19) * (1.0 - smoothstep(0.85, 1.0, t)))
 				p = q
 		else:
-			var u := (g.tempo - g.duracao) / 0.66
-			if antes < g.duracao + 0.56 and g.tempo >= g.duracao + 0.56:
-				volume = minf(1.0, volume + 0.11 * g.raio)
-			if u >= 1.35:
+			# Primeiro adere à polpa. A sucção vence a tensão e puxa o filete.
+			var idade := g.tempo - g.duracao
+			var tempo := 1.04 - 0.21 * g.raio
+			var t := clampf((idade - 0.09) / tempo, 0.0, 1.0)
+			var u := t*t*(2.0-t)
+			u -= 0.014 * sin(u * TAU * 5.0)
+			if antes < g.duracao + tempo + 0.09 and idade >= tempo + 0.09:
+				volume = minf(1.0, volume + 0.13 * g.raio)
+			if t >= 1.0:
 				gotas.remove_at(i)
 				continue
+			var dedo := g.dedo
+			ultimo[dedo] = minf(ultimo[dedo], u)
+			frente[dedo] = maxf(frente[dedo], u)
+			pulso[dedo] = maxf(pulso[dedo], u)
+			# Depois do contato, a película assume o relevo para fundir gotas vizinhas.
+			if u >= 0.24:
+				continue
 			var p := _pele(pontos, u)
-			var d := base.x.length() * 0.57 * g.raio
-			if u < 1.0:
-				_por(p, Basis.IDENTITY, Vector3.ONE * d * (1.0 - smoothstep(0.87, 1.0, u)))
-			for k in 5:
-				var q := _pele(pontos, u - (k+1)*0.07)
-				_trecho(q, p, d * (0.98 - k * 0.145))
-				p = q
+			var d := base.x.length() * (0.35 + 0.36*g.raio) * (1.0 - smoothstep(0.04, 0.24, u))
+			var achatar := smoothstep(0.0, 0.09, idade)
+			var rumo := _pele(pontos, u+0.035) - _pele(pontos, u-0.035)
+			var giro := Basis.looking_at(-rumo.normalized(), -base.y.normalized())
+			_por(p, giro, Vector3(1.04, 1.0-0.43*achatar, 1.0+0.75*achatar) * d)
+	for dedo in 4:
+		if frente[dedo] < 0:
+			continue
+		cauda[dedo] = move_toward(cauda[dedo], maxf(-0.16, ultimo[dedo]-0.41), delta*1.55)
+		if ultimo[dedo] < 0.2:
+			cauda[dedo] = -0.16
+		if cauda[dedo] > 1.15:
+			frente[dedo] = -1.0
+			cauda[dedo] = -1.0
+	filme.set_shader_parameter("frente", frente)
+	filme.set_shader_parameter("cauda", cauda)
+	filme.set_shader_parameter("pulso", pulso)
+	filme.set_shader_parameter("palma", -base.y.normalized())
+	filme.set_shader_parameter("volume", volume)
 	if volume > 0:
 		for lado in [-1.0, 0.0, 1.0]:
 			var p := centro + base * Vector3(lado * 0.64 * volume, 0.04 - volume * 0.21, 0.42 + lado * 0.26)
 			_por(p, base, Vector3(1.61, 0.43, 2.32 - absf(lado) * 0.8) * sqrt(volume))
 	multimesh.visible_instance_count = indice
-	if gotas.is_empty() and volume <= 0:
+	if gotas.is_empty() and volume <= 0 and frente == -Vector4.ONE:
+		pele.material_overlay = null
 		set_process(false)
