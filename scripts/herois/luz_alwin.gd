@@ -4,6 +4,8 @@ var _elos: Array[MeshInstance3D] = []
 var _bola: MeshInstance3D
 var _alvo: MeshInstance3D
 var _sol: MeshInstance3D
+const Sifao := preload("res://scripts/herois/sifao.gd")
+var _sifao: Sifao
 
 
 func _peca(pai: Node3D, malha: Mesh, cor: Color) -> MeshInstance3D:
@@ -186,3 +188,11 @@ func restaurar(j: Jogador) -> void:
 	if is_instance_valid(_sol):
 		_sol.queue_free()
 	j._atualizar_visibilidade()
+
+
+func sugar(j: Jogador, ponto: Vector3) -> void:
+	if not is_instance_valid(_sifao):
+		_sifao = Sifao.new()
+		_sifao.palma = j.mao_d.get_node("Luva").emissao
+		j.add_child(_sifao)
+	_sifao.extrair(ponto)

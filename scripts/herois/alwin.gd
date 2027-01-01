@@ -311,6 +311,8 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		mao.rotate_object_local(Vector3.BACK, lado * (0.11 + onda * 0.036 + giro))
 		mao.position.y += 0.006 * onda
 		var puxada := sin(_pulso_visual * 2.0)
+		if mao == direita and dreno > 0.0 and sol <= 0:
+			mao.get_node("Luva").ondular(_pulso_visual * 3.0, 5, dreno * 0.52)
 		if mao == esquerda:
 			mao.position += Vector3(0.074, 0.065 + 0.014 * puxada, 0.028 + 0.024 * puxada) * elo_visual
 			if elo_visual > 0.0:
@@ -384,7 +386,7 @@ func _sugar() -> void:
 		var feito := _atingir(a.alvo, a.ponto, dano_feixe if solar else sucao, "Feixe solar" if solar else "Sifão")
 		if not solar and feito > 0:
 			_curar(jogador, mini(roubo, feito))
-			_visual.fluxo(jogador, a.ponto, SANGUE, false)
+			_visual.sugar(jogador, a.ponto)
 	if solar or not alvos.is_empty():
 		jogador.gesticular("basico", 0.2)
 
