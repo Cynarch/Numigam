@@ -9,6 +9,12 @@ const Visual := preload("res://scripts/herois/luz_alwin.gd")
 @export_group("Véus")
 @export var alcance := 15.0
 @export var sucao := 8
+const LIMITE_SIFAO := 100
+const RECUPERACAO := 3.0
+const CURA_SEGUNDO := 30
+var dano_sifao := 0
+var resfriamento := 0.0
+var _cura_entregue := 0
 @export var roubo := 3
 @export var custo_cura := 5
 @export var cura := 10
@@ -67,6 +73,13 @@ func _ready() -> void:
 
 func atualizar(delta: float, livre: bool, cmd: Comandos) -> void:
 	_jogo = jogador._jogo
+	if resfriamento > 0.0 and not jogador.morto:
+		resfriamento = maxf(0.0, resfriamento - delta)
+		if resfriamento < 0.00001:
+			resfriamento = 0.0
+		var devido := floori((RECUPERACAO - resfriamento) * CURA_SEGUNDO + 0.00001)
+		_curar(jogador, devido - _cura_entregue)
+		_cura_entregue = devido
 	espera_sol = maxf(0, espera_sol - delta)
 	_pulso = maxf(0, _pulso - delta)
 	if _pulso < 0.00001:
@@ -87,7 +100,7 @@ func atualizar(delta: float, livre: bool, cmd: Comandos) -> void:
 	# M2 é contínuo. A leitura do botão é feita abaixo.
 	var direito := cmd.melee or cmd.melee_seguro
 	_segurando_cura = livre and direito and sol <= 0.0 and not jogador.morto
-	canal = move_toward(canal, 1.0 if livre and cmd.atirar and not direito and not esfera else 0.0, delta * 7.0)
+	canal = move_toward(canal, 1.0 if livre and resfriamento <= 0 and cmd.atirar and not direito and not esfera else 0.0, delta * 7.0)
 	var toque := cmd.melee
 	cmd.melee = false
 	super(delta, livre and not esfera, cmd)
@@ -113,7 +126,7 @@ func atualizar(delta: float, livre: bool, cmd: Comandos) -> void:
 		return
 	if direito and sol <= 0:
 		_doar()
-	elif cmd.atirar:
+	elif cmd.atirar and resfriamento <= 0:
 		_sugar()
 
 
@@ -312,7 +325,10 @@ func animar_maos(delta: float, esquerda: Node3D, direita: Node3D, golpe: String,
 		mao.position.y += 0.006 * onda
 		var puxada := sin(_pulso_visual * 2.0)
 		if mao == direita and dreno > 0.0 and sol <= 0:
-			mao.get_node("Luva").ondular(_pulso_visual * 3.0, 5, dreno * 0.52)
+			var puxar := sin(_pulso_visual * 3.0)
+			mao.position += Vector3(0.009 * onda, 0.014 * puxar, 0.021 * puxar) * dreno
+			mao.rotate_object_local(Vector3.RIGHT, 0.075 * puxar * dreno)
+			mao.get_node("Luva").ondular(_pulso_visual * 3.0, 5, dreno * (0.56 + 0.24 * puxar))
 		if mao == esquerda:
 			mao.position += Vector3(0.074, 0.065 + 0.014 * puxada, 0.028 + 0.024 * puxada) * elo_visual
 			if elo_visual > 0.0:
@@ -370,6 +386,36 @@ func _atingir(alvo: Node3D, ponto: Vector3, valor: int, golpe: String, amigos :=
 	return resultado.get("dano", 0)
 
 
+func _escolher_sifao(alvos: Array[Dictionary], olho: Vector3, dir: Vector3, mira: Object) -> Dictionary:
+	var perto := {}
+	var mirado := {}
+	var menor := INF
+	var distancia_mira := INF
+	var angulo := INF
+	for a in alvos:
+		if a.alvo is Jogador and a.alvo.oculto:
+			continue
+		var distancia := jogador.global_position.distance_to(a.alvo.global_position)
+		if a.alvo is Construcao:
+			distancia = olho.distance_to(a.ponto)
+		if distancia > alcance:
+			continue
+		if distancia < menor:
+			menor = distancia
+			perto = a
+		var ate: Vector3 = a.ponto - olho
+		var erro := dir.angle_to(ate)
+		if a.alvo == mira:
+			erro = -1.0
+		elif erro > atan2(0.39, ate.length()):
+			continue
+		if erro < angulo:
+			angulo = erro
+			distancia_mira = distancia
+			mirado = a
+	return mirado if distancia_mira <= menor + 1.5 else perto
+
+
 func _sugar() -> void:
 	_pulso = 0.2
 	var olho := jogador.camera.global_position
@@ -380,13 +426,23 @@ func _sugar() -> void:
 	if solar:
 		var fim: Vector3 = jogador.parede_na_mira(22).get("position", olho + dir * 22)
 		_visual.fluxo(jogador, fim, LUZ, false, true)
+	else:
+		var raio := PhysicsRayQueryParameters3D.create(olho, olho + dir * alcance, 0xffffffff, [jogador.get_rid()])
+		var hit := jogador.get_world_3d().direct_space_state.intersect_ray(raio)
+		var escolhido := _escolher_sifao(alvos, olho, dir, hit.get("collider"))
+		if escolhido.is_empty():
+			return
+		alvos.assign([escolhido])
 	for a in alvos:
-		if not solar and a.alvo is Jogador and a.alvo.oculto:
-			continue
 		var feito := _atingir(a.alvo, a.ponto, dano_feixe if solar else sucao, "Feixe solar" if solar else "Sifão")
 		if not solar and feito > 0:
 			_curar(jogador, mini(roubo, feito))
 			_visual.sugar(jogador, a.ponto)
+			dano_sifao += feito
+			if dano_sifao >= LIMITE_SIFAO:
+				dano_sifao -= LIMITE_SIFAO
+				resfriamento = RECUPERACAO
+				_cura_entregue = 0
 	if solar or not alvos.is_empty():
 		jogador.gesticular("basico", 0.2)
 
@@ -533,6 +589,9 @@ func _fim_sol() -> void:
 
 
 func reiniciar() -> void:
+	dano_sifao = 0
+	resfriamento = 0.0
+	_cura_entregue = 0
 	_segurando_cura = false
 	_cura_visual = 0.0
 	canal = 0.0
@@ -552,8 +611,12 @@ func aviso() -> String:
 		return "LUZ   %d%%" % roundi(bomba * 100)
 	if tecendo:
 		return "CADEIA   %d/2   ·   Solte E" % ligados.size()
+	if resfriamento > 0:
+		return "RECUPERAÇÃO   %.1fs" % resfriamento
 	if elo > 0:
 		return "CADEIA   %d   ·   %.1fs" % [ligados.size() + 1, elo]
+	if dano_sifao > 0 and sol <= 0:
+		return "SIFÃO   %d / 100" % dano_sifao
 	return ""
 
 

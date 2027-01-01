@@ -102,7 +102,7 @@ const TEXTOS := {
 		["Passiva", "Pés leves", "Sillus sempre cai devagar."],
 	],
 	"alwin": [
-		["Mouse", "Sifão", "Segure para drenar inimigos à frente automaticamente. No Sol, mire um feixe de luz que atravessa os inimigos."],
+		["Mouse", "Sifão", "Drena um alvo. A mira tem prioridade se outro não estiver mais de 1,5 m à frente. A cada 100 de dano, pausa por 3 s e recupera até 90 HP. No Sol, mire um feixe de luz que atravessa os inimigos."],
 		["Direito", "Véu vital", "Segure sobre um aliado ferido. A cada 0,5 s você gasta 5 HP e cura 10. No Sol, segure e solte para lançar uma bomba de luz."],
 		["E", "Cadeia de sangue", "Segure e passe a mira por até dois aliados. Solte para reduzir o dano em 15% e dividi-lo entre os ligados por 8 s."],
 		["Shift", "Lança glacial", "Lança gelo de sangue, empurra inimigos e recupera 60% do dano causado."],

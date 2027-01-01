@@ -1,6 +1,7 @@
 extends Node3D
 
 var emissao := Marker3D.new()
+var inchaco := 0.0
 var escala_palma := 1.0
 var _pose_original := Transform3D.IDENTITY
 var _reduzida := false
@@ -90,12 +91,12 @@ func dobrar_braco(polo: Vector3, ombro: Vector3) -> void:
 		mao.origin = pulso.origin + correcao * (mao.origin - pulso.origin)
 		mao.basis = correcao * mao.basis
 		ossos.set_bone_global_pose(palma, mao)
-	if escala_palma != 1.0:
+	if escala_palma != 1.0 or inchaco > 0.0:
 		_pose_original = mao
 		_reduzida = true
 		# Reduz palma e dedos em torno do pulso, preservando a manga.
 		mao.origin = pulso.origin.lerp(mao.origin, escala_palma)
-		mao.basis = mao.basis.scaled(Vector3.ONE * escala_palma)
+		mao.basis = mao.basis.scaled_local(Vector3(1.0 + 0.046 * inchaco, 1.0, 1.0 + 0.11 * inchaco) * escala_palma)
 		ossos.set_bone_global_pose(palma, mao)
 	pulso.basis = Basis(ajuste) * pulso.basis
 	ossos.set_bone_global_pose(antebraco, pulso)
@@ -107,3 +108,4 @@ func dobrar_braco(polo: Vector3, ombro: Vector3) -> void:
 func restaurar_palma() -> void:
 	if _reduzida:
 		ossos.set_bone_global_pose(ossos.get_bone_parent(antebraco), _pose_original)
+		_reduzida = false
