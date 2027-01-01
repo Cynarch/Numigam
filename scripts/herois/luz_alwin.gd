@@ -194,5 +194,6 @@ func sugar(j: Jogador, ponto: Vector3) -> void:
 	if not is_instance_valid(_sifao):
 		_sifao = Sifao.new()
 		_sifao.palma = j.mao_d.get_node("Luva").emissao
+		_sifao.luva = j.mao_d.get_node("Luva")
 		j.add_child(_sifao)
 	_sifao.extrair(ponto)
